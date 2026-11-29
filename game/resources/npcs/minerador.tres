@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://bhrddgcmwmstv" path="res://resources/quests/minerador_2.tres" id="11_q"]
 [ext_resource type="Resource" path="res://resources/items/tools/picareta_pedra.tres" id="12_i"]
 [ext_resource type="Resource" path="res://resources/items/tools/picareta_ferro.tres" id="13_i"]
-[ext_resource type="Resource" uid="uid://vb64wtk10ce2" path="res://resources/items/materials/carvao.tres" id="14_i"]
+[ext_resource type="Resource" path="res://resources/items/materials/carvao.tres" id="14_i"]
 
 [sub_resource type="Resource" id="Resource_3fme7"]
 script = ExtResource("4_nd4ng")

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c76r66hk1kbcx"
+path="res://.godot/imported/damage_6_sean.wav-67dab949eb0c61ed60390ec360fb2248.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_6_sean.wav"
+dest_files=["res://.godot/imported/damage_6_sean.wav-67dab949eb0c61ed60390ec360fb2248.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

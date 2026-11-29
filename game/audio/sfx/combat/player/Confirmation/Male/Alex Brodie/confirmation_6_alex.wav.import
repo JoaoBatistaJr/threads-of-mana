@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dh6sjq8hfevyr"
+path="res://.godot/imported/confirmation_6_alex.wav-5d9c0c0aed02e9a5969df4632db1a2f8.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_6_alex.wav"
+dest_files=["res://.godot/imported/confirmation_6_alex.wav-5d9c0c0aed02e9a5969df4632db1a2f8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

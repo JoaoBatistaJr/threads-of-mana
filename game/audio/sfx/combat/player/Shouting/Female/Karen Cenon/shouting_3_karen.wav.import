@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b3jogs24rpwjx"
+path="res://.godot/imported/shouting_3_karen.wav-fe32f9da49aff7f9bf2e149a8e474f85.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_3_karen.wav"
+dest_files=["res://.godot/imported/shouting_3_karen.wav-fe32f9da49aff7f9bf2e149a8e474f85.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

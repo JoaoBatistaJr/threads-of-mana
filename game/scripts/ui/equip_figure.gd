@@ -8,12 +8,14 @@ func _init() -> void:
 
 
 func _draw() -> void:
-	var c := Vector2(size.x * 0.5, size.y)
-	draw_circle(Vector2(c.x, size.y * 0.55), size.x * 0.5, Color(UiTheme.ACCENT, 0.06))
-	var col := Color(0.55, 0.65, 0.8, 0.35)
-	draw_circle(Vector2(c.x, 34), 22, col)
-	draw_rect(Rect2(c.x - 34, 62, 68, 96), col)
-	draw_rect(Rect2(c.x - 30, 160, 26, 90), col)
-	draw_rect(Rect2(c.x + 4, 160, 26, 90), col)
-	draw_rect(Rect2(c.x - 54, 64, 18, 84), col)
-	draw_rect(Rect2(c.x + 36, 64, 18, 84), col)
+	var cx := size.x * 0.5
+	var k := minf(size.y / 184.0, size.x / 110.0)
+	var col := Color(0.55, 0.65, 0.8, 0.32)
+	var top := (size.y - 184.0 * k) * 0.5
+	draw_circle(Vector2(cx, size.y * 0.5), minf(size.x, size.y) * 0.45, Color(UiTheme.ACCENT, 0.06))
+	draw_circle(Vector2(cx, top + 18 * k), 15 * k, col)
+	draw_rect(Rect2(cx - 24 * k, top + 38 * k, 48 * k, 68 * k), col)
+	draw_rect(Rect2(cx - 22 * k, top + 108 * k, 19 * k, 74 * k), col)
+	draw_rect(Rect2(cx + 3 * k, top + 108 * k, 19 * k, 74 * k), col)
+	draw_rect(Rect2(cx - 38 * k, top + 40 * k, 12 * k, 60 * k), col)
+	draw_rect(Rect2(cx + 26 * k, top + 40 * k, 12 * k, 60 * k), col)

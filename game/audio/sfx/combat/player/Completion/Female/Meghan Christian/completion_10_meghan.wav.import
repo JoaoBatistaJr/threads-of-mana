@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b81c75d8ebe2a"
+path="res://.godot/imported/completion_10_meghan.wav-2ef89641c6ab3658b252472fd382cb64.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_10_meghan.wav"
+dest_files=["res://.godot/imported/completion_10_meghan.wav-2ef89641c6ab3658b252472fd382cb64.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

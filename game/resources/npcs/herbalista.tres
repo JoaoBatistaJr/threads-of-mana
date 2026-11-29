@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://b11qpd2ewochl" path="res://resources/quests/herbalista_1.tres" id="10_q"]
 [ext_resource type="Resource" uid="uid://blpejsgv1clsl" path="res://resources/quests/herbalista_2.tres" id="11_q"]
 [ext_resource type="Resource" path="res://resources/items/materials/erva.tres" id="12_i"]
-[ext_resource type="Resource" uid="uid://dbau02fden7rn" path="res://resources/items/materials/sementes.tres" id="13_i"]
+[ext_resource type="Resource" path="res://resources/items/materials/sementes.tres" id="13_i"]
 [ext_resource type="Resource" path="res://resources/items/materials/fibra.tres" id="14_i"]
 [ext_resource type="Resource" path="res://resources/items/tools/foice_pedra.tres" id="15_i"]
 [ext_resource type="Resource" uid="uid://bea0if7e1liam" path="res://resources/quests/herbalista_3.tres" id="99_q"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://brbnxqroj1unl"
+path="res://.godot/imported/death_2_ian.wav-9ea683635b4ca0ff82cf50987da41c64.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_2_ian.wav"
+dest_files=["res://.godot/imported/death_2_ian.wav-9ea683635b4ca0ff82cf50987da41c64.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

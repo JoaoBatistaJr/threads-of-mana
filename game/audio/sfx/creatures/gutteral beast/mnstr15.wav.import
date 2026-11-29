@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1nkfe5d3vy5r"
+path="res://.godot/imported/mnstr15.wav-c161cc4b299fcbeded9cdec1573aaada.sample"
+
+[deps]
+
+source_file="res://audio/sfx/creatures/gutteral beast/mnstr15.wav"
+dest_files=["res://.godot/imported/mnstr15.wav-c161cc4b299fcbeded9cdec1573aaada.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

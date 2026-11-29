@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://vjpgkc7b6afq"]
+
+[ext_resource type="Script" uid="uid://4l4f4dtoa5te" path="res://autoload/recipe_book.gd" id="1_qx0p1"]
+[ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="2_0yacu"]
+[ext_resource type="Resource" uid="uid://db8psnwqcsajg" path="res://resources/recipes/receita_cabo.tres" id="3_fwlcg"]
+[ext_resource type="Resource" uid="uid://oaxbx4gvlut0" path="res://resources/recipes/receita_corda.tres" id="4_eobqm"]
+[ext_resource type="Resource" uid="uid://dgi1a6alta5os" path="res://resources/recipes/receita_machado_pedra.tres" id="5_2m2wx"]
+
+[node name="RecipeBook" type="Node" unique_id=1605473063]
+script = ExtResource("1_qx0p1")
+all_recipes = Array[ExtResource("2_0yacu")]([ExtResource("3_fwlcg"), ExtResource("4_eobqm"), ExtResource("5_2m2wx")])

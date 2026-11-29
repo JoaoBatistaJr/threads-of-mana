@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1lvlcsyk5xks"
+path="res://.godot/imported/grunting_3_alex.wav-d1f69a944a532b96e5e9dac112194166.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_3_alex.wav"
+dest_files=["res://.godot/imported/grunting_3_alex.wav-d1f69a944a532b96e5e9dac112194166.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

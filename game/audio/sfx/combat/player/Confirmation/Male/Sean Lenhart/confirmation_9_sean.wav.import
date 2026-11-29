@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cie66pwb0qybl"
+path="res://.godot/imported/confirmation_9_sean.wav-b8101e8114eb782d57fa27a47f49c2d1.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_9_sean.wav"
+dest_files=["res://.godot/imported/confirmation_9_sean.wav-b8101e8114eb782d57fa27a47f49c2d1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

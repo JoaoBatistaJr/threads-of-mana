@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://i2gsc1vc5y55"
+path="res://.godot/imported/damage_8_meghan.wav-c00de7f1a84c253f93f85118e0cca76f.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_8_meghan.wav"
+dest_files=["res://.godot/imported/damage_8_meghan.wav-c00de7f1a84c253f93f85118e0cca76f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://qsp6w8sdhot"
+path="res://.godot/imported/Calm3 - Peaceful Days.ogg-72be182da2fcdfef1ebb54a3638dddaf.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/calm/Calm3 - Peaceful Days.ogg"
+dest_files=["res://.godot/imported/Calm3 - Peaceful Days.ogg-72be182da2fcdfef1ebb54a3638dddaf.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bv5q2y55bohhi"
+path="res://.godot/imported/grunting_2_karen.wav-246a2fc048b3783f7e498b916ba95422.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_2_karen.wav"
+dest_files=["res://.godot/imported/grunting_2_karen.wav-246a2fc048b3783f7e498b916ba95422.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dwqxun8ia3mii"]
+
+[ext_resource type="Script" uid="uid://cbal3oxvp6urn" path="res://debug/icon_generator.gd" id="1_ig"]
+
+[node name="IconGenerator" type="Node" unique_id=1173116113]
+script = ExtResource("1_ig")
+source_dir = "res://assets/props/fantasy/glTF"
+model_rotation = Vector3(0, -30, 45)

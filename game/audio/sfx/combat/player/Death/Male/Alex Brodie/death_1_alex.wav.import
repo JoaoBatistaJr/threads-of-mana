@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cktexp8pfkw3h"
+path="res://.godot/imported/death_1_alex.wav-fdd8de7a3a97b514f462f70b9f90072a.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_1_alex.wav"
+dest_files=["res://.godot/imported/death_1_alex.wav-fdd8de7a3a97b514f462f70b9f90072a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

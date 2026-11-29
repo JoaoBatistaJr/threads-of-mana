@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://vnyuvvrojbsk"
+path="res://.godot/imported/grunting_9_ian.wav-df12a0ba9936147d330fa91a4f0b0a9c.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_9_ian.wav"
+dest_files=["res://.godot/imported/grunting_9_ian.wav-df12a0ba9936147d330fa91a4f0b0a9c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://3686h8iib6u2"
+
+[deps]
+
+files=["res://debug/tool_variant_strings.Adaga de Prata.translation", "res://debug/tool_variant_strings.Dagger (Silver).translation"]
+
+source_file="res://debug/tool_variant_strings.csv"
+dest_files=["res://debug/tool_variant_strings.Adaga de Prata.translation", "res://debug/tool_variant_strings.Dagger (Silver).translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxdeus1lhmhdq"
+path="res://.godot/imported/refusal_1_meghan.wav-267316b2a71c902701a7d13949705e9b.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_1_meghan.wav"
+dest_files=["res://.godot/imported/refusal_1_meghan.wav-267316b2a71c902701a7d13949705e9b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

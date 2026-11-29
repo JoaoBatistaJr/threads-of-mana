@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dl3ev8jessm8p"
+path="res://.godot/imported/confirmation_9_ian.wav-abcf7ab0868edba765ea91e2e6397a6b.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_9_ian.wav"
+dest_files=["res://.godot/imported/confirmation_9_ian.wav-abcf7ab0868edba765ea91e2e6397a6b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

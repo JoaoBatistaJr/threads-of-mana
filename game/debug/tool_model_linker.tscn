@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c51fa5nacv7bq"]
+
+[ext_resource type="Script" uid="uid://cmhs05h2orgtf" path="res://debug/tool_model_linker.gd" id="1_tl"]
+[ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="2_bj0k6"]
+[ext_resource type="Resource" path="res://resources/items/tools/espada_bronze.tres" id="3_u2623"]
+
+[node name="ToolModelLinker" type="Node" unique_id=1527850687]
+script = ExtResource("1_tl")
+references = Array[ExtResource("2_bj0k6")]([ExtResource("3_u2623")])

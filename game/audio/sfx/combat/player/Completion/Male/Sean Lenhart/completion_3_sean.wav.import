@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ct37u2e7bhq8w"
+path="res://.godot/imported/completion_3_sean.wav-5425ebde02a3cf2232906d988f06c68f.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_3_sean.wav"
+dest_files=["res://.godot/imported/completion_3_sean.wav-5425ebde02a3cf2232906d988f06c68f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

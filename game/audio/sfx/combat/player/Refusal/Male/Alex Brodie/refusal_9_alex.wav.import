@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://co3ua3n27w0j7"
+path="res://.godot/imported/refusal_9_alex.wav-68720be6b098424fe5e77377491b26d2.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_9_alex.wav"
+dest_files=["res://.godot/imported/refusal_9_alex.wav-68720be6b098424fe5e77377491b26d2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

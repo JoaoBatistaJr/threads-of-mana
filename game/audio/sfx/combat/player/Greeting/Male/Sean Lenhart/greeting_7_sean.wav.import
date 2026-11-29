@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://do4ag7m7qy71a"
+path="res://.godot/imported/greeting_7_sean.wav-b69230b58c540a7e520a6dfd0aaf7f62.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_7_sean.wav"
+dest_files=["res://.godot/imported/greeting_7_sean.wav-b69230b58c540a7e520a6dfd0aaf7f62.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

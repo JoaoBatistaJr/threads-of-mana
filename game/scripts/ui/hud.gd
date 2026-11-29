@@ -6,6 +6,9 @@ extends Control
 
 const HOTBAR_SLOTS := 5
 const CHANNELS := ["Geral", "Grupo", "Guilda", "Sistema"]
+const CHAT_HIDE_AFTER := 7.0   # s sem atividade até esconder o chat
+
+signal chat_submitted(channel: String, text: String)
 
 var mini_sampler := Callable()   # sem minimapa: mantido só por compatibilidade
 
@@ -25,6 +28,9 @@ var _logs: Dictionary = {}
 var _tab_btns: Dictionary = {}
 var _channel := "Geral"
 var _fps := Label.new()
+var _chat_box: PanelContainer
+var _chat_input: LineEdit
+var _chat_timer := 0.0
 
 
 func _init() -> void:
@@ -117,6 +123,29 @@ func add_chat(channel: String, text: String) -> void:
 	if log_ == null:
 		return
 	log_.append_text(text + "\n")
+	_chat_box.visible = true
+	_chat_timer = CHAT_HIDE_AFTER
+
+
+func open_chat() -> void:
+	_chat_box.visible = true
+	_chat_input.grab_focus()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo \
+			and (event.physical_keycode == KEY_ENTER or event.physical_keycode == KEY_KP_ENTER):
+		open_chat()
+		get_viewport().set_input_as_handled()
+
+
+func _on_chat_submit(text: String) -> void:
+	var t := text.strip_edges()
+	_chat_input.text = ""
+	_chat_input.release_focus()
+	_chat_timer = CHAT_HIDE_AFTER
+	if not t.is_empty():
+		chat_submitted.emit(_channel, t)
 
 
 # ------------------------------ status ------------------------------
@@ -187,6 +216,7 @@ func _build_hotbar() -> void:
 	holder.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	holder.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	holder.offset_bottom = -10
+	holder.add_theme_stylebox_override("panel", UiTheme.box(Color(0.02, 0.05, 0.1, 0.3), Color(UiTheme.ACCENT, 0.3), 1, 6))
 	add_child(holder)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -195,7 +225,9 @@ func _build_hotbar() -> void:
 		var s := Panel.new()
 		s.custom_minimum_size = Vector2(62, 62)
 		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		s.add_theme_stylebox_override("panel", UiTheme.slot_box(UiTheme.BORDER))
+		var sb := UiTheme.slot_box(UiTheme.BORDER)
+		sb.bg_color.a = 0.35
+		s.add_theme_stylebox_override("panel", sb)
 		var n := Label.new()
 		n.text = str(i + 1)
 		n.position = Vector2(5, 2)
@@ -208,7 +240,11 @@ func _build_hotbar() -> void:
 		_slots.append(s)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _chat_box.visible and not _chat_input.has_focus():
+		_chat_timer -= delta
+		if _chat_timer <= 0.0:
+			_chat_box.visible = false
 	_fps.visible = bool(Settings.get_value("show_fps"))
 	if _fps.visible:
 		_fps.text = "%d FPS" % Engine.get_frames_per_second()
@@ -244,6 +280,8 @@ func _build_chat() -> void:
 	box.offset_left = 14
 	box.offset_bottom = -14
 	box.custom_minimum_size = Vector2(380, 190)
+	box.visible = false
+	_chat_box = box
 	add_child(box)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
@@ -276,10 +314,11 @@ func _build_chat() -> void:
 		_logs[ch] = rt
 
 	var input := LineEdit.new()
-	input.placeholder_text = "Chat em breve"
-	input.editable = false
-	input.focus_mode = Control.FOCUS_NONE
-	input.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	input.placeholder_text = "Enter para falar"
+	input.max_length = 200
+	input.mouse_filter = Control.MOUSE_FILTER_STOP
+	input.text_submitted.connect(_on_chat_submit)
+	_chat_input = input
 	col.add_child(input)
 	_select_channel("Geral")
 

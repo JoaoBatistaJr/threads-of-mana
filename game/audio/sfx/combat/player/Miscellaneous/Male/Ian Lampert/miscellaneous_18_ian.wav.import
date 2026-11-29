@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://banpx6b6xua6s"
+path="res://.godot/imported/miscellaneous_18_ian.wav-f93fd7f261bf4076885e556edb202e83.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_18_ian.wav"
+dest_files=["res://.godot/imported/miscellaneous_18_ian.wav-f93fd7f261bf4076885e556edb202e83.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

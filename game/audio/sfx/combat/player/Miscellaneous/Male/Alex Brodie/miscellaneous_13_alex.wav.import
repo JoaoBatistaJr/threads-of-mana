@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bjwq0ijlgtc2q"
+path="res://.godot/imported/miscellaneous_13_alex.wav-47b914a6bd4d93864f6b246dcaaec65c.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_13_alex.wav"
+dest_files=["res://.godot/imported/miscellaneous_13_alex.wav-47b914a6bd4d93864f6b246dcaaec65c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

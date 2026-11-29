@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxvmucyboamdu"
+path="res://.godot/imported/greeting_2_ian.wav-7cbb321fd9ce2b2fb5e50cac8d210ad0.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_2_ian.wav"
+dest_files=["res://.godot/imported/greeting_2_ian.wav-7cbb321fd9ce2b2fb5e50cac8d210ad0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

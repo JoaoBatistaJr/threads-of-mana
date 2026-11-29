@@ -9,8 +9,6 @@ const BASE_HEALTH := 100.0
 const HEALTH_PER_VIT := 8.0
 const BASE_STAMINA := 100.0
 const STAMINA_PER_VIT := 4.0
-const BASE_SLOTS := 36
-const STR_PER_SLOT := 2.0
 const DAMAGE_PER_POINT := 0.02
 const ATTACK_SPEED_PER_AGI := 0.015
 const DODGE_PER_AGI := 0.005
@@ -28,14 +26,14 @@ const ROWS := [
 	["max_health", "Vida máxima", "int"],
 	["max_stamina", "Energia máxima", "int"],
 	["defense", "Defesa", "int"],
-	["damage_mult", "Dano", "mult"],
-	["attack_speed", "Vel. de ataque", "mult"],
-	["dodge_chance", "Esquiva", "pct"],
-	["crit_chance", "Crítico", "pct"],
-	["move_speed", "Vel. de movimento", "mult"],
+	["damage_mult", "Dano corpo a corpo", "mult"],
+	["attack_speed", "Velocidade de ataque", "mult"],
+	["dodge_chance", "Chance de esquiva", "pct"],
+	["crit_chance", "Chance de crítico", "pct"],
+	["move_speed", "Velocidade de movimento", "mult"],
 	["inventory_slots", "Espaços de inventário", "int"],
-	["xp_mult", "Ganho de XP", "mult"],
-	["drop_luck", "Sorte de drops", "mult"],
+	["xp_mult", "Bônus de XP", "mult"],
+	["drop_luck", "Sorte nos drops", "mult"],
 ]
 
 
@@ -49,7 +47,8 @@ static func compute(p: PlayerProgress, gear := true) -> Dictionary:
 	var v := {}
 	v["max_health"] = BASE_HEALTH + HEALTH_PER_VIT * d.call("vitality") + x.call("max_health")
 	v["max_stamina"] = BASE_STAMINA + STAMINA_PER_VIT * d.call("vitality") + x.call("max_stamina")
-	v["inventory_slots"] = clampf(floorf(BASE_SLOTS + d.call("strength") / STR_PER_SLOT + x.call("inventory_slots")), 20.0, 60.0)
+	var rules := PlayerRules.current()
+	v["inventory_slots"] = clampf(floorf(rules.base_inventory_slots + d.call("strength") / rules.strength_per_slot + x.call("inventory_slots")), rules.min_slots, rules.max_slots)
 	v["defense"] = (p.gear_defense if gear else 0.0) + x.call("defense")
 	v["damage_mult"] = 1.0 + DAMAGE_PER_POINT * d.call("strength") + x.call("damage_mult") / 100.0
 	v["move_speed"] = maxf(0.3, 1.0 + MOVE_PER_AGI * d.call("agility") + x.call("move_speed") / 100.0)

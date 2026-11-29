@@ -1,99 +1,207 @@
 class_name SkillsTab
 extends HBoxContainer
 
-# Aba Habilidades: categorias à esquerda; à direita as skills da categoria com nível, XP e perks (dica).
+# Aba Habilidades (como no offline): à esquerda busca + lista compacta das skills JÁ TREINADAS
+# (só aparecem depois de ganhar XP); à direita nome, nível, barra de XP e recompensas por nível.
 
-const GATHERING := ["woodcutting", "mining", "harvesting", "tilling"]
-const CATEGORIES := ["Coleta", "Ofícios", "Combate"]
+const GOLD := UiTheme.GOLD
+const GRAY := UiTheme.MUTED
+const TEXT := UiTheme.TEXT
 
-var _cats := VBoxContainer.new()
-var _list := VBoxContainer.new()
-var _group := "Coleta"
 var _prog := PlayerProgress.new()
+var _group := ButtonGroup.new()
+var _rows: Dictionary = {}          # id -> Button
+var _list := VBoxContainer.new()
+var _search := LineEdit.new()
+var _detail := VBoxContainer.new()
+var _selected := ""
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", 10)
-	_cats.custom_minimum_size = Vector2(170, 0)
-	_cats.add_theme_constant_override("separation", 6)
-	add_child(_cats)
-	for g in CATEGORIES:
-		var b := Button.new()
-		b.text = g
-		UiTheme.style_tab(b, 17)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.pressed.connect(func(): _pick(g))
-		_cats.add_child(b)
-	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UiTheme.inner_panel(14))
-	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_child(pc)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	pc.add_child(scroll)
+	add_theme_constant_override("separation", 8)
+	var left := _panel(0.8)
+	add_child(left)
+	var lbox := VBoxContainer.new()
+	lbox.add_theme_constant_override("separation", 6)
+	left.add_child(lbox)
+	_search.placeholder_text = "Buscar habilidade"
+	_search.clear_button_enabled = true
+	_search.text_changed.connect(func(_t: String): _rebuild_list())
+	lbox.add_child(_search)
+	var ls := ScrollContainer.new()
+	ls.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ls.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lbox.add_child(ls)
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 8)
-	scroll.add_child(_list)
-	_rebuild()
+	_list.add_theme_constant_override("separation", 4)
+	ls.add_child(_list)
 
-
-static func category_of(id: String) -> String:
-	if GATHERING.has(id):
-		return "Coleta"
-	return "Combate" if PerkDb.skills_in("combat").has(id) else "Ofícios"
+	var right := _panel(1.5)
+	add_child(right)
+	var rs := ScrollContainer.new()
+	rs.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right.add_child(rs)
+	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_detail.add_theme_constant_override("separation", 8)
+	rs.add_child(_detail)
+	_rebuild_list()
 
 
 func show_progress(p: PlayerProgress) -> void:
 	_prog = p
-	_rebuild()
+	_rebuild_list()
 
 
-func _pick(g: String) -> void:
-	_group = g
-	_rebuild()
+func _panel(ratio: float) -> PanelContainer:
+	var pc := PanelContainer.new()
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pc.size_flags_stretch_ratio = ratio
+	pc.add_theme_stylebox_override("panel", UiTheme.inner_panel(9))
+	return pc
 
 
-func _rebuild() -> void:
-	for b in _cats.get_children():
-		(b as Button).button_pressed = b.text == _group
+func _label(text: String, size: int, color: Color = TEXT, wrap := false) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	if wrap:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+
+# Skills só aparecem depois de ganhar XP.
+func _known() -> Array:
+	var out: Array = []
+	for id in _prog.skills:
+		if float(_prog.skills[id]) > 0.0:
+			out.append(id)
+	out.sort_custom(func(a, b): return PerkDb.skill_name(a).naturalnocasecmp_to(PerkDb.skill_name(b)) < 0)
+	return out
+
+
+func _rebuild_list() -> void:
 	for c in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
-	_list.add_child(UiTheme.section_title(_group))
-	for g in PerkDb.groups():
-		for id in PerkDb.skills_in(g):
-			if category_of(id) == _group:
-				_list.add_child(_row(id))
+	_rows.clear()
+	var q := _search.text.strip_edges().to_lower()
+	var known := _known()
+	if not known.has(_selected):
+		_selected = known[0] if not known.is_empty() else ""
+	for id in known:
+		if q != "" and not PerkDb.skill_name(id).to_lower().contains(q):
+			continue
+		var b := _row(id)
+		_list.add_child(b)
+		_rows[id] = b
+	if known.is_empty():
+		_list.add_child(_label("Nenhuma habilidade treinada ainda. Use uma habilidade para ela aparecer aqui.", 11, GRAY, true))
+	_show_detail(_selected)
 
 
-func _row(id: String) -> Control:
-	var lvl := _prog.skill_level(id)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 2)
+func _row_style(border: Color, w: int) -> StyleBoxFlat:
+	return UiTheme.box(Color(0.04, 0.07, 0.13, 0.9), border, w, 4)
+
+
+func _row(id: String) -> Button:
+	var btn := Button.new()
+	btn.toggle_mode = true
+	btn.button_group = _group
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.custom_minimum_size.y = 26
+	btn.add_theme_stylebox_override("normal", _row_style(Color(UiTheme.ACCENT, 0.35), 1))
+	btn.add_theme_stylebox_override("hover", _row_style(GOLD, 1))
+	btn.add_theme_stylebox_override("pressed", _row_style(GOLD, 2))
+	btn.add_theme_stylebox_override("hover_pressed", _row_style(GOLD, 2))
+	btn.button_pressed = id == _selected
+	btn.pressed.connect(func():
+		_selected = id
+		_show_detail(id))
+	var m := MarginContainer.new()
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_theme_constant_override("margin_left", 10)
+	m.add_theme_constant_override("margin_right", 10)
+	btn.add_child(m)
+	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var top := HBoxContainer.new()
-	var n := Label.new()
-	n.text = PerkDb.skill_name(id)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(top)
+	var n := _label(PerkDb.skill_name(id), 12)
 	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(n)
-	var lv := Label.new()
-	lv.text = "Nv %d" % lvl
-	lv.add_theme_color_override("font_color", UiTheme.GOLD)
-	top.add_child(lv)
-	box.add_child(top)
+	top.add_child(_label(str(_prog.skill_level(id)), 12, GOLD))
+	return btn
+
+
+func _show_detail(id: String) -> void:
+	for c in _detail.get_children():
+		_detail.remove_child(c)
+		c.queue_free()
+	if id == "":
+		_detail.add_child(_label("Selecione uma habilidade", 12, GRAY))
+		return
+	var lvl := _prog.skill_level(id)
+	var t := _label(PerkDb.skill_name(id), 20)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail.add_child(t)
+	var lv := _label("Nível %d / %d" % [lvl, PlayerProgress.MAX_SKILL], 12, GOLD)
+	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail.add_child(lv)
 	var bar := ProgressBar.new()
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 12)
 	bar.max_value = 1.0
 	bar.value = _prog.skill_progress(id)
-	box.add_child(bar)
-	var sub := Label.new()
-	sub.add_theme_font_size_override("font_size", 11)
-	sub.add_theme_color_override("font_color", UiTheme.MUTED)
-	sub.text = "%d / %d XP" % [roundi(_prog.skill_xp(id)), roundi(PlayerProgress.xp_for_level(lvl + 1))] if lvl < PlayerProgress.MAX_SKILL else "Nível máximo"
-	box.add_child(sub)
-	var lines: PackedStringArray = [PerkDb.skill_name(id)]
-	for perk in PerkDb.perks_of(id):
-		lines.append("%s Nv %d: %s" % ["✔" if lvl >= int(perk["level"]) else "·", perk["level"], PerkDb.describe(perk["mods"])])
-	box.tooltip_text = "\n".join(lines)
-	box.mouse_filter = Control.MOUSE_FILTER_PASS
-	return box
+	bar.custom_minimum_size.y = 12
+	_detail.add_child(bar)
+	var xp := _label("MAX" if lvl >= PlayerProgress.MAX_SKILL else "%s / %s XP" % [_fmt(_prog.skill_xp(id)), _fmt(PlayerProgress.xp_for_level(lvl + 1))], 11, GRAY)
+	xp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail.add_child(xp)
+	_detail.add_child(UiTheme.section_title("Recompensas por nível", 14))
+	var by_level := {}
+	for p in PerkDb.perks_of(id):
+		by_level.get_or_add(int(p["level"]), []).append(p)
+	var levels := by_level.keys()
+	levels.sort()
+	var next := -1
+	for l in levels:
+		if l > lvl:
+			next = l
+			break
+	for l in levels:
+		_detail.add_child(_reward_row(l, by_level[l], lvl, l == next))
+
+
+func _reward_row(level: int, perks: Array, current: int, is_next: bool) -> Control:
+	var unlocked := level <= current
+	var color := TEXT if unlocked else (GOLD if is_next else GRAY)
+	var pc := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(1, 1, 1, 0.04) if not unlocked else Color(0, 0, 0, 0)
+	sb.set_content_margin_all(6)
+	sb.set_corner_radius_all(3)
+	pc.add_theme_stylebox_override("panel", sb)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	pc.add_child(row)
+	var ll := _label(str(level), 13, color)
+	ll.custom_minimum_size.x = 24
+	row.add_child(ll)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	for p in perks:
+		col.add_child(_label(("✓ " if unlocked else "") + PerkDb.describe(p["mods"]), 11, color, true))
+	return pc
+
+
+func _fmt(v: float) -> String:
+	var s := str(int(v))
+	var out := ""
+	for i in s.length():
+		if i > 0 and (s.length() - i) % 3 == 0:
+			out += "."
+		out += s[i]
+	return out

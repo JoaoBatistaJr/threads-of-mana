@@ -14,13 +14,14 @@ var current := ""
 
 
 func _init() -> void:
-	super("Menu", Vector2(980, 630))
+	super("Menu", Vector2(900, 560))
 	theme = UiTheme.make_theme()
 	_tab_bar.add_theme_constant_override("separation", 4)
 	body.add_child(_tab_bar)
 	body.add_child(UiTheme.rule())
 	_stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_stack.clip_contents = true
 	body.add_child(_stack)
 
 
@@ -36,8 +37,14 @@ func add_tab(id: String, label: String, key: String, content: Control = null) ->
 	content.visible = false
 	_stack.add_child(content)
 	var b := Button.new()
-	b.text = "%s [%s]" % [label, key]
-	UiTheme.style_tab(b, 15)
+	b.text = label
+	b.tooltip_text = "[%s]" % key
+	UiTheme.style_tab(b, 12)
+	for st in ["normal", "hover", "pressed", "hover_pressed"]:
+		var sb := b.get_theme_stylebox(st).duplicate() as StyleBoxFlat
+		sb.content_margin_left = 7.0
+		sb.content_margin_right = 7.0
+		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(show_tab.bind(id))
 	_tab_bar.add_child(b)
 	_tabs[id] = {"label": label, "key": key, "content": content, "button": b}
@@ -70,3 +77,24 @@ func step(dir: int) -> void:
 		return
 	var i := _order.find(current)
 	show_tab(_order[posmod(i + dir, _order.size())])
+
+
+# Janela compacta e centralizada (tamanho de projeto 640x490), ampliada com a altura da tela.
+const DESIGN_SIZE := Vector2(690.0, 545.0)
+
+func open() -> void:
+	var vp := get_viewport_rect().size
+	scale = Vector2.ONE   # sem escala: o stretch do projeto já amplia, e escalar de novo borra o texto
+	custom_minimum_size = DESIGN_SIZE
+	size = DESIGN_SIZE
+	place_at(((vp - DESIGN_SIZE) * 0.5).floor())
+	super()
+
+
+# Considera a escala ao limitar a posição (arrastar).
+func _clamp() -> void:
+	var vp := get_viewport_rect().size
+	var real := size * scale
+	position = Vector2(
+		clampf(position.x, 0.0, maxf(0.0, vp.x - real.x)),
+		clampf(position.y, 0.0, maxf(0.0, vp.y - real.y)))

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlayerRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/player_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+base_inventory_slots = 36
+strength_per_slot = 2.0
+min_slots = 20
+max_slots = 60
+starting_items = Array[Resource]([])
+starting_coins = 0

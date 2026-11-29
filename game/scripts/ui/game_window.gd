@@ -31,7 +31,7 @@ func _init(p_title := "", p_min := Vector2.ZERO) -> void:
 	root.add_child(_bar)
 	_title.text = p_title
 	_title.add_theme_font_override("font", UiTheme.title_font())
-	_title.add_theme_font_size_override("font_size", 30)
+	_title.add_theme_font_size_override("font_size", 26)
 	_title.add_theme_color_override("font_color", UiTheme.GOLD)
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE

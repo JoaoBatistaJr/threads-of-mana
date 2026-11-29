@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bxebvlq1vavsp"
+path="res://.godot/imported/refusal_3_ian.wav-fd63175c47d6a5fa66f926bbaf00d0cb.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_3_ian.wav"
+dest_files=["res://.godot/imported/refusal_3_ian.wav-fd63175c47d6a5fa66f926bbaf00d0cb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

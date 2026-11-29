@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dh1koreuh1uv6"]
+
+[ext_resource type="Script" uid="uid://b4myfsku0m8vu" path="res://entities/world_objects/harvestable_node.gd" id="1_gd1lu"]
+[ext_resource type="Script" uid="uid://u07xj25grc03" path="res://core/items/harvest_drop.gd" id="2_ubdq2"]
+[ext_resource type="Resource" uid="uid://cjrco0s1fo0oq" path="res://resources/items/materials/fibras.tres" id="3_spryd"]
+[ext_resource type="Resource" uid="uid://clsekd27k5nga" path="res://resources/items/materials/graveto.tres" id="4_lir5e"]
+[ext_resource type="Resource" uid="uid://cl6j0runkb6eq" path="res://resources/items/materials/fruta.tres" id="5_pgyts"]
+[ext_resource type="PackedScene" uid="uid://ci8a567o8h2qb" path="res://assets/nature/glTF/Bush_Common_Flowers.gltf" id="6_lir5e"]
+
+[sub_resource type="Resource" id="Resource_ptcki"]
+script = ExtResource("2_ubdq2")
+item = ExtResource("3_spryd")
+chance = 0.5
+metadata/_custom_type_script = "uid://u07xj25grc03"
+
+[sub_resource type="Resource" id="Resource_1eiae"]
+script = ExtResource("2_ubdq2")
+item = ExtResource("4_lir5e")
+chance = 0.3
+metadata/_custom_type_script = "uid://u07xj25grc03"
+
+[sub_resource type="Resource" id="Resource_2q0cf"]
+script = ExtResource("2_ubdq2")
+item = ExtResource("5_pgyts")
+chance = 0.01
+metadata/_custom_type_script = "uid://u07xj25grc03"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q1xf6"]
+
+[node name="Bush" type="StaticBody3D" unique_id=116091467]
+script = ExtResource("1_gd1lu")
+health = 20
+solid = false
+drops = Array[ExtResource("2_ubdq2")]([SubResource("Resource_ptcki"), SubResource("Resource_1eiae"), SubResource("Resource_2q0cf")])
+required_skill = "harvesting"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2016312597]
+shape = SubResource("SphereShape3D_q1xf6")
+
+[node name="Bush_Common_Flowers2" parent="." unique_id=2082362649 instance=ExtResource("6_lir5e")]

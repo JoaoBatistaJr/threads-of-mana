@@ -1,0 +1,821 @@
+path | duracao_s | kb
+res://audio/ambient/day/soundreality-birds-forest-nature-445379.mp3 | 109.03 | 3407
+res://audio/ambient/places/u_0lndlt5pdf-ocean-waves-562776.mp3 | 121.89 | 3808
+res://audio/music/calm/Calm1 - A Place I Call Home.ogg | 46.45 | 1466
+res://audio/music/calm/Calm2 - Childhood Friends.ogg | 102.86 | 3254
+res://audio/music/calm/Calm3 - Peaceful Days.ogg | 64.00 | 1892
+res://audio/music/calm/Calm4 - Sand Castles.ogg | 71.11 | 2180
+res://audio/music/calm/Calm5 - Summer Memories.ogg | 65.45 | 2186
+res://audio/music/calm/Calm6 - Innocence.ogg | 71.11 | 2110
+res://audio/music/calm/a_une_prochaine_fois_credits_ost.mp3 | 22.02 | 2566
+res://audio/music/calm/a_une_prochaine_fois_credits_ost.ogg | 22.00 | 3265
+res://audio/music/calm/deja_vus_10th_loop.mp3 | 59.97 | 4082
+res://audio/music/calm/deja_vus_10th_loop.ogg | 59.97 | 3800
+res://audio/music/calm/deja_vus_1st_loop.mp3 | 60.00 | 3927
+res://audio/music/calm/deja_vus_1st_loop.ogg | 60.00 | 3738
+res://audio/music/calm/deja_vus_2nd_loop.mp3 | 60.00 | 3946
+res://audio/music/calm/deja_vus_2nd_loop.ogg | 60.00 | 3727
+res://audio/music/calm/deja_vus_3rd_loop.mp3 | 60.00 | 3966
+res://audio/music/calm/deja_vus_3rd_loop.ogg | 60.00 | 3732
+res://audio/music/calm/deja_vus_4th_loop.mp3 | 60.00 | 4003
+res://audio/music/calm/deja_vus_4th_loop.ogg | 60.00 | 3783
+res://audio/music/calm/deja_vus_5th_loop.mp3 | 60.00 | 3997
+res://audio/music/calm/deja_vus_5th_loop.ogg | 60.00 | 3780
+res://audio/music/calm/deja_vus_6th_loop.mp3 | 60.00 | 4021
+res://audio/music/calm/deja_vus_6th_loop.ogg | 60.00 | 3770
+res://audio/music/calm/deja_vus_7th_loop.mp3 | 60.00 | 4024
+res://audio/music/calm/deja_vus_7th_loop.ogg | 60.00 | 3772
+res://audio/music/calm/deja_vus_8th_loop.mp3 | 60.00 | 4043
+res://audio/music/calm/deja_vus_8th_loop.ogg | 60.00 | 3798
+res://audio/music/calm/deja_vus_9th_loop.mp3 | 60.00 | 4091
+res://audio/music/calm/deja_vus_9th_loop.ogg | 60.00 | 3806
+res://audio/music/calm/deja_vus_in-game_ost_loop.mp3 | 600.00 | 19976
+res://audio/music/calm/deja_vus_in-game_ost_loop.ogg | 600.00 | 10815
+res://audio/music/calm/deja_vus_in-game_ost_one-shot.mp3 | 612.00 | 11785
+res://audio/music/calm/deja_vus_in-game_ost_one-shot.ogg | 612.00 | 10856
+res://audio/music/calm/on_a_tous_besoin_de_temps_pause_menu_ost.mp3 | 16.00 | 2472
+res://audio/music/calm/on_a_tous_besoin_de_temps_pause_menu_ost.ogg | 16.00 | 3162
+res://audio/music/calm/park_ambience_birds.wav | 448.90 | 84170
+res://audio/music/calm/park_ambience_river.wav | 516.00 | 96750
+res://audio/music/calm/park_ambience_wind.wav | 256.80 | 72226
+res://audio/music/calm/ravi_de_te_revoir_main_menu_ost.mp3 | 48.00 | 2972
+res://audio/music/calm/ravi_de_te_revoir_main_menu_ost.ogg | 48.00 | 3573
+res://audio/music/combat/1-BattleField.mp3 | 139.11 | 3262
+res://audio/music/combat/14-Flap2.mp3 | 367.75 | 8620
+res://audio/music/combat/16-Havoc.mp3 | 222.68 | 5220
+res://audio/music/combat/18-Prairie4.mp3 | 146.77 | 3441
+res://audio/music/combat/19-Prairie5.mp3 | 181.93 | 4265
+res://audio/music/combat/2-BattleField2.mp3 | 175.12 | 4105
+res://audio/music/combat/20-Raid.mp3 | 171.94 | 4030
+res://audio/music/combat/21-Raid2.mp3 | 195.09 | 4573
+res://audio/music/combat/22-Raid3.mp3 | 170.54 | 3998
+res://audio/music/combat/24-Raid_FolkMetal.mp3 | 185.99 | 4360
+res://audio/music/combat/25-Raid_FolkMetal2.mp3 | 185.15 | 4340
+res://audio/music/combat/3-BattleField3.mp3 | 251.26 | 5890
+res://audio/music/combat/4-BattleField4.mp3 | 160.49 | 3762
+res://audio/music/combat/5-BattleField5.mp3 | 169.97 | 3985
+res://audio/music/dungeon/10-Fight.mp3 | 91.70 | 2150
+res://audio/music/dungeon/11-Fight2.mp3 | 158.31 | 3712
+res://audio/music/dungeon/12-Fight3.mp3 | 196.63 | 4610
+res://audio/music/dungeon/17-Prairie3.mp3 | 158.11 | 3707
+res://audio/music/dungeon/6-Crisis.mp3 | 176.89 | 4147
+res://audio/music/dungeon/7-Demise.mp3 | 192.75 | 4518
+res://audio/music/dungeon/8-Epic.mp3 | 126.22 | 2960
+res://audio/music/dungeon/9-EpicBattle.mp3 | 197.89 | 4639
+res://audio/music/loop/PerituneMaterial_BattleField2_loop.mp3 | 82.33 | 1931
+res://audio/music/loop/PerituneMaterial_BattleField2_loop.ogg | 82.33 | 2065
+res://audio/music/loop/PerituneMaterial_BattleField2_loop_intro.mp3 | 8.94 | 211
+res://audio/music/loop/PerituneMaterial_BattleField2_loop_intro.ogg | 8.94 | 230
+res://audio/music/loop/PerituneMaterial_BattleField3_loop.mp3 | 118.65 | 2782
+res://audio/music/loop/PerituneMaterial_BattleField3_loop.ogg | 118.65 | 2892
+res://audio/music/loop/PerituneMaterial_BattleField3_loop_intro.mp3 | 5.39 | 127
+res://audio/music/loop/PerituneMaterial_BattleField3_loop_intro.ogg | 5.39 | 138
+res://audio/music/loop/PerituneMaterial_BattleField4_loop.mp3 | 78.64 | 1844
+res://audio/music/loop/PerituneMaterial_BattleField4_loop.ogg | 78.64 | 2048
+res://audio/music/loop/PerituneMaterial_BattleField5_loop.mp3 | 83.03 | 1947
+res://audio/music/loop/PerituneMaterial_BattleField5_loop.ogg | 83.03 | 2171
+res://audio/music/loop/PerituneMaterial_Flap2_loop.mp3 | 182.40 | 4276
+res://audio/music/loop/PerituneMaterial_Flap2_loop.ogg | 182.40 | 4744
+res://audio/music/loop/PerituneMaterial_Havoc_loop.mp3 | 107.80 | 2527
+res://audio/music/loop/PerituneMaterial_Havoc_loop.ogg | 107.80 | 2824
+res://audio/music/loop/PerituneMaterial_Havoc_loop_intro.mp3 | 4.31 | 102
+res://audio/music/loop/PerituneMaterial_Havoc_loop_intro.ogg | 4.31 | 121
+res://audio/music/loop/PerituneMaterial_Prairie3_loop.mp3 | 76.79 | 1801
+res://audio/music/loop/PerituneMaterial_Prairie3_loop.ogg | 76.79 | 2080
+res://audio/music/loop/PerituneMaterial_Prairie4_loop.mp3 | 71.31 | 1672
+res://audio/music/loop/PerituneMaterial_Prairie4_loop.ogg | 71.31 | 2041
+res://audio/music/loop/PerituneMaterial_Prairie5_loop.mp3 | 89.15 | 2090
+res://audio/music/loop/PerituneMaterial_Prairie5_loop.ogg | 89.15 | 2422
+res://audio/music/loop/PerituneMaterial_Raid3_loop.mp3 | 84.00 | 1970
+res://audio/music/loop/PerituneMaterial_Raid3_loop.ogg | 84.00 | 2206
+res://audio/music/loop/PerituneMaterial_Raid_FolkMetal2_loop.mp3 | 91.20 | 2138
+res://audio/music/loop/PerituneMaterial_Raid_FolkMetal2_loop.ogg | 91.20 | 2338
+res://audio/music/loop/PerituneMaterial_Raid_FolkMetal_loop.mp3 | 91.85 | 2154
+res://audio/music/loop/PerituneMaterial_Raid_FolkMetal_loop.ogg | 91.85 | 2546
+res://audio/music/loop/PerituneMaterial_Raid_loop.mp3 | 84.16 | 1973
+res://audio/music/loop/PerituneMaterial_Raid_loop.ogg | 84.16 | 1749
+res://audio/sfx/combat/impacts/bell/impactBell_heavy_000.ogg | 1.48 | 13
+res://audio/sfx/combat/impacts/bell/impactBell_heavy_001.ogg | 1.74 | 15
+res://audio/sfx/combat/impacts/bell/impactBell_heavy_002.ogg | 0.70 | 9
+res://audio/sfx/combat/impacts/bell/impactBell_heavy_003.ogg | 0.65 | 9
+res://audio/sfx/combat/impacts/bell/impactBell_heavy_004.ogg | 0.30 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_heavy_000.ogg | 0.24 | 7
+res://audio/sfx/combat/impacts/glass/impactGlass_heavy_001.ogg | 0.43 | 8
+res://audio/sfx/combat/impacts/glass/impactGlass_heavy_002.ogg | 0.25 | 7
+res://audio/sfx/combat/impacts/glass/impactGlass_heavy_003.ogg | 0.17 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_heavy_004.ogg | 0.40 | 8
+res://audio/sfx/combat/impacts/glass/impactGlass_light_000.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_light_001.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_light_002.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_light_003.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_light_004.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/glass/impactGlass_medium_000.ogg | 0.54 | 8
+res://audio/sfx/combat/impacts/glass/impactGlass_medium_001.ogg | 0.54 | 8
+res://audio/sfx/combat/impacts/glass/impactGlass_medium_002.ogg | 0.54 | 8
+res://audio/sfx/combat/impacts/glass/impactGlass_medium_003.ogg | 0.54 | 8
+res://audio/sfx/combat/impacts/glass/impactGlass_medium_004.ogg | 0.54 | 8
+res://audio/sfx/combat/impacts/metal/impactMetal_heavy_000.ogg | 0.17 | 5
+res://audio/sfx/combat/impacts/metal/impactMetal_heavy_001.ogg | 0.36 | 7
+res://audio/sfx/combat/impacts/metal/impactMetal_heavy_002.ogg | 0.12 | 5
+res://audio/sfx/combat/impacts/metal/impactMetal_heavy_003.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_heavy_004.ogg | 0.13 | 5
+res://audio/sfx/combat/impacts/metal/impactMetal_light_000.ogg | 0.35 | 7
+res://audio/sfx/combat/impacts/metal/impactMetal_light_001.ogg | 0.25 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_light_002.ogg | 0.24 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_light_003.ogg | 0.48 | 8
+res://audio/sfx/combat/impacts/metal/impactMetal_light_004.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_medium_000.ogg | 0.27 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_medium_001.ogg | 0.14 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_medium_002.ogg | 0.12 | 5
+res://audio/sfx/combat/impacts/metal/impactMetal_medium_003.ogg | 0.25 | 6
+res://audio/sfx/combat/impacts/metal/impactMetal_medium_004.ogg | 0.11 | 5
+res://audio/sfx/combat/impacts/tin/impactTin_medium_000.ogg | 0.16 | 6
+res://audio/sfx/combat/impacts/tin/impactTin_medium_001.ogg | 0.17 | 6
+res://audio/sfx/combat/impacts/tin/impactTin_medium_002.ogg | 0.13 | 6
+res://audio/sfx/combat/impacts/tin/impactTin_medium_003.ogg | 0.21 | 6
+res://audio/sfx/combat/impacts/tin/impactTin_medium_004.ogg | 0.18 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_heavy_000.ogg | 0.31 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_heavy_001.ogg | 0.31 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_heavy_002.ogg | 0.31 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_heavy_003.ogg | 0.31 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_heavy_004.ogg | 0.31 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_light_000.ogg | 0.27 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_light_001.ogg | 0.27 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_light_002.ogg | 0.27 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_light_003.ogg | 0.27 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_light_004.ogg | 0.27 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_medium_000.ogg | 0.33 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_medium_001.ogg | 0.33 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_medium_002.ogg | 0.33 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_medium_003.ogg | 0.33 | 6
+res://audio/sfx/combat/impacts/wood/impactWood_medium_004.ogg | 0.33 | 6
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_10_karen.wav | 1.31 | 294
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_1_karen.wav | 0.69 | 177
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_2_karen.wav | 0.73 | 185
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_3_karen.wav | 0.71 | 181
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_4_karen.wav | 0.53 | 148
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_5_karen.wav | 1.02 | 240
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_6_karen.wav | 1.02 | 240
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_7_karen.wav | 1.26 | 284
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_8_karen.wav | 1.47 | 325
+res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_9_karen.wav | 1.47 | 325
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_10_meghan.wav | 1.12 | 242
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_1_meghan.wav | 0.86 | 198
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_2_meghan.wav | 0.64 | 160
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_3_meghan.wav | 0.81 | 188
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_4_meghan.wav | 0.58 | 149
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_5_meghan.wav | 0.99 | 220
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_6_meghan.wav | 1.08 | 234
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_7_meghan.wav | 1.04 | 229
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_8_meghan.wav | 1.21 | 257
+res://audio/sfx/combat/player/Completion/Female/Meghan Christian/completion_9_meghan.wav | 1.13 | 243
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_10_alex.wav | 0.87 | 199
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_1_alex.wav | 0.60 | 152
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_2_alex.wav | 0.46 | 127
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_3_alex.wav | 0.65 | 161
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_4_alex.wav | 0.56 | 145
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_5_alex.wav | 1.11 | 240
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_6_alex.wav | 0.99 | 220
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_7_alex.wav | 0.85 | 195
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_8_alex.wav | 1.26 | 266
+res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_9_alex.wav | 1.46 | 300
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_10_ian.wav | 0.78 | 184
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_1_ian.wav | 0.54 | 143
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_2_ian.wav | 0.55 | 144
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_3_ian.wav | 0.74 | 177
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_4_ian.wav | 0.36 | 111
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_5_ian.wav | 0.68 | 165
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_6_ian.wav | 0.76 | 180
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_7_ian.wav | 1.07 | 233
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_8_ian.wav | 0.97 | 217
+res://audio/sfx/combat/player/Completion/Male/Ian Lampert/completion_9_ian.wav | 1.48 | 304
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_10_sean.wav | 1.07 | 233
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_1_sean.wav | 0.80 | 186
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_2_sean.wav | 0.75 | 178
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_3_sean.wav | 0.69 | 168
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_4_sean.wav | 0.52 | 139
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_5_sean.wav | 0.84 | 194
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_6_sean.wav | 0.84 | 193
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_7_sean.wav | 1.14 | 245
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_8_sean.wav | 1.40 | 290
+res://audio/sfx/combat/player/Completion/Male/Sean Lenhart/completion_9_sean.wav | 1.47 | 303
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_10_karen.wav | 0.53 | 147
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_1_karen.wav | 0.43 | 130
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_2_karen.wav | 0.63 | 168
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_3_karen.wav | 0.60 | 161
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_4_karen.wav | 0.63 | 168
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_5_karen.wav | 0.60 | 161
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_6_karen.wav | 0.65 | 171
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_7_karen.wav | 1.03 | 241
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_8_karen.wav | 0.73 | 187
+res://audio/sfx/combat/player/Confirmation/Female/Karen Cenon/confirmation_9_karen.wav | 0.98 | 232
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_10_meghan.wav | 0.37 | 113
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_1_meghan.wav | 0.58 | 149
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_2_meghan.wav | 0.46 | 129
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_3_meghan.wav | 0.55 | 144
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_4_meghan.wav | 0.54 | 142
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_5_meghan.wav | 0.86 | 197
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_6_meghan.wav | 0.36 | 112
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_7_meghan.wav | 0.68 | 165
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_8_meghan.wav | 0.82 | 190
+res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_9_meghan.wav | 0.58 | 148
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_10_alex.wav | 0.28 | 97
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_1_alex.wav | 0.63 | 158
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_2_alex.wav | 0.47 | 129
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_3_alex.wav | 0.54 | 141
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_4_alex.wav | 0.57 | 147
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_5_alex.wav | 0.60 | 153
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_6_alex.wav | 0.44 | 125
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_7_alex.wav | 0.57 | 147
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_8_alex.wav | 0.80 | 187
+res://audio/sfx/combat/player/Confirmation/Male/Alex Brodie/confirmation_9_alex.wav | 0.40 | 118
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_10_ian.wav | 0.37 | 112
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_1_ian.wav | 0.42 | 122
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_2_ian.wav | 0.50 | 135
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_3_ian.wav | 0.67 | 164
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_4_ian.wav | 0.65 | 161
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_5_ian.wav | 0.67 | 165
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_6_ian.wav | 0.32 | 103
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_7_ian.wav | 0.65 | 160
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_8_ian.wav | 0.68 | 166
+res://audio/sfx/combat/player/Confirmation/Male/Ian Lampert/confirmation_9_ian.wav | 0.46 | 129
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_10_sean.wav | 0.33 | 106
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_1_sean.wav | 0.43 | 123
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_2_sean.wav | 0.43 | 122
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_3_sean.wav | 0.44 | 124
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_4_sean.wav | 0.57 | 147
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_5_sean.wav | 0.61 | 153
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_6_sean.wav | 0.62 | 156
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_7_sean.wav | 0.55 | 143
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_8_sean.wav | 0.59 | 150
+res://audio/sfx/combat/player/Confirmation/Male/Sean Lenhart/confirmation_9_sean.wav | 0.53 | 141
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_10_karen.wav | 0.61 | 164
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_1_karen.wav | 0.25 | 96
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_2_karen.wav | 0.44 | 132
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_3_karen.wav | 0.23 | 92
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_4_karen.wav | 0.48 | 139
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_5_karen.wav | 0.53 | 149
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_6_karen.wav | 0.36 | 116
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_7_karen.wav | 0.71 | 181
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_8_karen.wav | 0.51 | 145
+res://audio/sfx/combat/player/Damage/Female/Karen Cenon/damage_9_karen.wav | 0.34 | 112
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_10_meghan.wav | 0.64 | 160
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_1_meghan.wav | 0.42 | 121
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_2_meghan.wav | 0.40 | 118
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_3_meghan.wav | 0.61 | 154
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_4_meghan.wav | 0.30 | 101
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_5_meghan.wav | 0.40 | 118
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_6_meghan.wav | 0.44 | 124
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_7_meghan.wav | 0.34 | 107
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_8_meghan.wav | 0.36 | 111
+res://audio/sfx/combat/player/Damage/Female/Meghan Christian/damage_9_meghan.wav | 0.52 | 138
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_10_alex.wav | 0.20 | 83
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_1_alex.wav | 0.33 | 106
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_2_alex.wav | 0.29 | 98
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_3_alex.wav | 0.66 | 163
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_4_alex.wav | 0.60 | 153
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_5_alex.wav | 0.74 | 176
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_6_alex.wav | 0.25 | 92
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_7_alex.wav | 0.60 | 153
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_8_alex.wav | 0.56 | 146
+res://audio/sfx/combat/player/Damage/Male/Alex Brodie/damage_9_alex.wav | 0.41 | 120
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_10_ian.wav | 0.51 | 137
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_1_ian.wav | 0.52 | 138
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_2_ian.wav | 0.42 | 121
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_3_ian.wav | 0.53 | 140
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_4_ian.wav | 0.43 | 123
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_5_ian.wav | 0.31 | 102
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_6_ian.wav | 0.81 | 188
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_7_ian.wav | 0.49 | 133
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_8_ian.wav | 0.65 | 160
+res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_9_ian.wav | 0.51 | 137
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_10_sean.wav | 1.18 | 251
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_1_sean.wav | 0.42 | 121
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_2_sean.wav | 0.42 | 122
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_3_sean.wav | 0.46 | 128
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_4_sean.wav | 0.67 | 165
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_5_sean.wav | 1.01 | 223
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_6_sean.wav | 0.38 | 115
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_7_sean.wav | 1.91 | 377
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_8_sean.wav | 0.47 | 130
+res://audio/sfx/combat/player/Damage/Male/Sean Lenhart/damage_9_sean.wav | 1.83 | 364
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_10_karen.wav | 0.36 | 116
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_1_karen.wav | 2.57 | 531
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_2_karen.wav | 3.68 | 738
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_3_karen.wav | 3.97 | 794
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_4_karen.wav | 1.58 | 345
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_5_karen.wav | 0.36 | 116
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_6_karen.wav | 3.50 | 705
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_7_karen.wav | 2.77 | 568
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_8_karen.wav | 1.13 | 260
+res://audio/sfx/combat/player/Death/Female/Karen Cenon/death_9_karen.wav | 0.72 | 184
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_10_meghan.wav | 0.41 | 119
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_1_meghan.wav | 0.93 | 209
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_2_meghan.wav | 0.66 | 163
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_3_meghan.wav | 0.79 | 185
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_4_meghan.wav | 0.73 | 174
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_5_meghan.wav | 0.44 | 125
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_6_meghan.wav | 0.43 | 123
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_7_meghan.wav | 1.43 | 295
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_8_meghan.wav | 0.90 | 204
+res://audio/sfx/combat/player/Death/Female/Meghan Christian/death_9_meghan.wav | 0.63 | 157
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_10_alex.wav | 2.85 | 539
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_1_alex.wav | 1.96 | 386
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_2_alex.wav | 0.58 | 148
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_3_alex.wav | 0.77 | 182
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_4_alex.wav | 2.69 | 512
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_5_alex.wav | 0.37 | 113
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_6_alex.wav | 2.62 | 500
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_7_alex.wav | 0.19 | 82
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_8_alex.wav | 1.63 | 330
+res://audio/sfx/combat/player/Death/Male/Alex Brodie/death_9_alex.wav | 1.11 | 240
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_10_ian.wav | 4.53 | 828
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_1_ian.wav | 3.50 | 652
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_2_ian.wav | 3.34 | 625
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_3_ian.wav | 3.88 | 718
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_4_ian.wav | 4.59 | 839
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_5_ian.wav | 3.12 | 586
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_6_ian.wav | 2.75 | 523
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_7_ian.wav | 3.49 | 650
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_8_ian.wav | 2.53 | 484
+res://audio/sfx/combat/player/Death/Male/Ian Lampert/death_9_ian.wav | 4.04 | 746
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_10_sean.wav | 3.27 | 612
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_1_sean.wav | 1.64 | 332
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_2_sean.wav | 2.14 | 418
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_3_sean.wav | 3.06 | 575
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_4_sean.wav | 2.83 | 537
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_5_sean.wav | 1.40 | 290
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_6_sean.wav | 1.62 | 328
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_7_sean.wav | 3.27 | 612
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_8_sean.wav | 3.16 | 592
+res://audio/sfx/combat/player/Death/Male/Sean Lenhart/death_9_sean.wav | 1.28 | 269
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_10_karen.wav | 0.60 | 162
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_1_karen.wav | 0.55 | 153
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_2_karen.wav | 0.36 | 116
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_3_karen.wav | 0.55 | 153
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_4_karen.wav | 0.66 | 173
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_5_karen.wav | 0.55 | 153
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_6_karen.wav | 0.60 | 162
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_7_karen.wav | 0.50 | 142
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_8_karen.wav | 0.66 | 173
+res://audio/sfx/combat/player/Farewell/Female/Karen Cenon/farewell_9_karen.wav | 0.60 | 162
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_10_meghan.wav | 0.73 | 174
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_1_meghan.wav | 0.66 | 163
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_2_meghan.wav | 0.68 | 166
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_3_meghan.wav | 0.63 | 158
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_4_meghan.wav | 0.92 | 208
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_5_meghan.wav | 0.63 | 158
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_6_meghan.wav | 0.76 | 179
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_7_meghan.wav | 0.67 | 164
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_8_meghan.wav | 0.88 | 201
+res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_9_meghan.wav | 0.64 | 159
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_10_alex.wav | 0.92 | 208
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_1_alex.wav | 0.60 | 153
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_2_alex.wav | 0.35 | 109
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_3_alex.wav | 0.68 | 166
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_4_alex.wav | 0.95 | 213
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_5_alex.wav | 0.60 | 153
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_6_alex.wav | 0.62 | 155
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_7_alex.wav | 0.55 | 144
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_8_alex.wav | 0.54 | 143
+res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_9_alex.wav | 0.59 | 151
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_10_ian.wav | 0.73 | 175
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_1_ian.wav | 0.70 | 169
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_2_ian.wav | 0.37 | 113
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_3_ian.wav | 0.61 | 154
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_4_ian.wav | 0.91 | 206
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_5_ian.wav | 0.69 | 168
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_6_ian.wav | 0.77 | 182
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_7_ian.wav | 0.62 | 156
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_8_ian.wav | 0.77 | 182
+res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_9_ian.wav | 0.53 | 140
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_10_sean.wav | 1.21 | 258
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_1_sean.wav | 0.55 | 143
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_2_sean.wav | 0.43 | 124
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_3_sean.wav | 0.48 | 132
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_4_sean.wav | 0.93 | 209
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_5_sean.wav | 0.55 | 144
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_6_sean.wav | 0.68 | 167
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_7_sean.wav | 0.71 | 171
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_8_sean.wav | 0.75 | 179
+res://audio/sfx/combat/player/Farewell/Male/Sean Lenhart/farewell_9_sean.wav | 0.59 | 151
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_10_karen.wav | 0.61 | 163
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_1_karen.wav | 0.50 | 142
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_2_karen.wav | 0.35 | 115
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_3_karen.wav | 0.35 | 115
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_4_karen.wav | 0.55 | 152
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_5_karen.wav | 0.55 | 152
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_6_karen.wav | 0.61 | 163
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_7_karen.wav | 0.69 | 178
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_8_karen.wav | 0.63 | 166
+res://audio/sfx/combat/player/Greeting/Female/Karen Cenon/greeting_9_karen.wav | 0.70 | 181
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_10_meghan.wav | 0.35 | 110
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_1_meghan.wav | 0.71 | 171
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_2_meghan.wav | 0.55 | 144
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_3_meghan.wav | 0.47 | 131
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_4_meghan.wav | 0.49 | 133
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_5_meghan.wav | 0.24 | 90
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_6_meghan.wav | 0.63 | 158
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_7_meghan.wav | 0.71 | 172
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_8_meghan.wav | 0.46 | 127
+res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_9_meghan.wav | 0.39 | 116
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_10_alex.wav | 0.37 | 113
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_1_alex.wav | 0.64 | 158
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_2_alex.wav | 0.36 | 110
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_3_alex.wav | 0.72 | 173
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_4_alex.wav | 0.48 | 131
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_5_alex.wav | 0.32 | 104
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_6_alex.wav | 0.55 | 144
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_7_alex.wav | 0.67 | 164
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_8_alex.wav | 0.53 | 139
+res://audio/sfx/combat/player/Greeting/Male/Alex Brodie/greeting_9_alex.wav | 0.51 | 136
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_10_ian.wav | 0.47 | 131
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_1_ian.wav | 0.55 | 144
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_2_ian.wav | 0.39 | 115
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_3_ian.wav | 0.44 | 124
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_4_ian.wav | 0.41 | 119
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_5_ian.wav | 0.29 | 99
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_6_ian.wav | 0.56 | 146
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_7_ian.wav | 0.67 | 165
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_8_ian.wav | 0.47 | 129
+res://audio/sfx/combat/player/Greeting/Male/Ian Lampert/greeting_9_ian.wav | 0.42 | 121
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_10_sean.wav | 0.45 | 127
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_1_sean.wav | 0.51 | 137
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_2_sean.wav | 0.34 | 107
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_3_sean.wav | 0.43 | 123
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_4_sean.wav | 0.44 | 125
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_5_sean.wav | 0.20 | 83
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_6_sean.wav | 0.53 | 140
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_7_sean.wav | 1.05 | 231
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_8_sean.wav | 0.40 | 118
+res://audio/sfx/combat/player/Greeting/Male/Sean Lenhart/greeting_9_sean.wav | 0.54 | 142
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_10_karen.wav | 0.26 | 98
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_1_karen.wav | 0.31 | 108
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_2_karen.wav | 0.41 | 125
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_3_karen.wav | 0.41 | 126
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_4_karen.wav | 0.31 | 108
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_5_karen.wav | 0.53 | 149
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_6_karen.wav | 0.41 | 126
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_7_karen.wav | 0.29 | 103
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_8_karen.wav | 0.46 | 135
+res://audio/sfx/combat/player/Grunting/Female/Karen Cenon/grunting_9_karen.wav | 0.57 | 156
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_10_meghan.wav | 0.52 | 139
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_1_meghan.wav | 0.28 | 98
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_2_meghan.wav | 0.30 | 101
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_3_meghan.wav | 0.66 | 163
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_4_meghan.wav | 0.98 | 218
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_5_meghan.wav | 1.17 | 250
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_6_meghan.wav | 0.33 | 105
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_7_meghan.wav | 0.42 | 122
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_8_meghan.wav | 0.35 | 109
+res://audio/sfx/combat/player/Grunting/Female/Meghan Christian/grunting_9_meghan.wav | 0.32 | 104
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_10_alex.wav | 0.99 | 219
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_1_alex.wav | 0.62 | 157
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_2_alex.wav | 0.36 | 110
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_3_alex.wav | 0.37 | 113
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_4_alex.wav | 0.95 | 212
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_5_alex.wav | 0.41 | 120
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_6_alex.wav | 1.95 | 386
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_7_alex.wav | 0.73 | 174
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_8_alex.wav | 0.58 | 148
+res://audio/sfx/combat/player/Grunting/Male/Alex Brodie/grunting_9_alex.wav | 0.43 | 123
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_10_ian.wav | 0.88 | 201
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_1_ian.wav | 0.79 | 186
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_2_ian.wav | 0.57 | 148
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_3_ian.wav | 0.65 | 160
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_4_ian.wav | 1.51 | 310
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_5_ian.wav | 0.48 | 131
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_6_ian.wav | 0.73 | 175
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_7_ian.wav | 0.97 | 215
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_8_ian.wav | 0.91 | 206
+res://audio/sfx/combat/player/Grunting/Male/Ian Lampert/grunting_9_ian.wav | 1.32 | 276
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_10_sean.wav | 1.42 | 293
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_1_sean.wav | 0.44 | 125
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_2_sean.wav | 0.28 | 97
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_3_sean.wav | 0.92 | 207
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_4_sean.wav | 0.53 | 141
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_5_sean.wav | 0.43 | 123
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_6_sean.wav | 0.33 | 105
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_7_sean.wav | 0.38 | 115
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_8_sean.wav | 0.55 | 143
+res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_9_sean.wav | 0.53 | 140
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_10_karen.wav | 0.65 | 170
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_11_karen.wav | 1.05 | 246
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_12_karen.wav | 2.00 | 424
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_13_karen.wav | 0.53 | 149
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_14_karen.wav | 0.65 | 170
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_15_karen.wav | 1.21 | 276
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_16_karen.wav | 1.64 | 357
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_17_karen.wav | 0.87 | 212
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_18_karen.wav | 0.47 | 137
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_19_karen.wav | 0.42 | 128
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_1_karen.wav | 0.96 | 230
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_2_karen.wav | 0.65 | 170
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_3_karen.wav | 0.42 | 128
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_4_karen.wav | 0.60 | 162
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_5_karen.wav | 1.05 | 246
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_6_karen.wav | 1.30 | 292
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_7_karen.wav | 1.05 | 246
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_8_karen.wav | 0.66 | 172
+res://audio/sfx/combat/player/Miscellaneous/Female/Karen Cenon/miscellaneous_9_karen.wav | 3.79 | 760
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_10_meghan.wav | 0.78 | 184
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_11_meghan.wav | 1.38 | 287
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_12_meghan.wav | 0.85 | 195
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_13_meghan.wav | 0.79 | 185
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_14_meghan.wav | 1.00 | 222
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_15_meghan.wav | 1.01 | 223
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_16_meghan.wav | 4.69 | 857
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_17_meghan.wav | 0.68 | 167
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_18_meghan.wav | 0.88 | 200
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_19_meghan.wav | 0.27 | 95
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_1_meghan.wav | 0.97 | 216
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_2_meghan.wav | 1.03 | 227
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_3_meghan.wav | 0.22 | 87
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_4_meghan.wav | 0.35 | 110
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_5_meghan.wav | 1.17 | 250
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_6_meghan.wav | 1.09 | 236
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_7_meghan.wav | 1.09 | 236
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_8_meghan.wav | 0.74 | 176
+res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_9_meghan.wav | 3.56 | 663
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_10_alex.wav | 0.79 | 185
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_11_alex.wav | 1.28 | 270
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_12_alex.wav | 2.01 | 396
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_13_alex.wav | 0.91 | 205
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_14_alex.wav | 1.05 | 231
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_15_alex.wav | 0.77 | 181
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_16_alex.wav | 2.24 | 434
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_17_alex.wav | 0.63 | 157
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_18_alex.wav | 0.32 | 104
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_19_alex.wav | 0.35 | 109
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_1_alex.wav | 1.38 | 286
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_20_alex.wav | 2.60 | 497
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_2_alex.wav | 1.05 | 229
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_3_alex.wav | 0.37 | 113
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_4_alex.wav | 0.58 | 149
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_5_alex.wav | 0.89 | 202
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_6_alex.wav | 0.84 | 194
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_7_alex.wav | 0.78 | 183
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_8_alex.wav | 0.60 | 153
+res://audio/sfx/combat/player/Miscellaneous/Male/Alex Brodie/miscellaneous_9_alex.wav | 3.85 | 712
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_10_ian.wav | 0.62 | 156
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_11_ian.wav | 1.24 | 262
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_12_ian.wav | 1.67 | 337
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_13_ian.wav | 1.24 | 263
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_14_ian.wav | 0.47 | 131
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_15_ian.wav | 2.27 | 439
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_16_ian.wav | 2.85 | 540
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_17_ian.wav | 1.27 | 268
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_18_ian.wav | 0.47 | 130
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_19_ian.wav | 0.51 | 137
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_1_ian.wav | 1.47 | 302
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_20_ian.wav | 0.49 | 133
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_2_ian.wav | 0.73 | 175
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_3_ian.wav | 0.45 | 126
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_4_ian.wav | 0.43 | 124
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_5_ian.wav | 0.75 | 179
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_6_ian.wav | 0.93 | 208
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_7_ian.wav | 0.79 | 184
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_8_ian.wav | 0.45 | 127
+res://audio/sfx/combat/player/Miscellaneous/Male/Ian Lampert/miscellaneous_9_ian.wav | 3.20 | 599
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_10_sean.wav | 0.92 | 208
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_11_sean.wav | 1.47 | 302
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_12_sean.wav | 2.74 | 521
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_13_sean.wav | 0.65 | 161
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_14_sean.wav | 0.62 | 156
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_15_sean.wav | 0.59 | 151
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_16_sean.wav | 2.06 | 404
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_17_sean.wav | 1.81 | 361
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_18_sean.wav | 0.56 | 146
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_19_sean.wav | 0.61 | 153
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_1_sean.wav | 0.80 | 187
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_2_sean.wav | 2.11 | 412
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_3_sean.wav | 0.27 | 95
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_4_sean.wav | 0.79 | 184
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_5_sean.wav | 1.09 | 237
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_6_sean.wav | 1.16 | 249
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_7_sean.wav | 1.10 | 238
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_8_sean.wav | 1.00 | 220
+res://audio/sfx/combat/player/Miscellaneous/Male/Sean Lenhart/miscellaneous_9_sean.wav | 1.44 | 296
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_10_karen.wav | 0.64 | 169
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_1_karen.wav | 0.46 | 134
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_2_karen.wav | 0.64 | 169
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_3_karen.wav | 0.59 | 160
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_4_karen.wav | 1.28 | 289
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_5_karen.wav | 0.91 | 220
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_6_karen.wav | 0.59 | 160
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_7_karen.wav | 1.06 | 247
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_8_karen.wav | 0.81 | 201
+res://audio/sfx/combat/player/Refusal/Female/Karen Cenon/refusal_9_karen.wav | 0.91 | 220
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_10_meghan.wav | 0.60 | 152
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_1_meghan.wav | 0.49 | 133
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_2_meghan.wav | 0.73 | 174
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_3_meghan.wav | 0.54 | 142
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_4_meghan.wav | 1.01 | 223
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_5_meghan.wav | 0.67 | 165
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_6_meghan.wav | 0.69 | 167
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_7_meghan.wav | 0.79 | 185
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_8_meghan.wav | 0.65 | 161
+res://audio/sfx/combat/player/Refusal/Female/Meghan Christian/refusal_9_meghan.wav | 0.83 | 193
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_10_alex.wav | 0.65 | 161
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_1_alex.wav | 0.50 | 134
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_2_alex.wav | 0.80 | 187
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_3_alex.wav | 0.54 | 141
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_4_alex.wav | 0.74 | 177
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_5_alex.wav | 0.66 | 163
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_6_alex.wav | 0.66 | 163
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_7_alex.wav | 0.82 | 190
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_8_alex.wav | 0.70 | 169
+res://audio/sfx/combat/player/Refusal/Male/Alex Brodie/refusal_9_alex.wav | 1.43 | 295
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_10_ian.wav | 0.47 | 129
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_1_ian.wav | 0.35 | 110
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_2_ian.wav | 0.63 | 157
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_3_ian.wav | 0.49 | 134
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_4_ian.wav | 0.93 | 209
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_5_ian.wav | 0.95 | 213
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_6_ian.wav | 0.46 | 128
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_7_ian.wav | 0.92 | 207
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_8_ian.wav | 0.53 | 141
+res://audio/sfx/combat/player/Refusal/Male/Ian Lampert/refusal_9_ian.wav | 0.84 | 194
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_10_sean.wav | 0.56 | 146
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_1_sean.wav | 0.52 | 138
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_2_sean.wav | 0.82 | 190
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_3_sean.wav | 0.67 | 164
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_4_sean.wav | 0.88 | 200
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_5_sean.wav | 0.92 | 208
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_6_sean.wav | 0.71 | 172
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_7_sean.wav | 0.97 | 216
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_8_sean.wav | 0.67 | 164
+res://audio/sfx/combat/player/Refusal/Male/Sean Lenhart/refusal_9_sean.wav | 1.21 | 258
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_10_karen.wav | 1.46 | 323
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_1_karen.wav | 1.10 | 254
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_2_karen.wav | 1.10 | 256
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_3_karen.wav | 1.19 | 272
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_4_karen.wav | 2.11 | 444
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_5_karen.wav | 0.92 | 221
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_6_karen.wav | 0.56 | 154
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_7_karen.wav | 0.90 | 217
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_8_karen.wav | 0.50 | 143
+res://audio/sfx/combat/player/Shouting/Female/Karen Cenon/shouting_9_karen.wav | 1.75 | 377
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_1_meghan.wav | 0.53 | 141
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_2_meghan.wav | 0.60 | 153
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_3_meghan.wav | 0.91 | 206
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_4_meghan.wav | 1.26 | 266
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_5_meghan.wav | 1.61 | 327
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_6_meghan.wav | 0.89 | 202
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_7_meghan.wav | 2.95 | 557
+res://audio/sfx/combat/player/Shouting/Female/Meghan Christian/shouting_8_meghan.wav | 1.93 | 382
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_10_alex.wav | 1.33 | 278
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_1_alex.wav | 0.42 | 121
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_2_alex.wav | 1.06 | 232
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_3_alex.wav | 1.50 | 307
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_4_alex.wav | 0.40 | 118
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_5_alex.wav | 1.00 | 221
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_6_alex.wav | 0.48 | 131
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_7_alex.wav | 0.75 | 178
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_8_alex.wav | 0.65 | 161
+res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_9_alex.wav | 1.48 | 303
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_10_ian.wav | 1.73 | 347
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_1_ian.wav | 1.05 | 229
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_2_ian.wav | 1.28 | 269
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_3_ian.wav | 0.94 | 211
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_4_ian.wav | 1.33 | 277
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_5_ian.wav | 1.82 | 362
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_6_ian.wav | 1.76 | 352
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_7_ian.wav | 1.34 | 281
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_8_ian.wav | 2.40 | 463
+res://audio/sfx/combat/player/Shouting/Male/Ian Lampert/shouting_9_ian.wav | 1.65 | 334
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_10_sean.wav | 1.32 | 277
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_1_sean.wav | 0.36 | 111
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_2_sean.wav | 0.84 | 193
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_3_sean.wav | 0.57 | 147
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_4_sean.wav | 1.16 | 249
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_5_sean.wav | 1.20 | 256
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_6_sean.wav | 1.28 | 270
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_7_sean.wav | 1.88 | 372
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_8_sean.wav | 1.25 | 265
+res://audio/sfx/combat/player/Shouting/Male/Sean Lenhart/shouting_9_sean.wav | 0.97 | 216
+res://audio/sfx/combat/swings/swing.wav | 0.23 | 60
+res://audio/sfx/combat/swings/swing2.wav | 0.15 | 38
+res://audio/sfx/combat/swings/swing3.wav | 0.14 | 36
+res://audio/sfx/combat/swings/sword-unsheathe.wav | 0.54 | 153
+res://audio/sfx/combat/swings/sword-unsheathe2.wav | 0.37 | 104
+res://audio/sfx/combat/swings/sword-unsheathe3.wav | 0.51 | 145
+res://audio/sfx/combat/swings/sword-unsheathe4.wav | 0.48 | 135
+res://audio/sfx/combat/swings/sword-unsheathe5.wav | 0.42 | 120
+res://audio/sfx/creatures/beetle/bite-small.wav | 0.38 | 72
+res://audio/sfx/creatures/beetle/bite-small2.wav | 0.35 | 98
+res://audio/sfx/creatures/beetle/bite-small3.wav | 0.52 | 145
+res://audio/sfx/creatures/giant/giant1.wav | 0.65 | 182
+res://audio/sfx/creatures/giant/giant2.wav | 0.93 | 261
+res://audio/sfx/creatures/giant/giant3.wav | 0.63 | 176
+res://audio/sfx/creatures/giant/giant4.wav | 0.54 | 153
+res://audio/sfx/creatures/giant/giant5.wav | 0.71 | 200
+res://audio/sfx/creatures/gutteral beast/mnstr1.wav | 0.44 | 123
+res://audio/sfx/creatures/gutteral beast/mnstr10.wav | 0.54 | 154
+res://audio/sfx/creatures/gutteral beast/mnstr11.wav | 0.75 | 211
+res://audio/sfx/creatures/gutteral beast/mnstr12.wav | 0.44 | 123
+res://audio/sfx/creatures/gutteral beast/mnstr13.wav | 0.54 | 153
+res://audio/sfx/creatures/gutteral beast/mnstr14.wav | 1.06 | 297
+res://audio/sfx/creatures/gutteral beast/mnstr15.wav | 0.38 | 106
+res://audio/sfx/creatures/gutteral beast/mnstr2.wav | 0.50 | 141
+res://audio/sfx/creatures/gutteral beast/mnstr3.wav | 0.54 | 153
+res://audio/sfx/creatures/gutteral beast/mnstr4.wav | 0.70 | 198
+res://audio/sfx/creatures/gutteral beast/mnstr5.wav | 0.92 | 260
+res://audio/sfx/creatures/gutteral beast/mnstr6.wav | 0.71 | 200
+res://audio/sfx/creatures/gutteral beast/mnstr7.wav | 0.65 | 183
+res://audio/sfx/creatures/gutteral beast/mnstr8.wav | 0.58 | 165
+res://audio/sfx/creatures/gutteral beast/mnstr9.wav | 0.75 | 212
+res://audio/sfx/creatures/misc/wolfman.wav | 0.41 | 117
+res://audio/sfx/creatures/ogre/ogre1.wav | 0.40 | 114
+res://audio/sfx/creatures/ogre/ogre2.wav | 0.59 | 166
+res://audio/sfx/creatures/ogre/ogre3.wav | 0.58 | 163
+res://audio/sfx/creatures/ogre/ogre4.wav | 0.58 | 163
+res://audio/sfx/creatures/ogre/ogre5.wav | 0.34 | 97
+res://audio/sfx/creatures/shade/shade1.wav | 0.53 | 150
+res://audio/sfx/creatures/shade/shade10.wav | 1.01 | 285
+res://audio/sfx/creatures/shade/shade11.wav | 1.13 | 317
+res://audio/sfx/creatures/shade/shade12.wav | 1.31 | 370
+res://audio/sfx/creatures/shade/shade13.wav | 1.15 | 323
+res://audio/sfx/creatures/shade/shade14.wav | 0.56 | 159
+res://audio/sfx/creatures/shade/shade15.wav | 0.65 | 182
+res://audio/sfx/creatures/shade/shade2.wav | 0.55 | 155
+res://audio/sfx/creatures/shade/shade3.wav | 0.59 | 168
+res://audio/sfx/creatures/shade/shade4.wav | 0.67 | 188
+res://audio/sfx/creatures/shade/shade5.wav | 0.67 | 188
+res://audio/sfx/creatures/shade/shade6.wav | 1.10 | 309
+res://audio/sfx/creatures/shade/shade7.wav | 1.24 | 349
+res://audio/sfx/creatures/shade/shade8.wav | 1.64 | 461
+res://audio/sfx/creatures/shade/shade9.wav | 1.56 | 440
+res://audio/sfx/creatures/slime/slime1.wav | 0.28 | 48
+res://audio/sfx/creatures/slime/slime10.wav | 0.35 | 60
+res://audio/sfx/creatures/slime/slime2.wav | 0.32 | 54
+res://audio/sfx/creatures/slime/slime3.wav | 0.25 | 43
+res://audio/sfx/creatures/slime/slime4.wav | 0.28 | 48
+res://audio/sfx/creatures/slime/slime5.wav | 0.28 | 48
+res://audio/sfx/creatures/slime/slime6.wav | 0.42 | 72
+res://audio/sfx/creatures/slime/slime7.wav | 0.35 | 60
+res://audio/sfx/creatures/slime/slime8.wav | 0.56 | 96
+res://audio/sfx/creatures/slime/slime9.wav | 0.49 | 84
+res://audio/sfx/harvest/mining/impactMining_000.ogg | 0.94 | 11
+res://audio/sfx/harvest/mining/impactMining_001.ogg | 0.87 | 11
+res://audio/sfx/harvest/mining/impactMining_002.ogg | 0.80 | 10
+res://audio/sfx/harvest/mining/impactMining_003.ogg | 0.99 | 11
+res://audio/sfx/harvest/mining/impactMining_004.ogg | 0.83 | 11
+res://audio/sfx/moviment/steps/carpet/footstep_carpet_000.ogg | 0.14 | 6
+res://audio/sfx/moviment/steps/carpet/footstep_carpet_001.ogg | 0.14 | 6
+res://audio/sfx/moviment/steps/carpet/footstep_carpet_002.ogg | 0.14 | 6
+res://audio/sfx/moviment/steps/carpet/footstep_carpet_003.ogg | 0.14 | 6
+res://audio/sfx/moviment/steps/carpet/footstep_carpet_004.ogg | 0.14 | 6
+res://audio/sfx/moviment/steps/concrete/footstep_concrete_000.ogg | 0.11 | 5
+res://audio/sfx/moviment/steps/concrete/footstep_concrete_001.ogg | 0.11 | 6
+res://audio/sfx/moviment/steps/concrete/footstep_concrete_002.ogg | 0.11 | 6
+res://audio/sfx/moviment/steps/concrete/footstep_concrete_003.ogg | 0.11 | 5
+res://audio/sfx/moviment/steps/concrete/footstep_concrete_004.ogg | 0.11 | 5
+res://audio/sfx/moviment/steps/grass/footstep_grass_000.ogg | 0.78 | 8
+res://audio/sfx/moviment/steps/grass/footstep_grass_001.ogg | 0.67 | 8
+res://audio/sfx/moviment/steps/grass/footstep_grass_002.ogg | 0.69 | 8
+res://audio/sfx/moviment/steps/grass/footstep_grass_003.ogg | 0.67 | 7
+res://audio/sfx/moviment/steps/grass/footstep_grass_004.ogg | 0.59 | 7
+res://audio/sfx/moviment/steps/snow/footstep_snow_000.ogg | 0.37 | 7
+res://audio/sfx/moviment/steps/snow/footstep_snow_001.ogg | 0.37 | 7
+res://audio/sfx/moviment/steps/snow/footstep_snow_002.ogg | 0.37 | 7
+res://audio/sfx/moviment/steps/snow/footstep_snow_003.ogg | 0.37 | 7
+res://audio/sfx/moviment/steps/snow/footstep_snow_004.ogg | 0.37 | 7
+res://audio/sfx/moviment/steps/wood/footstep_wood_000.ogg | 0.25 | 5
+res://audio/sfx/moviment/steps/wood/footstep_wood_001.ogg | 0.25 | 5
+res://audio/sfx/moviment/steps/wood/footstep_wood_002.ogg | 0.25 | 5
+res://audio/sfx/moviment/steps/wood/footstep_wood_003.ogg | 0.25 | 6
+res://audio/sfx/moviment/steps/wood/footstep_wood_004.ogg | 0.25 | 5
+res://audio/sfx/ui/inventory/armor-light.wav | 0.50 | 86
+res://audio/sfx/ui/inventory/beads.wav | 0.50 | 86
+res://audio/sfx/ui/inventory/bottle.wav | 0.48 | 124
+res://audio/sfx/ui/inventory/bubble.wav | 0.46 | 118
+res://audio/sfx/ui/inventory/bubble2.wav | 0.44 | 113
+res://audio/sfx/ui/inventory/bubble3.wav | 0.73 | 189
+res://audio/sfx/ui/inventory/chainmail1.wav | 0.58 | 151
+res://audio/sfx/ui/inventory/chainmail2.wav | 0.75 | 194
+res://audio/sfx/ui/inventory/cloth-heavy.wav | 0.41 | 106
+res://audio/sfx/ui/inventory/cloth.wav | 0.46 | 129
+res://audio/sfx/ui/inventory/coin.wav | 0.60 | 170
+res://audio/sfx/ui/inventory/coin2.wav | 1.00 | 282
+res://audio/sfx/ui/inventory/coin3.wav | 0.31 | 87
+res://audio/sfx/ui/inventory/harsh_thud.wav | 0.51 | 87
+res://audio/sfx/ui/inventory/metal-ringing.wav | 0.52 | 146
+res://audio/sfx/ui/inventory/metal-small1.wav | 0.53 | 137
+res://audio/sfx/ui/inventory/metal-small2.wav | 0.33 | 94
+res://audio/sfx/ui/inventory/metal-small3.wav | 0.46 | 129
+res://audio/sfx/ui/inventory/shot_muffled.wav | 0.56 | 96
+res://audio/sfx/ui/inventory/sword_clash.wav | 0.35 | 60
+res://audio/sfx/ui/inventory/sword_clash_2.wav | 0.27 | 46
+res://audio/sfx/ui/inventory/sword_drop.wav | 0.96 | 166
+res://audio/sfx/ui/inventory/sword_light.wav | 0.36 | 62
+res://audio/sfx/ui/inventory/sword_sharpen.wav | 0.56 | 96
+res://audio/sfx/ui/inventory/sword_slice.wav | 0.77 | 132
+res://audio/sfx/ui/inventory/sword_unsheath.wav | 0.71 | 122
+res://audio/sfx/ui/inventory/weapon_drop.wav | 0.78 | 134
+res://audio/sfx/ui/inventory/weapon_equip.wav | 0.80 | 138
+res://audio/sfx/ui/inventory/weapon_equip_short.wav | 0.29 | 50
+res://audio/sfx/ui/inventory/weapon_pick_up.wav | 0.91 | 156
+res://audio/sfx/ui/inventory/weapon_unequip.wav | 0.66 | 114
+res://audio/sfx/ui/inventory/weapon_upgrade.wav | 0.79 | 136
+res://audio/sfx/ui/inventory/wood-small.wav | 0.31 | 81

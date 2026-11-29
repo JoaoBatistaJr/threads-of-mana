@@ -1,0 +1,336 @@
+=== RESUMO ===
+Itens: 101 | Receitas: 54 | Missões: 14 | NPCs: 8 | Mobs: 3
+
+=== ITENS (id | categoria | ícone | fontes | usos) ===
+adaga_bronze | tools | ícone=sim modelo=sim | fontes: receita:adaga_bronze | usos: 
+adaga_pedra | tools | ícone=sim modelo=sim | fontes: receita:adaga_pedra, loja:ferreiro | usos: 
+arbusto | materials | ícone=NÃO | fontes:  | usos: 
+arco | tools | ícone=sim modelo=sim | fontes: receita:arco | usos: 
+areia | materials | ícone=NÃO | fontes:  | usos: receita:celula_energia, receita:circuito
+argila | materials | ícone=NÃO | fontes:  | usos: 
+bandagem | consumables | ícone=NÃO | fontes: receita:bandagem, loja:curandeiro | usos: missao:curandeiro_1
+botas | gear | ícone=NÃO | fontes:  | usos: 
+cabo | materials | ícone=NÃO | fontes: receita:cabo, loja:carpinteiro | usos: receita:adaga_bronze, receita:enxada_bronze, receita:enxada_ferro, receita:espada_bronze, receita:espada_curta, receita:espada_ferro, receita:foice_bronze, receita:foice_ferro, receita:maca_bronze, receita:machado_bronze, receita:machado_ferro, receita:martelo_ferro, receita:pa_bronze, receita:pa_ferro, receita:picareta_bronze, receita:picareta_ferro, receita:pistola_basica, receita:serra_ferro, receita:enxada_pedra, receita:faca_pedra, receita:foice_pedra, receita:maca_madeira, receita:machadinha, receita:machado_pedra, receita:martelo_pedra, receita:pa_pedra, receita:picareta_pedra
+cantil | consumables | ícone=NÃO | fontes: receita:cantil, loja:alquimista, loja:cozinheiro | usos: receita:pocao_energia, receita:pocao_vida
+carne_cozida | consumables | ícone=sim | fontes: receita:carne_cozida, loja:cozinheiro | usos: missao:cozinheiro_1
+carne_crua | materials | ícone=NÃO | fontes: mob:boar, mob:rabbit, mob:wolf | usos: receita:carne_cozida, missao:cozinheiro_2
+carvao | materials | ícone=NÃO | fontes: receita:carvao, loja:minerador, missao:minerador_2 | usos: receita:lingote_aco, receita:lingote_cobre, receita:lingote_estanho, receita:lingote_ferro, receita:lingote_ouro, receita:lingote_prata, receita:municao_pistola
+celula_energia | materials | ícone=NÃO | fontes: receita:celula_energia | usos: receita:rifle_energia
+circuito | materials | ícone=NÃO | fontes: receita:circuito | usos: receita:celula_energia, receita:pistola_basica, receita:rifle_energia
+coin | materials | ícone=NÃO | fontes:  | usos: 
+colete | gear | ícone=NÃO | fontes:  | usos: 
+corda | materials | ícone=NÃO | fontes: receita:corda, loja:carpinteiro | usos: receita:arco, receita:enxada_bronze, receita:enxada_ferro, receita:foice_bronze, receita:foice_ferro, receita:machado_bronze, receita:machado_ferro, receita:pa_bronze, receita:pa_ferro, receita:picareta_bronze, receita:picareta_ferro, receita:serra_ferro, receita:vara_pesca, receita:cantil, receita:maca_madeira, missao:carpinteiro_1
+couro | materials | ícone=NÃO | fontes:  | usos: receita:espada_bronze, receita:espada_curta, receita:espada_ferro, receita:maca_bronze
+elmo | gear | ícone=NÃO | fontes:  | usos: 
+enxada | materials | ícone=NÃO modelo=não | fontes:  | usos: 
+enxada_bronze | tools | ícone=NÃO modelo=não | fontes: receita:enxada_bronze | usos: 
+enxada_ferro | tools | ícone=NÃO modelo=não | fontes: receita:enxada_ferro | usos: 
+enxada_pedra | tools | ícone=NÃO modelo=não | fontes: receita:enxada_pedra | usos: 
+erva | materials | ícone=NÃO | fontes: loja:alquimista, loja:curandeiro, loja:herbalista | usos: receita:pocao_energia, receita:pocao_vida, receita:bandagem, missao:herbalista_1
+espada_bronze | tools | ícone=sim modelo=sim | fontes: receita:espada_bronze | usos: 
+espada_curta | tools | ícone=sim modelo=sim | fontes: receita:espada_curta | usos: 
+espada_ferro | tools | ícone=sim modelo=sim | fontes: receita:espada_ferro | usos: 
+faca_pedra | tools | ícone=NÃO modelo=não | fontes: receita:faca_pedra | usos: 
+fibra | materials | ícone=NÃO | fontes: loja:herbalista, coleta:bush | usos: receita:lanca_madeira, receita:adaga_pedra, receita:bandagem, receita:corda, receita:enxada_pedra, receita:faca_pedra, receita:foice_pedra, receita:machadinha, receita:machado_pedra, receita:martelo_pedra, receita:pa_pedra, receita:picareta_pedra, receita:tecido, missao:herbalista_2
+flecha | materials | ícone=sim | fontes: receita:flecha | usos: 
+foice | materials | ícone=NÃO modelo=não | fontes:  | usos: 
+foice_bronze | tools | ícone=NÃO modelo=não | fontes: receita:foice_bronze | usos: 
+foice_ferro | tools | ícone=NÃO modelo=não | fontes: receita:foice_ferro | usos: 
+foice_pedra | tools | ícone=NÃO modelo=não | fontes: receita:foice_pedra, loja:herbalista | usos: 
+fruta | materials | ícone=NÃO | fontes: loja:cozinheiro, coleta:bush | usos: receita:pocao_energia
+galho | materials | ícone=NÃO | fontes:  | usos: receita:arco, receita:vara_pesca
+grama | materials | ícone=NÃO | fontes:  | usos: 
+graveto | materials | ícone=NÃO | fontes: loja:carpinteiro, coleta:bush, coleta:tree | usos: receita:flecha, receita:cabo, receita:carne_cozida
+lamina_ferro | materials | ícone=NÃO | fontes: receita:lamina_ferro | usos: receita:espada_ferro, receita:serra_ferro
+lanca_madeira | tools | ícone=NÃO modelo=não | fontes: receita:lanca_madeira | usos: 
+lingote_aco | materials | ícone=NÃO | fontes: receita:lingote_aco | usos: receita:rifle_energia
+lingote_bronze | materials | ícone=NÃO | fontes: receita:lingote_bronze | usos: receita:adaga_bronze, receita:enxada_bronze, receita:espada_bronze, receita:espada_curta, receita:foice_bronze, receita:maca_bronze, receita:machado_bronze, receita:pa_bronze, receita:picareta_bronze
+lingote_cobre | materials | ícone=NÃO | fontes: receita:lingote_cobre | usos: receita:celula_energia, receita:circuito, receita:lingote_bronze, receita:municao_pistola
+lingote_estanho | materials | ícone=NÃO | fontes: receita:lingote_estanho | usos: receita:lingote_bronze
+lingote_ferro | materials | ícone=NÃO | fontes: receita:lingote_ferro | usos: receita:enxada_ferro, receita:foice_ferro, receita:lamina_ferro, receita:lingote_aco, receita:machado_ferro, receita:martelo_ferro, receita:pa_ferro, receita:picareta_ferro, receita:pistola_basica, missao:ferreiro_1
+lingote_ouro | materials | ícone=sim | fontes: receita:lingote_ouro | usos: 
+lingote_prata | materials | ícone=NÃO | fontes: receita:lingote_prata | usos: 
+maca_bronze | tools | ícone=sim modelo=sim | fontes: receita:maca_bronze | usos: 
+maca_madeira | tools | ícone=sim modelo=sim | fontes: receita:maca_madeira | usos: 
+machadinha | tools | ícone=sim modelo=sim | fontes: receita:machadinha | usos: 
+machado | materials | ícone=NÃO modelo=sim | fontes:  | usos: 
+machado_bronze | tools | ícone=sim modelo=sim | fontes: receita:machado_bronze | usos: 
+machado_ferro | tools | ícone=sim modelo=sim | fontes: receita:machado_ferro, loja:lenhador | usos: 
+machado_pedra | tools | ícone=sim modelo=sim | fontes: receita:machado_pedra, loja:ferreiro, loja:lenhador | usos: 
+male_peasant_chest | gear | ícone=NÃO | fontes:  | usos: 
+male_peasant_feet | gear | ícone=NÃO | fontes:  | usos: 
+male_peasant_legs | gear | ícone=NÃO | fontes:  | usos: 
+male_ranger_bracelet | gear | ícone=NÃO | fontes:  | usos: 
+male_ranger_chest | gear | ícone=NÃO | fontes:  | usos: 
+male_ranger_feet | gear | ícone=NÃO | fontes:  | usos: 
+male_ranger_head | gear | ícone=NÃO | fontes:  | usos: 
+male_ranger_legs | gear | ícone=NÃO | fontes:  | usos: 
+male_ranger_waist | gear | ícone=NÃO | fontes:  | usos: 
+martelo_ferro | tools | ícone=sim modelo=sim | fontes: receita:martelo_ferro | usos: 
+martelo_pedra | tools | ícone=sim modelo=sim | fontes: receita:martelo_pedra, loja:ferreiro | usos: 
+minerio_cobre | materials | ícone=NÃO | fontes:  | usos: receita:lingote_cobre, missao:minerador_2
+minerio_estanho | materials | ícone=NÃO | fontes:  | usos: receita:lingote_estanho
+minerio_ferro | materials | ícone=sim | fontes:  | usos: receita:lingote_ferro
+muda | materials | ícone=NÃO | fontes: coleta:tree | usos: 
+municao_pistola | materials | ícone=sim | fontes: receita:municao_pistola | usos: 
+osso | materials | ícone=sim | fontes: mob:boar, mob:wolf | usos: receita:vara_pesca, receita:adaga_pedra
+pa | materials | ícone=NÃO modelo=não | fontes:  | usos: 
+pa_bronze | tools | ícone=NÃO modelo=não | fontes: receita:pa_bronze | usos: 
+pa_ferro | tools | ícone=NÃO modelo=não | fontes: receita:pa_ferro | usos: 
+pa_pedra | tools | ícone=NÃO modelo=não | fontes: receita:pa_pedra | usos: 
+pederneira | materials | ícone=NÃO | fontes: coleta:rock | usos: receita:flecha, receita:lanca_madeira
+pedra | materials | ícone=NÃO | fontes: coleta:rock | usos: receita:adaga_pedra, receita:enxada_pedra, receita:faca_pedra, receita:foice_pedra, receita:maca_madeira, receita:machadinha, receita:machado_pedra, receita:martelo_pedra, receita:pa_pedra, receita:picareta_pedra, missao:minerador_1
+pele | materials | ícone=NÃO | fontes: mob:boar, mob:rabbit, mob:wolf | usos: receita:cantil
+pena | materials | ícone=NÃO | fontes:  | usos: receita:flecha
+pepita | materials | ícone=NÃO | fontes: coleta:rock | usos: 
+pepita_cobre | materials | ícone=NÃO | fontes:  | usos: 
+pepita_estanho | materials | ícone=NÃO | fontes:  | usos: 
+pepita_ferro | materials | ícone=NÃO | fontes:  | usos: 
+pepita_ouro | materials | ícone=NÃO | fontes:  | usos: receita:lingote_ouro
+pepita_prata | materials | ícone=NÃO | fontes:  | usos: receita:lingote_prata
+picareta | materials | ícone=NÃO modelo=sim | fontes:  | usos: 
+picareta_bronze | tools | ícone=NÃO modelo=não | fontes: receita:picareta_bronze | usos: 
+picareta_ferro | tools | ícone=NÃO modelo=não | fontes: receita:picareta_ferro, loja:minerador | usos: 
+picareta_pedra | tools | ícone=NÃO modelo=não | fontes: receita:picareta_pedra, loja:ferreiro, loja:minerador | usos: 
+pistola_basica | tools | ícone=NÃO modelo=não | fontes: receita:pistola_basica | usos: 
+pocao_energia | consumables | ícone=sim | fontes: receita:pocao_energia, loja:alquimista | usos: 
+pocao_vida | consumables | ícone=sim | fontes: receita:pocao_vida, loja:alquimista, loja:curandeiro | usos: missao:alquimista_1
+resina | materials | ícone=NÃO | fontes:  | usos: 
+rifle_energia | tools | ícone=NÃO modelo=não | fontes: receita:rifle_energia | usos: 
+sementes | materials | ícone=NÃO | fontes: loja:herbalista | usos: 
+serra_ferro | tools | ícone=NÃO modelo=não | fontes: receita:serra_ferro | usos: 
+tabua | materials | ícone=NÃO | fontes: receita:tabua, loja:carpinteiro, loja:lenhador | usos: missao:lenhador_2
+tecido | materials | ícone=NÃO | fontes: receita:tecido | usos: 
+tronco | materials | ícone=NÃO | fontes: coleta:tree | usos: receita:lanca_madeira, receita:carvao, receita:tabua, missao:lenhador_1
+vara_pesca | tools | ícone=NÃO modelo=não | fontes: receita:vara_pesca | usos: 
+
+=== ITENS SEM ÍCONE (arte a procurar) ===
+arbusto (materials)
+areia (materials)
+argila (materials)
+bandagem (consumables)
+botas (gear)
+cabo (materials)
+cantil (consumables)
+carne_crua (materials)
+carvao (materials)
+celula_energia (materials)
+circuito (materials)
+coin (materials)
+colete (gear)
+corda (materials)
+couro (materials)
+elmo (gear)
+enxada (materials)
+enxada_bronze (tools)
+enxada_ferro (tools)
+enxada_pedra (tools)
+erva (materials)
+faca_pedra (tools)
+fibra (materials)
+foice (materials)
+foice_bronze (tools)
+foice_ferro (tools)
+foice_pedra (tools)
+fruta (materials)
+galho (materials)
+grama (materials)
+graveto (materials)
+lamina_ferro (materials)
+lanca_madeira (tools)
+lingote_aco (materials)
+lingote_bronze (materials)
+lingote_cobre (materials)
+lingote_estanho (materials)
+lingote_ferro (materials)
+lingote_prata (materials)
+machado (materials)
+male_peasant_chest (gear)
+male_peasant_feet (gear)
+male_peasant_legs (gear)
+male_ranger_bracelet (gear)
+male_ranger_chest (gear)
+male_ranger_feet (gear)
+male_ranger_head (gear)
+male_ranger_legs (gear)
+male_ranger_waist (gear)
+minerio_cobre (materials)
+minerio_estanho (materials)
+muda (materials)
+pa (materials)
+pa_bronze (tools)
+pa_ferro (tools)
+pa_pedra (tools)
+pederneira (materials)
+pedra (materials)
+pele (materials)
+pena (materials)
+pepita (materials)
+pepita_cobre (materials)
+pepita_estanho (materials)
+pepita_ferro (materials)
+pepita_ouro (materials)
+pepita_prata (materials)
+picareta (materials)
+picareta_bronze (tools)
+picareta_ferro (tools)
+picareta_pedra (tools)
+pistola_basica (tools)
+resina (materials)
+rifle_energia (tools)
+sementes (materials)
+serra_ferro (tools)
+tabua (materials)
+tecido (materials)
+tronco (materials)
+vara_pesca (tools)
+
+=== ITENS SEM FONTE (impossíveis de obter) ===
+arbusto | usos: 
+areia | usos: receita:celula_energia, receita:circuito
+argila | usos: 
+botas | usos: 
+coin | usos: 
+colete | usos: 
+couro | usos: receita:espada_bronze, receita:espada_curta, receita:espada_ferro, receita:maca_bronze
+elmo | usos: 
+enxada | usos: 
+foice | usos: 
+galho | usos: receita:arco, receita:vara_pesca
+grama | usos: 
+machado | usos: 
+male_peasant_chest | usos: 
+male_peasant_feet | usos: 
+male_peasant_legs | usos: 
+male_ranger_bracelet | usos: 
+male_ranger_chest | usos: 
+male_ranger_feet | usos: 
+male_ranger_head | usos: 
+male_ranger_legs | usos: 
+male_ranger_waist | usos: 
+minerio_cobre | usos: receita:lingote_cobre, missao:minerador_2
+minerio_estanho | usos: receita:lingote_estanho
+minerio_ferro | usos: receita:lingote_ferro
+pa | usos: 
+pena | usos: receita:flecha
+pepita_cobre | usos: 
+pepita_estanho | usos: 
+pepita_ferro | usos: 
+pepita_ouro | usos: receita:lingote_ouro
+pepita_prata | usos: receita:lingote_prata
+picareta | usos: 
+resina | usos: 
+
+=== ITENS ÓRFÃOS (sem fonte e sem uso) ===
+arbusto
+argila
+botas
+coin
+colete
+elmo
+enxada
+foice
+grama
+machado
+male_peasant_chest
+male_peasant_feet
+male_peasant_legs
+male_ranger_bracelet
+male_ranger_chest
+male_ranger_feet
+male_ranger_head
+male_ranger_legs
+male_ranger_waist
+pa
+pepita_cobre
+pepita_estanho
+pepita_ferro
+picareta
+resina
+
+=== RECEITAS (id | resultado | estação | skill nível | ingredientes) ===
+adaga_bronze | adaga_bronze x1 | hand | smithing 2 | 1x lingote_bronze, 1x cabo
+arco | arco x1 | hand | carpentry 2 | 2x galho [SEM FONTE], 1x corda  <<< BLOQUEADA
+celula_energia | celula_energia x1 | hand | smithing 6 | 2x lingote_cobre, 1x circuito, 1x areia [SEM FONTE]  <<< BLOQUEADA
+circuito | circuito x1 | hand | smithing 4 | 1x lingote_cobre, 2x areia [SEM FONTE]  <<< BLOQUEADA
+enxada_bronze | enxada_bronze x1 | hand | smithing 3 | 2x lingote_bronze, 1x cabo, 1x corda
+enxada_ferro | enxada_ferro x1 | hand | smithing 4 | 2x lingote_ferro, 1x cabo, 1x corda
+espada_bronze | espada_bronze x1 | hand | smithing 4 | 3x lingote_bronze, 1x cabo, 1x couro [SEM FONTE]  <<< BLOQUEADA
+espada_curta | espada_curta x1 | hand | smithing 3 | 2x lingote_bronze, 1x cabo, 1x couro [SEM FONTE]  <<< BLOQUEADA
+espada_ferro | espada_ferro x1 | hand | smithing 5 | 2x lamina_ferro, 1x cabo, 1x couro [SEM FONTE]  <<< BLOQUEADA
+flecha | flecha x4 | hand | carpentry 2 | 2x graveto, 1x pena [SEM FONTE], 1x pederneira  <<< BLOQUEADA
+foice_bronze | foice_bronze x1 | hand | smithing 3 | 2x lingote_bronze, 1x cabo, 1x corda
+foice_ferro | foice_ferro x1 | hand | smithing 4 | 2x lingote_ferro, 1x cabo, 1x corda
+lamina_ferro | lamina_ferro x1 | hand | smithing 2 | 2x lingote_ferro
+lanca_madeira | lanca_madeira x1 | hand | carpentry 2 | 1x tronco, 1x fibra, 1x pederneira
+lingote_aco | lingote_aco x1 | hand | smithing 6 | 2x lingote_ferro, 2x carvao
+lingote_bronze | lingote_bronze x2 | hand | smithing 3 | 2x lingote_cobre, 1x lingote_estanho
+lingote_cobre | lingote_cobre x1 | hand | smithing 1 | 2x minerio_cobre [SEM FONTE], 1x carvao  <<< BLOQUEADA
+lingote_estanho | lingote_estanho x1 | hand | smithing 1 | 2x minerio_estanho [SEM FONTE], 1x carvao  <<< BLOQUEADA
+lingote_ferro | lingote_ferro x1 | hand | smithing 1 | 2x minerio_ferro [SEM FONTE], 1x carvao  <<< BLOQUEADA
+lingote_ouro | lingote_ouro x1 | hand | smithing 6 | 5x pepita_ouro [SEM FONTE], 1x carvao  <<< BLOQUEADA
+lingote_prata | lingote_prata x1 | hand | smithing 4 | 5x pepita_prata [SEM FONTE], 1x carvao  <<< BLOQUEADA
+maca_bronze | maca_bronze x1 | hand | smithing 4 | 3x lingote_bronze, 1x cabo, 1x couro [SEM FONTE]  <<< BLOQUEADA
+machado_bronze | machado_bronze x1 | hand | smithing 3 | 2x lingote_bronze, 1x cabo, 1x corda
+machado_ferro | machado_ferro x1 | hand | smithing 4 | 2x lingote_ferro, 1x cabo, 1x corda
+martelo_ferro | martelo_ferro x1 | hand | smithing 4 | 3x lingote_ferro, 1x cabo
+municao_pistola | municao_pistola x10 | hand | smithing 5 | 1x lingote_cobre, 1x carvao
+pa_bronze | pa_bronze x1 | hand | smithing 3 | 2x lingote_bronze, 1x cabo, 1x corda
+pa_ferro | pa_ferro x1 | hand | smithing 4 | 2x lingote_ferro, 1x cabo, 1x corda
+picareta_bronze | picareta_bronze x1 | hand | smithing 3 | 3x lingote_bronze, 1x cabo, 1x corda
+picareta_ferro | picareta_ferro x1 | hand | smithing 4 | 3x lingote_ferro, 1x cabo, 1x corda
+pistola_basica | pistola_basica x1 | hand | smithing 6 | 3x lingote_ferro, 1x circuito, 1x cabo
+pocao_energia | pocao_energia x1 | hand | alchemy 3 | 3x fruta, 1x erva, 1x cantil
+pocao_vida | pocao_vida x1 | hand | alchemy 1 | 3x erva, 1x cantil
+rifle_energia | rifle_energia x1 | hand | smithing 10 | 3x lingote_aco, 2x circuito, 1x celula_energia
+serra_ferro | serra_ferro x1 | hand | smithing 5 | 1x lamina_ferro, 1x cabo, 1x corda
+vara_pesca | vara_pesca x1 | hand | carpentry 2 | 1x galho [SEM FONTE], 2x corda, 1x osso  <<< BLOQUEADA
+adaga_pedra | adaga_pedra x1 | hand | carpentry 1 | 2x pedra, 1x osso, 1x fibra
+bandagem | bandagem x2 | hand | healing 1 | 3x fibra, 1x erva
+cabo | cabo x1 | hand | carpentry 1 | 2x graveto
+cantil | cantil x1 | hand | carpentry 1 | 2x pele, 1x corda
+carne_cozida | carne_cozida x1 | hand | cooking 1 | 1x carne_crua, 1x graveto
+carvao | carvao x2 | hand | smithing 1 | 2x tronco
+corda | corda x1 | hand | carpentry 1 | 3x fibra
+enxada_pedra | enxada_pedra x1 | hand | carpentry 1 | 2x pedra, 1x cabo, 1x fibra
+faca_pedra | faca_pedra x1 | hand | carpentry 1 | 1x pedra, 1x cabo, 1x fibra
+foice_pedra | foice_pedra x1 | hand | carpentry 1 | 2x pedra, 1x cabo, 2x fibra
+maca_madeira | maca_madeira x1 | hand | carpentry 1 | 1x cabo, 2x pedra, 1x corda
+machadinha | machadinha x1 | hand | carpentry 2 | 2x pedra, 1x cabo, 1x fibra
+machado_pedra | machado_pedra x1 | hand | carpentry 1 | 2x pedra, 1x cabo, 1x fibra
+martelo_pedra | martelo_pedra x1 | hand | carpentry 1 | 2x pedra, 1x cabo, 1x fibra
+pa_pedra | pa_pedra x1 | hand | carpentry 1 | 2x pedra, 1x cabo, 1x fibra
+picareta_pedra | picareta_pedra x1 | hand | carpentry 1 | 3x pedra, 1x cabo, 2x fibra
+tabua | tabua x2 | hand | carpentry 1 | 1x tronco
+tecido | tecido x1 | hand | carpentry 1 | 4x fibra
+
+=== MISSÕES ===
+alquimista_1 | doador=alquimista | req= nv1 | objetivos: COLLECT:pocao_vida x2 | recompensa: 60 moedas, 75 xp, 
+carpinteiro_1 | doador=carpinteiro | req= nv1 | objetivos: COLLECT:corda x3 | recompensa: 40 moedas, 75 xp, 
+cozinheiro_1 | doador=cozinheiro | req= nv1 | objetivos: COLLECT:carne_cozida x3 | recompensa: 40 moedas, 75 xp, 
+cozinheiro_2 | doador=cozinheiro | req=cozinheiro_1 nv1 | objetivos: KILL:boar x2, COLLECT:carne_crua x4 | recompensa: 70 moedas, 150 xp, 
+curandeiro_1 | doador=curandeiro | req= nv1 | objetivos: COLLECT:bandagem x3 | recompensa: 50 moedas, 75 xp, 
+ferreiro_1 | doador=ferreiro | req= nv1 | objetivos: COLLECT:lingote_ferro x3 | recompensa: 100 moedas, 100 xp, 
+herbalista_1 | doador=herbalista | req= nv1 | objetivos: COLLECT:erva x8 | recompensa: 25 moedas, 75 xp, 
+herbalista_2 | doador=herbalista | req=herbalista_1 nv1 | objetivos: SKILL_LEVEL:herbalism x3, COLLECT:fibra x10 | recompensa: 50 moedas, 150 xp, 
+herbalista_3 | doador=herbalista | req=herbalista_2 nv1 | objetivos: KILL:rabbit x5 | recompensa: 45 moedas, 100 xp, 
+lenhador_1 | doador=lenhador | req= nv1 | objetivos: COLLECT:tronco x10 | recompensa: 30 moedas, 75 xp, 
+lenhador_2 | doador=lenhador | req=lenhador_1 nv1 | objetivos: COLLECT:tabua x5 | recompensa: 60 moedas, 125 xp, 
+lenhador_3 | doador=lenhador | req=lenhador_2 nv1 | objetivos: KILL:wolf x3 | recompensa: 70 moedas, 150 xp, 
+minerador_1 | doador=minerador | req= nv1 | objetivos: COLLECT:pedra x15 | recompensa: 30 moedas, 75 xp, 
+minerador_2 | doador=minerador | req=minerador_1 nv1 | objetivos: COLLECT:minerio_cobre x8 | recompensa: 80 moedas, 125 xp, 5x carvao
+
+=== NPCs (profissão | receitas | missões | loja) ===
+alquimista | alchemy | receitas=2 | missões=1 | loja: pocao_vida, pocao_energia, cantil, erva
+carpinteiro | carpentry | receitas=4 | missões=1 | loja: tabua, corda, cabo, graveto
+cozinheiro | cooking | receitas=0 | missões=2 | loja: carne_cozida, fruta, cantil
+curandeiro | healing | receitas=0 | missões=1 | loja: bandagem, pocao_vida, erva
+ferreiro | smithing | receitas=30 | missões=1 | loja: adaga_pedra, martelo_pedra, machado_pedra, picareta_pedra
+herbalista | herbalism | receitas=0 | missões=3 | loja: erva, sementes, fibra, foice_pedra
+lenhador | woodcutting | receitas=0 | missões=3 | loja: tabua, machado_pedra, machado_ferro
+minerador | mining | receitas=0 | missões=2 | loja: picareta_pedra, picareta_ferro, carvao
+
+=== MOBS (id | nível | drops) ===
+boar | nv3 | carne_crua 90%, pele 60%, osso 40%
+rabbit | nv1 | carne_crua 80%, pele 50%
+wolf | nv2 | pele 70%, osso 50%, carne_crua 60%

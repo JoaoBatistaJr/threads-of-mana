@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://gpwdy7cm3wv"
+path="res://.godot/imported/farewell_6_meghan.wav-0b25f67a7b9207758bf39c7fb16a34e3.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Farewell/Female/Meghan Christian/farewell_6_meghan.wav"
+dest_files=["res://.godot/imported/farewell_6_meghan.wav-0b25f67a7b9207758bf39c7fb16a34e3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

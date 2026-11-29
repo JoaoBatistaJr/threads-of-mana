@@ -86,6 +86,7 @@ var _combat_until: Dictionary = {}   # servidor: peer -> msec até sair do comba
 var _leave_action := ""              # cliente: o que fazer quando o servidor liberar a saída
 var _want_gather := false
 var _bot_gather_t := 0.0
+var _bot_equipped := false
 var _gather_progress := 0.0
 var _gather_bar: ProgressBar
 var dev := false
@@ -134,6 +135,7 @@ func _ready() -> void:
 	add_child(_rig)
 	var layer := CanvasLayer.new()
 	_hud = Hud.new()
+	_hud.chat_submitted.connect(_on_chat_submitted)
 	_hud.set_identity(player_name, 1)
 	layer.add_child(_hud)
 	_label = Label.new()
@@ -160,8 +162,10 @@ func _ready() -> void:
 	_char_tab = CharacterTab.new()
 	_char_tab.spend.connect(func(a: String): spend_attribute.rpc_id(1, a))
 	_char_tab.reset.connect(func(): reset_attributes.rpc_id(1))
+	_inv_tab.equip_request.connect(func(u: String, sl: String): equip.rpc_id(1, u, sl))
+	_inv_tab.unequip_request.connect(func(sl: String): unequip.rpc_id(1, sl))
+	_inv_tab.sort_request.connect(func(): sort_inventory.rpc_id(1))
 	_menu.add_tab("inventory", "Inventário", "I", _inv_tab)
-	_menu.add_tab("crafting", "Criação", "B")
 	_menu.add_tab("character", "Personagem", "C", _char_tab)
 	_menu.add_tab("map", "Mapa", "M")
 	_menu.add_tab("skills", "Habilidades", "K", _skills_tab)
@@ -209,6 +213,8 @@ func _on_peer_disconnected(id: int) -> void:
 	var p: ServerPlayer = _players.get(id)
 	_players.erase(id)
 	_inv_items.destroy_owner(_owner_of(id), "desconexão")
+	_inv_items.destroy_owner(_eq_owner(id), "desconexão")
+	_inv_items.capacity.erase(_eq_owner(id))
 	_inv_items.capacity.erase(_owner_of(id))
 	print("[server] -%d '%s' (total %d)" % [id, p.display_name if p else "?", _players.size()])
 	if p:
@@ -242,8 +248,19 @@ func register(requested_name: String, protocol: int) -> void:
 	p.state.pos = Vector3(randf_range(-5.0, 5.0), 0.0, randf_range(-5.0, 5.0))
 	p.state.pos.y = _terrain.height(p.state.pos.x, p.state.pos.z)   # cidade inicial (spawn em 0,0)
 	_players[id] = p
-	_inv_items.set_capacity(_owner_of(id), Const.INVENTORY_SLOTS)
+	_inv_items.set_capacity(_eq_owner(id), 64)
 	_send_progress(id)
+	_send_equipment(id)
+	for kit in PlayerRules.current().starting_items:
+		if kit != null:
+			_inv_items.mint(kit, 1, _owner_of(id), "kit inicial")
+	_send_inventory(id)
+	if OS.has_environment("THREADS_TEST_GEAR") or OS.has_feature("dev_server"):   # só servidor de teste local
+		for gid in ["anel_bronze", "anel_rubi", "armadura_bronze", "coroa_bronze", "adaga_ouro", "arco"]:
+			var gi := ItemRegistry.get_item(gid)
+			if gi != null:
+				_inv_items.mint(gi, 1, _owner_of(id), "teste")
+		_send_inventory(id)
 	for b in _loot.bags.values():
 		loot_state.rpc_id(id, b.id, b.pos, true)
 	for other in _players:
@@ -384,7 +401,188 @@ func _grant_xp(id: int, info: HarvestInfo) -> void:
 
 
 func _send_progress(id: int) -> void:
-	progress_sync.rpc_id(id, _players[id].progress_data.to_dict())
+	var pr: PlayerProgress = _players[id].progress_data
+	_inv_items.set_capacity(_owner_of(id), int(StatCalc.compute(pr, true)["inventory_slots"]))
+	progress_sync.rpc_id(id, pr.to_dict())
+
+
+# ---------- equipamento (servidor) ----------
+# Itens vestidos ficam com o dono "equip:<id>" e o campo "slot"; o servidor valida tudo.
+
+func _eq_owner(id: int) -> String:
+	return "equip:%d" % id
+
+
+func _eq_entry(id: int, slot: String) -> Dictionary:
+	for e in _inv_items.owned_by(_eq_owner(id)):
+		if e.get("slot", "") == slot:
+			return e
+	return {}
+
+
+func _worn(id: int) -> Dictionary:
+	var out := {}
+	for e in _inv_items.owned_by(_eq_owner(id)):
+		out[e.get("slot", "")] = e.data
+	return out
+
+
+func _free_slots(id: int) -> int:
+	var o := _owner_of(id)
+	return int(_inv_items.capacity.get(o, 0)) - _inv_items.owned_by(o).size()
+
+
+# Recalcula os bônus de equipamento, reenvia progressão, equipamento e inventário.
+func _gear_changed(id: int) -> void:
+	var pr: PlayerProgress = _players[id].progress_data
+	pr.gear_attrs = {}
+	pr.gear_stats = {}
+	pr.gear_defense = 0.0
+	for e in _inv_items.owned_by(_eq_owner(id)):
+		if e.data is GearData:
+			var g: GearData = e.data
+			pr.gear_defense += g.defense
+			for a in g.bonus_attributes:
+				pr.gear_attrs[a] = int(pr.gear_attrs.get(a, 0)) + int(g.bonus_attributes[a])
+			for k in g.stats:
+				pr.gear_stats[k] = float(pr.gear_stats.get(k, 0.0)) + float(g.stats[k])
+	_send_progress(id)
+	_send_equipment(id)
+	_send_inventory(id)
+
+
+func _send_equipment(id: int) -> void:
+	var rows: Array = []
+	for e in _inv_items.owned_by(_eq_owner(id)):
+		rows.append([e.uid, e.data.id, snappedf(float(e.get("quality", 0.0)), 0.1), e.get("slot", "")])
+	equip_sync.rpc_id(id, rows)
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func equip(uid: String, slot: String) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if not _players.has(id):
+		return
+	var pr: PlayerProgress = _players[id].progress_data
+	var e: Dictionary = _inv_items.items.get(uid, {})
+	if e.is_empty() or e.owner != _owner_of(id) or int(e.amount) != 1:
+		return
+	var item: ItemData = e.data
+	if not EquipRules.can_equip(item):
+		return
+	var worn := _worn(id)
+	if slot == "":
+		slot = EquipRules.pick_slot(item, worn)
+	var err := EquipRules.error(item, slot, worn.get(EquipRules.MAIN))
+	if err == "":
+		var levels := {}
+		for sk in pr.skills:
+			levels[sk] = pr.skill_level(sk)
+		var attrs := {}
+		for a in PlayerProgress.ATTRIBUTES:
+			attrs[a] = StatCalc.attr_total(pr, a, true)
+		var unmet := item.unmet_requirements(levels, attrs, PlayerProgress.BASE_ATTRIBUTE)
+		if not unmet.is_empty():
+			err = "Requer " + ", ".join(unmet)
+	if err != "":
+		notice.rpc_id(id, err)
+		return
+	var back: Array = []
+	var old := _eq_entry(id, slot)
+	if not old.is_empty():
+		back.append(old)
+	if slot == EquipRules.MAIN and item is ToolData and (item as ToolData).hand_count() >= 2:
+		var off := _eq_entry(id, EquipRules.OFF)
+		if not off.is_empty():
+			back.append(off)
+	if back.size() > _free_slots(id) + 1:
+		notice.rpc_id(id, "Inventário cheio")
+		return
+	if not _inv_items.move(uid, _owner_of(id), _eq_owner(id), "equipar", 1):
+		return
+	e["slot"] = slot
+	for b in back:
+		_inv_items.move(b.uid, _eq_owner(id), _owner_of(id), "desequipar")
+		b.erase("slot")
+	_gear_changed(id)
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func unequip(slot: String) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if not _players.has(id):
+		return
+	var e := _eq_entry(id, slot)
+	if e.is_empty():
+		return
+	var back: Array = [e]
+	if slot == EquipRules.MAIN:
+		var off := _eq_entry(id, EquipRules.OFF)
+		if not off.is_empty() and off.data is ToolData:
+			back.append(off)   # arma na mão secundária exige arma principal
+	if back.size() > _free_slots(id):
+		notice.rpc_id(id, "Inventário cheio")
+		return
+	for b in back:
+		_inv_items.move(b.uid, _eq_owner(id), _owner_of(id), "desequipar")
+		b.erase("slot")
+	_gear_changed(id)
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func chat_send(text: String) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if not _players.has(id):
+		return
+	var t := text.strip_edges().left(200)
+	if t.is_empty():
+		return
+	for pid in _players:
+		chat_msg.rpc_id(pid, _players[id].display_name, t)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func chat_msg(from: String, text: String) -> void:
+	if _hud != null:
+		_hud.add_chat("Geral", "%s: %s" % [from, text])
+
+
+const SORT_ORDER := ["tools", "gear", "consumables", "materials"]
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func sort_inventory() -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if not _players.has(id):
+		return
+	var mine := _inv_items.owned_by(_owner_of(id))
+	mine.sort_custom(func(a, b):
+		var ca := SORT_ORDER.find(a.data.category)
+		var cb := SORT_ORDER.find(b.data.category)
+		if ca != cb:
+			return ca < cb
+		return ItemRegistry.display_name(a.data.id) < ItemRegistry.display_name(b.data.id))
+	for e in mine:
+		_inv_items.items.erase(e.uid)
+	for e in mine:
+		_inv_items.items[e.uid] = e
+	_send_inventory(id)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func equip_sync(rows: Array) -> void:
+	if is_server:
+		return
+	if is_bot:
+		print("[bot] equipamento: ", rows)
+	_inv_tab.show_equipment(rows)
 
 
 @rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
@@ -413,6 +611,7 @@ func progress_sync(data: Dictionary) -> void:
 	_prog.from_dict(data)
 	if _menu != null:
 		_skills_tab.show_progress(_prog)
+		_inv_tab.set_capacity(int(StatCalc.compute(_prog, true)["inventory_slots"]))
 		_char_tab.show_progress(_prog)
 		_hud.set_identity(player_name, _prog.level)
 
@@ -833,6 +1032,13 @@ func _reconcile(me: int, pos: Vector3, vel: Vector3, yaw: float, ack: int) -> vo
 	_local = s
 
 
+func _on_chat_submitted(channel: String, text: String) -> void:
+	if channel == "Geral":
+		chat_send.rpc_id(1, text)
+	else:
+		_hud.add_chat(channel, "Canal indisponível por enquanto.")
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if is_server or is_bot or not _local_ready:
 		return
@@ -848,7 +1054,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_label.visible = not _label.visible
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		const TAB_KEYS := {KEY_I: "inventory", KEY_B: "crafting", KEY_C: "character", KEY_M: "map",
+		const TAB_KEYS := {KEY_I: "inventory", KEY_C: "character", KEY_M: "map",
 			KEY_K: "skills", KEY_J: "quests", KEY_L: "codex", KEY_O: "cards"}
 		if TAB_KEYS.has(event.physical_keycode):
 			_menu.toggle_tab(TAB_KEYS[event.physical_keycode])
@@ -887,6 +1093,16 @@ func _update_hud() -> void:
 func _client_tick() -> void:
 	if _closing or not _local_ready or not multiplayer.has_multiplayer_peer():
 		return
+	if is_bot and OS.has_environment("THREADS_TEST_GEAR") and not _bot_equipped and _inv.size() >= 6:
+		_bot_equipped = true
+		for r in _inv:
+			var it := ItemRegistry.get_item(r[1])
+			if it != null and EquipRules.can_equip(it):
+				equip.rpc_id(1, r[0], "")
+		await get_tree().create_timer(1.0).timeout
+		equip.rpc_id(1, _inv[0][0], "ring_1")   # slot errado de propósito: deve ser recusado
+		unequip.rpc_id(1, "head")
+		sort_inventory.rpc_id(1)
 	if bot_gather:
 		_bot_gather_t += Const.DT
 		if _bot_gather_t >= 1.0:

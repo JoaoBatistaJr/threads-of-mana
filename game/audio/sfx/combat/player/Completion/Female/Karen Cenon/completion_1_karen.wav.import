@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b3tk45cau73ja"
+path="res://.godot/imported/completion_1_karen.wav-e732dcbe8fd2081fe72d56ff7a53fc54.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Completion/Female/Karen Cenon/completion_1_karen.wav"
+dest_files=["res://.godot/imported/completion_1_karen.wav-e732dcbe8fd2081fe72d56ff7a53fc54.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dvvbbugxenrlv"]
+
+[ext_resource type="Script" uid="uid://dw0nfhmsy8dnm" path="res://debug/outfit_item_generator.gd" id="1_og"]
+[ext_resource type="PackedScene" uid="uid://exwy4pcj2rr3" path="res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf" id="2_kvy6y"]
+
+[node name="OutfitItemGenerator" type="Node" unique_id=1158085809]
+script = ExtResource("1_og")
+outfit_scene = ExtResource("2_kvy6y")
+name_pt = "Camponês"
+name_en = "Peasant"

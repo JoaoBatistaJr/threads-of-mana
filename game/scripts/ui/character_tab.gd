@@ -1,15 +1,14 @@
 class_name CharacterTab
 extends HBoxContainer
 
-# Aba Personagem: à esquerda atributos e pontos livres; à direita nível, XP e status somados.
-# "(+n)" em verde = bônus de equipamento. Pedidos de gastar/redistribuir vão ao servidor.
+# Aba Personagem (como no offline): atributos à esquerda; à direita nível, XP e cartões de status
+# com o valor final. "(+n)" = bônus de equipamento. Gastar/redistribuir pontos é pedido ao servidor.
 
 signal spend(attr: String)
 signal reset
 
+const SPENT := Color(0.68, 0.63, 0.54)
 const GREEN := Color(0.45, 0.85, 0.45)
-const ATTR_COLORS := {"strength": Color(0.85, 0.25, 0.25), "agility": Color(0.4, 0.8, 0.4), "vitality": Color(0.9, 0.3, 0.45),
-	"intelligence": Color(0.3, 0.6, 0.95), "wisdom": Color(0.65, 0.4, 0.9), "luck": Color(0.3, 0.8, 0.5)}
 
 var _left := VBoxContainer.new()
 var _right := VBoxContainer.new()
@@ -17,19 +16,19 @@ var _right := VBoxContainer.new()
 
 func _init() -> void:
 	add_theme_constant_override("separation", 10)
-	var lp := _panel(_left, 340)
+	var lp := _panel(1.0, _left)
 	add_child(lp)
-	var rp := _panel(_right, 0)
-	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var rp := _panel(1.2, _right)
 	add_child(rp)
 	show_progress(PlayerProgress.new())
 
 
-func _panel(inner: Control, min_w: int) -> PanelContainer:
+func _panel(ratio: float, inner: Control) -> PanelContainer:
 	var pc := PanelContainer.new()
-	pc.custom_minimum_size = Vector2(min_w, 0)
-	pc.add_theme_stylebox_override("panel", UiTheme.inner_panel(14))
-	inner.add_theme_constant_override("separation", 6)
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pc.size_flags_stretch_ratio = ratio
+	pc.add_theme_stylebox_override("panel", UiTheme.inner_panel(10))
+	inner.add_theme_constant_override("separation", 5)
 	pc.add_child(inner)
 	return pc
 
@@ -40,104 +39,115 @@ func _clear(box: Control) -> void:
 		c.queue_free()
 
 
-func _title(text: String, size := 20) -> Label:
+func _label(text: String, size: int, color: Color = UiTheme.TEXT) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_override("font", UiTheme.title_font())
 	l.add_theme_font_size_override("font_size", size)
-	return l
-
-
-func _bonus(text: String) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_color_override("font_color", GREEN)
+	l.add_theme_color_override("font_color", color)
 	return l
 
 
 func show_progress(p: PlayerProgress) -> void:
 	_clear(_left)
 	_clear(_right)
-	# --- esquerda: atributos
-	_left.add_child(UiTheme.section_title("Atributos"))
-	var free := Label.new()
-	free.text = "Pontos livres: %d" % p.free_points
-	free.add_theme_color_override("font_color", UiTheme.GOLD if p.free_points > 0 else UiTheme.MUTED)
-	_left.add_child(free)
+	_left.add_child(UiTheme.section_title("Atributos", 15))
+	_left.add_child(_label("Pontos livres: %d" % p.free_points, 13, UiTheme.GOLD if p.free_points > 0 else SPENT))
 	for a in PlayerProgress.ATTRIBUTES:
-		var slot := PanelContainer.new()
-		slot.add_theme_stylebox_override("panel", UiTheme.slot_box())
-		slot.custom_minimum_size = Vector2(0, 46)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		slot.add_child(row)
-		var ic := ColorRect.new()
-		ic.color = ATTR_COLORS[a]
-		ic.custom_minimum_size = Vector2(26, 26)
-		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		row.add_child(ic)
-		var n := Label.new()
-		n.text = StatCalc.ATTR_NAMES[a]
-		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(n)
-		var v := Label.new()
-		v.text = str(p.attribute(a))
-		v.add_theme_color_override("font_color", UiTheme.GOLD)
-		v.add_theme_font_size_override("font_size", 18)
-		row.add_child(v)
-		var gb := int(p.gear_attrs.get(a, 0))
-		if gb != 0:
-			row.add_child(_bonus("(%s%d)" % ["+" if gb > 0 else "", gb]))
-		var b := Button.new()
-		b.text = "+"
-		b.focus_mode = Control.FOCUS_NONE
-		b.disabled = p.free_points < 1
-		b.pressed.connect(func(): spend.emit(a))
-		row.add_child(b)
-		_left.add_child(slot)
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_left.add_child(spacer)
+		_left.add_child(_attr_row(p, a))
+	var sp := Control.new()
+	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_left.add_child(sp)
 	var rb := Button.new()
 	rb.text = "Redistribuir pontos"
+	rb.add_theme_font_size_override("font_size", 11)
 	rb.focus_mode = Control.FOCUS_NONE
+	rb.size_flags_horizontal = Control.SIZE_SHRINK_END
 	rb.pressed.connect(func(): reset.emit())
 	_left.add_child(rb)
 
-	# --- direita: nível, XP e status
-	_right.add_child(UiTheme.section_title("Personagem"))
-	var lv := Label.new()
-	lv.text = "Nível %d" % p.level
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
+	_right.add_child(head)
+	var badge := LevelBadge.new()
+	badge.custom_minimum_size = Vector2(40, 40)
+	badge.level = p.level
+	head.add_child(badge)
+	var hc := VBoxContainer.new()
+	hc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(hc)
+	var lv := _label("Nível %d" % p.level, 20, UiTheme.GOLD)
 	lv.add_theme_font_override("font", UiTheme.title_font())
-	lv.add_theme_font_size_override("font_size", 30)
-	lv.add_theme_color_override("font_color", UiTheme.GOLD)
-	_right.add_child(lv)
+	hc.add_child(lv)
 	var need := PlayerProgress.char_xp_for_next(p.level)
 	var bar := ProgressBar.new()
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(0, 14)
 	bar.max_value = 1.0
+	bar.custom_minimum_size.y = 12
 	bar.value = clampf(p.xp / need, 0.0, 1.0) if p.level < PlayerProgress.MAX_CHAR_LEVEL else 1.0
-	_right.add_child(bar)
-	var xp := Label.new()
-	xp.text = "%d / %d XP" % [roundi(p.xp), roundi(need)] if p.level < PlayerProgress.MAX_CHAR_LEVEL else "Nível máximo"
-	xp.add_theme_color_override("font_color", UiTheme.MUTED)
-	_right.add_child(xp)
-	_right.add_child(UiTheme.section_title("Status", 17))
+	hc.add_child(bar)
+	hc.add_child(_label("%d / %d XP" % [int(p.xp), int(need)] if p.level < PlayerProgress.MAX_CHAR_LEVEL else "Nível máximo", 11, UiTheme.MUTED))
+
+	_right.add_child(UiTheme.section_title("Status", 13))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 3)
+	_right.add_child(grid)
 	var total := StatCalc.compute(p, true)
 	var base := StatCalc.compute(p, false)
 	for r in StatCalc.ROWS:
-		var key: String = r[0]
-		var row := HBoxContainer.new()
-		var n := Label.new()
-		n.text = r[1]
-		n.add_theme_color_override("font_color", UiTheme.MUTED)
-		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(n)
-		var diff: float = total[key] - base[key]
-		var val := Label.new()
-		val.text = StatCalc.fmt(total[key], r[2])
-		row.add_child(val)
-		if absf(diff) > 0.0001:
-			row.add_child(_bonus(" (%s)" % StatCalc.fmt(diff, r[2], true)))
-		_right.add_child(row)
+		grid.add_child(_card(r, total[r[0]], total[r[0]] - base[r[0]]))
+
+
+func _card(r: Array, value: float, diff: float) -> Control:
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", UiTheme.inner_panel(4))
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	card.add_child(col)
+	col.add_child(_label(r[1], 10, UiTheme.MUTED))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	col.add_child(row)
+	row.add_child(_label(StatCalc.fmt(value, r[2]), 14, UiTheme.GOLD))
+	if absf(diff) > 0.0001:
+		var b := _label("(%s)" % StatCalc.fmt(diff, r[2], true), 10, GREEN)
+		b.size_flags_vertical = Control.SIZE_SHRINK_END
+		row.add_child(b)
+	return card
+
+
+func _attr_row(p: PlayerProgress, a: String) -> Control:
+	var holder := PanelContainer.new()
+	holder.add_theme_stylebox_override("panel", UiTheme.box(Color(0.035, 0.07, 0.14, 0.95), Color(UiTheme.ACCENT, 0.4), 1, 10))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	holder.add_child(row)
+	var icon := AttrIcon.new()
+	icon.kind = a
+	icon.custom_minimum_size = Vector2(26, 26)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(icon)
+	var n := _label(StatCalc.ATTR_NAMES[a], 13)
+	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(n)
+	var gb := int(p.gear_attrs.get(a, 0))
+	var bonus := _label("(%+d)" % gb if gb != 0 else "", 11, UiTheme.MUTED)
+	bonus.custom_minimum_size.x = 28
+	bonus.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(bonus)
+	var v := _label(str(p.attribute(a) + gb), 15, UiTheme.GOLD)
+	v.custom_minimum_size.x = 22
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(v)
+	var b := Button.new()
+	b.text = "+"
+	b.custom_minimum_size = Vector2(26, 26)
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = p.free_points < 1
+	b.pressed.connect(func(): spend.emit(a))
+	row.add_child(b)
+	return holder

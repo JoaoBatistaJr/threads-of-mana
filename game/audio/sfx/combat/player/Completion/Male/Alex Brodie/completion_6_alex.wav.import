@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bwn1613y8hl1o"
+path="res://.godot/imported/completion_6_alex.wav-d70a30a8eea7bc240558783072a06eaa.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Completion/Male/Alex Brodie/completion_6_alex.wav"
+dest_files=["res://.godot/imported/completion_6_alex.wav-d70a30a8eea7bc240558783072a06eaa.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

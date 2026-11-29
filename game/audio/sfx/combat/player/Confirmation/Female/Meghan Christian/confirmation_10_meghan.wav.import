@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bwy2w865u2a6s"
+path="res://.godot/imported/confirmation_10_meghan.wav-13b43de3e6e9b193a3dd7ec8c84d29dc.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Confirmation/Female/Meghan Christian/confirmation_10_meghan.wav"
+dest_files=["res://.godot/imported/confirmation_10_meghan.wav-13b43de3e6e9b193a3dd7ec8c84d29dc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

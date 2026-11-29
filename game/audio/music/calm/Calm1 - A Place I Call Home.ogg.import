@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://0xrv6o6hsvqf"
+path="res://.godot/imported/Calm1 - A Place I Call Home.ogg-5e380e0ba3646379c9b3668e3cb753c9.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/calm/Calm1 - A Place I Call Home.ogg"
+dest_files=["res://.godot/imported/Calm1 - A Place I Call Home.ogg-5e380e0ba3646379c9b3668e3cb753c9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

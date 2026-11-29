@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfrra2yvou3nl"
+path="res://.godot/imported/greeting_4_meghan.wav-1c0f2bd61b0b7fa0239077d6383588f5.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Greeting/Female/Meghan Christian/greeting_4_meghan.wav"
+dest_files=["res://.godot/imported/greeting_4_meghan.wav-1c0f2bd61b0b7fa0239077d6383588f5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

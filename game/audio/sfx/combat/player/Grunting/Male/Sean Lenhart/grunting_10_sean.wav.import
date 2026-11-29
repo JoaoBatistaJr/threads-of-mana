@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dgmnac0h0sga8"
+path="res://.godot/imported/grunting_10_sean.wav-671584ffc24cc051d6bb4fd80d679af0.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Grunting/Male/Sean Lenhart/grunting_10_sean.wav"
+dest_files=["res://.godot/imported/grunting_10_sean.wav-671584ffc24cc051d6bb4fd80d679af0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

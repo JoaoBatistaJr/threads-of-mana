@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cs6l6vodn7y14"
+path="res://.godot/imported/shouting_8_alex.wav-068385a09b5f5e0c189db1e036ed2a7c.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Shouting/Male/Alex Brodie/shouting_8_alex.wav"
+dest_files=["res://.godot/imported/shouting_8_alex.wav-068385a09b5f5e0c189db1e036ed2a7c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

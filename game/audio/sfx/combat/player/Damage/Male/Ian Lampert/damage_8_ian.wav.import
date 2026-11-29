@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cx2fhs5topk8u"
+path="res://.godot/imported/damage_8_ian.wav-fdc27f657a5f5e325d99e5734fd2bae3.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Damage/Male/Ian Lampert/damage_8_ian.wav"
+dest_files=["res://.godot/imported/damage_8_ian.wav-fdc27f657a5f5e325d99e5734fd2bae3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

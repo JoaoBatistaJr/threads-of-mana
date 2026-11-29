@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://y3shud32bice"
+path="res://.godot/imported/miscellaneous_14_meghan.wav-dc77b758a34b7bbf53bf8ed69bd6d2dd.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Miscellaneous/Female/Meghan Christian/miscellaneous_14_meghan.wav"
+dest_files=["res://.godot/imported/miscellaneous_14_meghan.wav-dc77b758a34b7bbf53bf8ed69bd6d2dd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

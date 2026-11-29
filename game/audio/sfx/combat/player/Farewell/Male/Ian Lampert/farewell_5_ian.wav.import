@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bl2xgr6rq6ypp"
+path="res://.godot/imported/farewell_5_ian.wav-b60e3e8576c5668f0b3215c7540c8a83.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Farewell/Male/Ian Lampert/farewell_5_ian.wav"
+dest_files=["res://.godot/imported/farewell_5_ian.wav-b60e3e8576c5668f0b3215c7540c8a83.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

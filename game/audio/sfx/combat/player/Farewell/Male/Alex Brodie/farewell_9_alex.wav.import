@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dap7g3o2u3bxv"
+path="res://.godot/imported/farewell_9_alex.wav-87d4d39b63d0701620d116cbd601feb5.sample"
+
+[deps]
+
+source_file="res://audio/sfx/combat/player/Farewell/Male/Alex Brodie/farewell_9_alex.wav"
+dest_files=["res://.godot/imported/farewell_9_alex.wav-87d4d39b63d0701620d116cbd601feb5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
