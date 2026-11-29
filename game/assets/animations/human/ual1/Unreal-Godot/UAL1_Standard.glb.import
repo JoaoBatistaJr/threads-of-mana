@@ -39105,6 +39105,11 @@ _subresources={
 "slice_99/start_frame": 0,
 "slices/amount": 0
 }
+},
+"nodes": {
+"PATH:Armature/Skeleton3D": {
+"retarget/bone_map": Resource("res://resources/animation/bonemap_ue.tres")
+}
 }
 }
 gltf/naming_version=2

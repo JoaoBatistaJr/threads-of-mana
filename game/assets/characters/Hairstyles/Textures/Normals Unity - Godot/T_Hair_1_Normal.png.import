@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d18hffieh2nre"
-path="res://.godot/imported/T_Hair_1_Normal.png-17dfb4c270203d93f496410dc8cb87d7.ctex"
+uid="uid://d1i0vikrpfrg8"
+path="res://.godot/imported/T_Hair_1_Normal.png-33b04b4440370e3100737a3f67041af6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Hairstyles/Textures/Normals Unity - Godot/T_Hair_1_Normal.png"
-dest_files=["res://.godot/imported/T_Hair_1_Normal.png-17dfb4c270203d93f496410dc8cb87d7.ctex"]
+source_file="res://assets/characters/Hairstyles/textures/Normals Unity - Godot/T_Hair_1_Normal.png"
+dest_files=["res://.godot/imported/T_Hair_1_Normal.png-33b04b4440370e3100737a3f67041af6.ctex"]
 
 [params]
 

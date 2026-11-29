@@ -1,0 +1,25 @@
+== res://assets/animations/kevin_iglesis/human_basic/Animations/Male/Idles/HumanM@Idle01.fbx
+  tipo: PackedScene
+  Skeleton 'GeneralSkeleton' (56 ossos): Root, Hips, Spine, Chest, RightShoulder, RightUpperArm, RightLowerArm, RightHand, RightIndexProximal, RightIndexIntermediate, RightIndexDistal, RightMiddleProximal, RightMiddleIntermediate, RightMiddleDistal, RightRingProximal, RightRingIntermediate, RightRing
+  clips '' (1): HumanM_Idle01
+  1o clipe 'HumanM_Idle01': 64 tracks, ex.: %GeneralSkeleton:Hips | %GeneralSkeleton:Hips | %GeneralSkeleton:B-spineProxy | %GeneralSkeleton:B-spineProxy
+== res://assets/animations/kevin_iglesis/human_basic/Animations/Female/Idles/HumanF@Idle01.fbx
+  tipo: PackedScene
+  Skeleton 'GeneralSkeleton' (56 ossos): Root, Hips, Spine, Chest, RightShoulder, RightUpperArm, RightLowerArm, RightHand, RightIndexProximal, RightIndexIntermediate, RightIndexDistal, RightMiddleProximal, RightMiddleIntermediate, RightMiddleDistal, RightRingProximal, RightRingIntermediate, RightRing
+  clips '' (1): HumanF_Idle01
+  1o clipe 'HumanF_Idle01': 70 tracks, ex.: %GeneralSkeleton:Hips | %GeneralSkeleton:Hips | %GeneralSkeleton:B-spineProxy | %GeneralSkeleton:B-spineProxy
+== res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf
+  tipo: PackedScene
+  Skeleton 'GeneralSkeleton' (65 ossos): Root, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftUpperArm, LeftLowerArm, LeftHand, LeftIndexProximal, LeftIndexIntermediate, LeftIndexDistal, index_04_leaf_l, LeftMiddleProximal, LeftMiddleIntermediate, LeftMiddleDistal, middle_04_leaf_l, Le
+== res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf
+  tipo: PackedScene
+  Skeleton 'GeneralSkeleton' (65 ossos): Root, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftUpperArm, LeftLowerArm, LeftHand, LeftIndexProximal, LeftIndexIntermediate, LeftIndexDistal, index_04_leaf_l, LeftMiddleProximal, LeftMiddleIntermediate, LeftMiddleDistal, middle_04_leaf_l, Le
+== res://assets/animations/human/ual1/Unreal-Godot/UAL1_Standard.glb
+  tipo: AnimationLibrary
+  clips (43): A_TPose, Crouch_Fwd, Crouch_Idle, Dance, Death01, Driving, Fixing_Kneeling, Hit_Chest, Hit_Head, Idle, Idle_Talking, Idle_Torch, Interact, Jog_Fwd, Jump, Jump_Land, Jump_Start, PickUp_Table, Pistol_Aim_Down, Pistol_Aim_Neutral, Pistol_Aim_Up, Pistol_Idle, Pistol_Reload, Pistol_Shoot, Punch_Cross, Pu
+  1o clipe 'A_TPose': 58 tracks, ex.: %GeneralSkeleton:Hips | %GeneralSkeleton:Hips | %GeneralSkeleton:Chest | %GeneralSkeleton:UpperChest
+== res://assets/animations/human/ual2/Unreal-Godot/UAL2_Standard.glb
+  tipo: PackedScene
+  Skeleton 'GeneralSkeleton' (65 ossos): Root, Hips, Spine, Chest, UpperChest, Neck, Head, LeftShoulder, LeftUpperArm, LeftLowerArm, LeftHand, LeftIndexProximal, LeftIndexIntermediate, LeftIndexDistal, index_04_leaf_l, LeftMiddleProximal, LeftMiddleIntermediate, LeftMiddleDistal, middle_04_leaf_l, Le
+  clips '' (43): A_TPose, Chest_Open, ClimbUp_1m, Consume, Farm_Harvest, Farm_PlantSeed, Farm_Watering, Hit_Knockback, Idle_FoldArms, Idle_Lantern, Idle_No, Idle_Rail, Idle_Rail_Call, Idle_Shield, Idle_Shield_Break, Idle_TalkingPhone, LayToIdle, Melee_Hook, Melee_Hook_Rec, Nin
+  1o clipe 'A_TPose': 58 tracks, ex.: %GeneralSkeleton:Hips | %GeneralSkeleton:Hips | %GeneralSkeleton:Chest | %GeneralSkeleton:UpperChest

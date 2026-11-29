@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://smf2sfww5l6j"
-path="res://.godot/imported/T_Superhero_Female_Roughness.png-dbb91d77c8ec0c4f4a66654e63dc6f1d.ctex"
+uid="uid://dwbsw3ne8hchq"
+path="res://.godot/imported/T_Superhero_Female_Roughness.png-4b29faf499255adb021efbf3b0d57748.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Base Characters/Textures/T_Superhero_Female_Roughness.png"
-dest_files=["res://.godot/imported/T_Superhero_Female_Roughness.png-dbb91d77c8ec0c4f4a66654e63dc6f1d.ctex"]
+source_file="res://assets/characters/Base Characters/textures/T_Superhero_Female_Roughness.png"
+dest_files=["res://.godot/imported/T_Superhero_Female_Roughness.png-4b29faf499255adb021efbf3b0d57748.ctex"]
 
 [params]
 

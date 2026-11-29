@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs0kokqnd8705"
-path="res://.godot/imported/T_Superhero_Female_Light_BaseColor.png-af4ece75375fbd0c5106db96e6c4a65e.ctex"
+uid="uid://bl2n8cu375cn7"
+path="res://.godot/imported/T_Superhero_Female_Light_BaseColor.png-1fec83c032d447f1dc499a97d8eb6e5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Base Characters/Textures/T_Superhero_Female_Light_BaseColor.png"
-dest_files=["res://.godot/imported/T_Superhero_Female_Light_BaseColor.png-af4ece75375fbd0c5106db96e6c4a65e.ctex"]
+source_file="res://assets/characters/Base Characters/textures/T_Superhero_Female_Light_BaseColor.png"
+dest_files=["res://.godot/imported/T_Superhero_Female_Light_BaseColor.png-1fec83c032d447f1dc499a97d8eb6e5b.ctex"]
 
 [params]
 

@@ -1,0 +1,688 @@
+== dwarf_basic_f (32 clipes)
+  Fall01  1.00s  [loop]
+  Idle01  2.68s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Jump01  1.53s
+  Jump01_Begin  0.67s
+  Jump01_Land  0.67s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  Sprint01_Forward  0.53s  [loop]
+  Sprint01_ForwardLeft  0.53s  [loop]
+  Sprint01_ForwardRight  0.53s  [loop]
+  Sprint01_Left  0.53s  [loop]
+  Sprint01_Right  0.53s  [loop]
+  Talk01  2.27s
+  Turn01_Left  1.00s
+  Turn01_Right  1.00s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== dwarf_basic_m (32 clipes)
+  Fall01  1.00s  [loop]
+  Idle01  2.67s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Jump01  1.53s
+  Jump01_Begin  0.67s
+  Jump01_Land  0.67s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  Sprint01_Forward  0.53s  [loop]
+  Sprint01_ForwardLeft  0.53s  [loop]
+  Sprint01_ForwardRight  0.53s  [loop]
+  Sprint01_Left  0.53s  [loop]
+  Sprint01_Right  0.53s  [loop]
+  Talk01  2.27s
+  Turn01_Left  1.00s
+  Turn01_Right  1.00s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== dwarf_melee_f (27 clipes)
+  Attack1H01_L  1.10s
+  Attack1H01_R  1.10s
+  Attack1H02_R  1.40s
+  Attack2H01  1.60s
+  AttackPolearm01  1.37s
+  AttackShield01  0.90s
+  CombatDamage01  1.00s
+  CombatIdle01  1.33s  [loop]
+  CombatIdle1H01  1.33s  [loop]
+  CombatIdle2H01  1.33s  [loop]
+  CombatIdlePolearm01  1.33s  [loop]
+  Death01  1.07s
+  Idle01  2.68s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  StrafeRun01_BackwardLeft  0.60s  [loop]
+  StrafeRun01_BackwardRight  0.60s  [loop]
+  StrafeRun01_ForwardLeft  0.60s  [loop]
+  StrafeRun01_ForwardRight  0.60s  [loop]
+  StrafeRun01_Left  0.60s  [loop]
+  StrafeRun01_Right  0.60s  [loop]
+== dwarf_melee_m (27 clipes)
+  Attack1H01_L  1.10s
+  Attack1H01_R  1.10s
+  Attack1H02_R  1.40s
+  Attack2H01  1.60s
+  AttackPolearm01  1.37s
+  AttackShield01  0.90s
+  CombatDamage01  1.00s
+  CombatIdle01  1.33s  [loop]
+  CombatIdle1H01  1.33s  [loop]
+  CombatIdle2H01  1.33s  [loop]
+  CombatIdlePolearm01  1.33s  [loop]
+  Death01  1.07s
+  Idle01  2.67s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  StrafeRun01_BackwardLeft  0.60s  [loop]
+  StrafeRun01_BackwardRight  0.60s  [loop]
+  StrafeRun01_ForwardLeft  0.60s  [loop]
+  StrafeRun01_ForwardRight  0.60s  [loop]
+  StrafeRun01_Left  0.60s  [loop]
+  StrafeRun01_Right  0.60s  [loop]
+== human_archer_f (45 clipes)
+  BowIdle01  1.33s  [loop]
+  BowIdle02  2.30s  [loop]
+  BowShot01_Hold  1.33s
+  BowShot01_Load  0.83s
+  BowShot01_Release  0.80s
+  Idle01  2.70s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle01-Idle03  1.00s  [loop]
+  Idle01-Idle04  0.87s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Idle03  2.67s  [loop]
+  Idle03-Idle01  1.00s  [loop]
+  Idle04  3.33s  [loop]
+  Idle04-Idle01  0.87s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  SheatheBack01_L  0.73s
+  SheatheBack01_R  0.73s
+  SheatheBack02_L  1.10s
+  SheatheBack02_R  1.10s
+  StrafeRun01_BackwardLeft  0.60s  [loop]
+  StrafeRun01_BackwardRight  0.60s  [loop]
+  StrafeRun01_ForwardLeft  0.60s  [loop]
+  StrafeRun01_ForwardRight  0.60s  [loop]
+  StrafeRun01_Left  0.60s  [loop]
+  StrafeRun01_Right  0.60s  [loop]
+  UnsheatheBack01_L  0.73s
+  UnsheatheBack01_R  0.73s
+  UnsheatheBack02_L  0.63s
+  UnsheatheBack02_R  0.63s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_archer_m (45 clipes)
+  BowIdle01  1.33s  [loop]
+  BowIdle02  1.33s  [loop]
+  BowShot01_Hold  1.33s
+  BowShot01_Load  0.83s
+  BowShot01_Release  0.80s
+  Idle01  2.70s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle01-Idle03  1.00s  [loop]
+  Idle01-Idle04  0.87s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Idle03  2.67s  [loop]
+  Idle03-Idle01  1.00s  [loop]
+  Idle04  3.33s  [loop]
+  Idle04-Idle01  0.87s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  SheatheBack01_L  0.73s
+  SheatheBack01_R  0.73s
+  SheatheBack02_L  1.10s
+  SheatheBack02_R  1.10s
+  StrafeRun01_BackwardLeft  0.60s  [loop]
+  StrafeRun01_BackwardRight  0.60s  [loop]
+  StrafeRun01_ForwardLeft  0.60s  [loop]
+  StrafeRun01_ForwardRight  0.60s  [loop]
+  StrafeRun01_Left  0.60s  [loop]
+  StrafeRun01_Right  0.60s  [loop]
+  UnsheatheBack01_L  0.73s
+  UnsheatheBack01_R  0.73s
+  UnsheatheBack02_L  0.63s
+  UnsheatheBack02_R  0.63s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_basic_f (32 clipes)
+  Fall01  1.00s  [loop]
+  Idle01  2.70s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Jump01  1.53s
+  Jump01_Begin  0.67s
+  Jump01_Land  0.67s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  Sprint01_Forward  0.53s  [loop]
+  Sprint01_ForwardLeft  0.53s  [loop]
+  Sprint01_ForwardRight  0.53s  [loop]
+  Sprint01_Left  0.53s  [loop]
+  Sprint01_Right  0.53s  [loop]
+  Talk01  2.27s
+  Turn01_Left  1.00s
+  Turn01_Right  1.00s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_basic_m (32 clipes)
+  Fall01  1.00s  [loop]
+  Idle01  2.70s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Jump01  1.53s
+  Jump01_Begin  0.67s
+  Jump01_Land  0.67s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  Sprint01_Forward  0.53s  [loop]
+  Sprint01_ForwardLeft  0.53s  [loop]
+  Sprint01_ForwardRight  0.53s  [loop]
+  Sprint01_Left  0.53s  [loop]
+  Sprint01_Right  0.53s  [loop]
+  Talk01  2.27s
+  Turn01_Left  1.00s
+  Turn01_Right  1.00s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_crafting_f (26 clipes)
+  FarmingWithPlow01_R_Begin  0.67s
+  FarmingWithPlow01_R_Loop  1.57s  [loop]
+  FarmingWithPlow01_R_Stop  0.67s
+  Fishing01_Begin  0.50s
+  Fishing01_Loop  4.00s  [loop]
+  Fishing01_Stop  0.50s
+  FishingFighting01  2.07s
+  FishingPullOut01  1.57s
+  FishingPullOut02_Begin  1.57s
+  FishingPullOut02_Loop  2.00s  [loop]
+  FishingPullOut02_Stop  0.60s
+  FishingThrow01  1.30s
+  Gathering01  1.00s
+  Gathering02  1.00s
+  Gathering03  1.00s
+  HammeringGround01_L_Begin  1.07s
+  HammeringGround01_L_Loop  1.00s  [loop]
+  HammeringGround01_L_Stop  1.13s
+  HammeringGround01_R_Begin  1.07s
+  HammeringGround01_R_Loop  1.00s  [loop]
+  HammeringGround01_R_Stop  1.13s
+  Idle01  2.70s  [loop]
+  MiningOneHand01_L_Ground  0.97s
+  MiningOneHand01_L_Wall  0.97s
+  MiningOneHand01_R_Ground  0.97s
+  MiningOneHand01_R_Wall  0.97s
+== human_crafting_m (26 clipes)
+  FarmingWithPlow01_R_Begin  0.67s
+  FarmingWithPlow01_R_Loop  1.57s  [loop]
+  FarmingWithPlow01_R_Stop  0.67s
+  Fishing01_Begin  0.50s
+  Fishing01_Loop  4.00s  [loop]
+  Fishing01_Stop  0.50s
+  FishingFighting01  2.07s
+  FishingPullOut01  1.57s
+  FishingPullOut02_Begin  1.57s
+  FishingPullOut02_Loop  2.00s  [loop]
+  FishingPullOut02_Stop  0.60s
+  FishingThrow01  1.30s
+  Gathering01  1.00s
+  Gathering02  1.00s
+  Gathering03  1.00s
+  HammeringGround01_L_Begin  1.07s
+  HammeringGround01_L_Loop  1.00s  [loop]
+  HammeringGround01_L_Stop  1.13s
+  HammeringGround01_R_Begin  1.07s
+  HammeringGround01_R_Loop  1.00s  [loop]
+  HammeringGround01_R_Stop  1.13s
+  Idle01  2.70s  [loop]
+  MiningOneHand01_L_Ground  0.97s
+  MiningOneHand01_L_Wall  0.97s
+  MiningOneHand01_R_Ground  0.97s
+  MiningOneHand01_R_Wall  0.97s
+== human_melee_f (26 clipes)
+  Attack1H01_L  1.10s
+  Attack1H01_R  1.10s
+  Attack2H01  1.60s
+  AttackPolearm01  1.37s
+  AttackShield01  0.90s
+  CombatDamage01  1.00s
+  CombatIdle01  1.33s  [loop]
+  CombatIdle1H01  1.33s  [loop]
+  CombatIdle2H01  1.33s  [loop]
+  CombatIdlePolearm01  1.33s  [loop]
+  Death01  0.73s
+  Idle01  2.70s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  StrafeRun01_BackwardLeft  0.60s  [loop]
+  StrafeRun01_BackwardRight  0.60s  [loop]
+  StrafeRun01_ForwardLeft  0.60s  [loop]
+  StrafeRun01_ForwardRight  0.60s  [loop]
+  StrafeRun01_Left  0.60s  [loop]
+  StrafeRun01_Right  0.60s  [loop]
+== human_melee_m (26 clipes)
+  Attack1H01_L  1.10s
+  Attack1H01_R  1.10s
+  Attack2H01  1.60s
+  AttackPolearm01  1.37s
+  AttackShield01  0.90s
+  CombatDamage01  1.00s
+  CombatIdle01  1.33s  [loop]
+  CombatIdle1H01  1.33s  [loop]
+  CombatIdle2H01  1.33s  [loop]
+  CombatIdlePolearm01  1.33s  [loop]
+  Death01  0.73s
+  Idle01  2.70s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  StrafeRun01_BackwardLeft  0.60s  [loop]
+  StrafeRun01_BackwardRight  0.60s  [loop]
+  StrafeRun01_ForwardLeft  0.60s  [loop]
+  StrafeRun01_ForwardRight  0.60s  [loop]
+  StrafeRun01_Left  0.60s  [loop]
+  StrafeRun01_Right  0.60s  [loop]
+== human_soldier_f (44 clipes)
+  AssaultRifle_Aim01  2.33s  [loop]
+  AssaultRifle_Aim01_Shoot01  0.80s  [loop]
+  AssaultRifle_Reload01  1.70s
+  Bazooka_Aim01  2.33s  [loop]
+  Bazooka_Aim01_Shoot01  0.80s  [loop]
+  Bazooka_Reload01  1.70s
+  Damage01  0.63s
+  Damage02  0.87s
+  Death01  0.73s
+  Death02  0.67s
+  Death03  1.57s
+  DualGun_Aim01  2.33s  [loop]
+  DualGun_Aim01_Shoot01  0.80s  [loop]
+  DualGun_Reload01  1.70s
+  Gun_Aim01  2.33s  [loop]
+  Gun_Aim01_Shoot01  0.80s  [loop]
+  Gun_Aim02  2.33s  [loop]
+  Gun_Aim02_Shoot01  0.80s  [loop]
+  Gun_Reload01  1.70s
+  Gun_Reload02  1.70s
+  Idle01  2.70s  [loop]
+  Idle01-MilitaryIdle01  1.00s  [loop]
+  MilitaryIdle01  2.33s  [loop]
+  MilitaryIdle01-Idle01  1.00s  [loop]
+  Rifle_Aim01  2.33s  [loop]
+  Rifle_Aim01_Shoot01  0.80s  [loop]
+  Rifle_Reload01  1.70s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  ThrowGrenade01_L  2.33s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_soldier_m (44 clipes)
+  AssaultRifle_Aim01  2.33s  [loop]
+  AssaultRifle_Aim01_Shoot01  0.80s  [loop]
+  AssaultRifle_Reload01  1.70s
+  Bazooka_Aim01  2.33s  [loop]
+  Bazooka_Aim01_Shoot01  0.80s  [loop]
+  Bazooka_Reload01  1.70s
+  Damage01  0.63s
+  Damage02  0.87s
+  Death01  0.73s
+  Death02  0.67s
+  Death03  1.57s
+  DualGun_Aim01  2.33s  [loop]
+  DualGun_Aim01_Shoot01  0.80s  [loop]
+  DualGun_Reload01  1.70s
+  Gun_Aim01  2.33s  [loop]
+  Gun_Aim01_Shoot01  0.80s  [loop]
+  Gun_Aim02  2.33s  [loop]
+  Gun_Aim02_Shoot01  0.80s  [loop]
+  Gun_Reload01  1.70s
+  Gun_Reload02  1.70s
+  Idle01  2.70s  [loop]
+  Idle01-MilitaryIdle01  1.00s  [loop]
+  MilitaryIdle01  2.33s  [loop]
+  MilitaryIdle01-Idle01  1.00s  [loop]
+  Rifle_Aim01  2.33s  [loop]
+  Rifle_Aim01_Shoot01  0.80s  [loop]
+  Rifle_Reload01  1.70s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  ThrowGrenade01_L  2.33s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_spellcasting_f (34 clipes)
+  CastingDamage01  1.10s
+  CastingEnter01  0.70s
+  CastingExit01  1.20s
+  CastingIdle01  1.67s
+  Idle01  2.70s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle01-Idle03  1.00s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Idle03  2.67s  [loop]
+  Idle03-Idle01  1.00s  [loop]
+  MagicAttackCall1H01_L  1.37s
+  MagicAttackCall1H01_L_Cast  0.90s
+  MagicAttackCall1H01_L_Load  1.67s
+  MagicAttackDirect1H01_L  1.20s
+  MagicAttackDirect1H01_L_Cast  0.93s
+  MagicAttackDirect1H01_L_Load  1.67s
+  MagicAttackDirect1H01_R  1.20s
+  MagicAttackDirect1H01_R_Cast  0.93s
+  MagicAttackDirect1H01_R_Load  1.67s
+  MagicAttackDirect2H01  1.60s
+  MagicAttackDirect2H01_Cast  0.97s
+  MagicAttackDirect2H01_Load  1.67s
+  MagicAttackOmni01  1.57s
+  MagicAttackOmni01_Cast  1.30s
+  MagicAttackOmni01_Load  1.63s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+== human_spellcasting_m (34 clipes)
+  CastingDamage01  1.10s
+  CastingEnter01  0.70s
+  CastingExit01  1.20s
+  CastingIdle01  1.67s
+  Idle01  2.70s  [loop]
+  Idle01-Idle02  0.67s  [loop]
+  Idle01-Idle03  1.00s  [loop]
+  Idle02  2.70s  [loop]
+  Idle02-Idle01  0.77s  [loop]
+  Idle03  2.67s  [loop]
+  Idle03-Idle01  1.00s  [loop]
+  MagicAttackCall1H01_L  1.37s
+  MagicAttackCall1H01_L_Cast  0.90s
+  MagicAttackCall1H01_L_Load  1.67s
+  MagicAttackDirect1H01_L  1.20s
+  MagicAttackDirect1H01_L_Cast  0.93s
+  MagicAttackDirect1H01_L_Load  1.67s
+  MagicAttackDirect1H01_R  1.20s
+  MagicAttackDirect1H01_R_Cast  0.93s
+  MagicAttackDirect1H01_R_Load  1.67s
+  MagicAttackDirect2H01  1.60s
+  MagicAttackDirect2H01_Cast  0.97s
+  MagicAttackDirect2H01_Load  1.67s
+  MagicAttackOmni01  1.57s
+  MagicAttackOmni01_Cast  1.30s
+  MagicAttackOmni01_Load  1.63s
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+== human_throwing_f (34 clipes)
+  CombatDamage01  1.00s
+  CombatDeath01  1.50s
+  CombatIdle01  1.33s  [loop]
+  Idle01  2.70s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  SheatheBack01_R  0.73s
+  SheatheHips01_R  0.73s
+  ThrowBall01_R  1.50s
+  ThrowBall01_R_Hold  2.00s  [loop]
+  ThrowBoomerang01_R  2.83s
+  ThrowBoomerang01_R_Catch  0.83s
+  ThrowBoomerang01_R_Hold  2.00s  [loop]
+  ThrowBoomerang01_R_Wait  2.03s
+  ThrowSpear01_R  2.40s
+  ThrowSpear01_R_Hold  2.00s  [loop]
+  ThrowWeapon01_R  1.57s
+  ThrowWeapon01_R_Hold  2.00s  [loop]
+  UnsheatheBack01_R  0.73s
+  UnsheatheHips01_R  0.73s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+== human_throwing_m (34 clipes)
+  CombatDamage01  1.00s
+  CombatDeath01  1.50s
+  CombatIdle01  1.33s  [loop]
+  Idle01  2.70s  [loop]
+  Run01_Backward  0.60s  [loop]
+  Run01_BackwardLeft  0.60s  [loop]
+  Run01_BackwardRight  0.60s  [loop]
+  Run01_Forward  0.60s  [loop]
+  Run01_ForwardLeft  0.60s  [loop]
+  Run01_ForwardRight  0.60s  [loop]
+  Run01_Left  0.60s  [loop]
+  Run01_Right  0.60s  [loop]
+  SheatheBack01_R  0.73s
+  SheatheHips01_R  0.73s
+  ThrowBall01_R  1.50s
+  ThrowBall01_R_Hold  2.00s  [loop]
+  ThrowBoomerang01_R  2.83s
+  ThrowBoomerang01_R_Catch  0.83s
+  ThrowBoomerang01_R_Hold  2.00s  [loop]
+  ThrowBoomerang01_R_Wait  2.03s
+  ThrowSpear01_R  2.40s
+  ThrowSpear01_R_Hold  2.00s  [loop]
+  ThrowWeapon01_R  1.57s
+  ThrowWeapon01_R_Hold  2.00s  [loop]
+  UnsheatheBack01_R  0.73s
+  UnsheatheHips01_R  0.73s
+  Walk01_Backward  0.80s  [loop]
+  Walk01_BackwardLeft  0.80s  [loop]
+  Walk01_BackwardRight  0.80s  [loop]
+  Walk01_Forward  0.80s  [loop]
+  Walk01_ForwardLeft  0.80s  [loop]
+  Walk01_ForwardRight  0.80s  [loop]
+  Walk01_Left  0.80s  [loop]
+  Walk01_Right  0.80s  [loop]
+
+== SEM RETARGET (68) ==
+res://assets/animations/kevin_iglesis/dwarf_basic/Models/DwarfF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/dwarf_basic/Models/DwarfM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/dwarf_melee/Models/DwarfF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/dwarf_melee/Models/DwarfM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_Arrow.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_Bow.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_BycocketHat.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_Quiver.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_archer/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_archer/Models/HumanM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_basic/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_basic/Models/HumanM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_AnimalSkin.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Anvil.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_BerryBushes.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_BuildingCamp.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_FallenTree.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Farm.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_GoldOre.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_ResourceCamp.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Table.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Tree.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Axe.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Basket.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Bucket.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_FishingPole.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Hammer.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Knife.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Plow.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Sword.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_crafting/Models/HumanM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Dagger.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Greatsword.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Polearm.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Shield.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Sword.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Warhammer.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_melee/Models/HumanM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_AssaultRifle.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_Bazooka.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_Gun.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_Rifle.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/HumanM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_soldier/Models/Human_SoldierHelmet.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Ice.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Lightning_Ground.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Lightning_Strike.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shield.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shockwave_Cone.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shockwave_Ground.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shockwave_Sphere.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Spark.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/HumanM_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Human_MageBook.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_spellcasting/Models/Human_MageHat.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_Baseball.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_Javelin.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_Knife.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_ThrowingAxe.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/HumanF_Model.fbx (sem AnimationPlayer)
+res://assets/animations/kevin_iglesis/human_throwing/Models/HumanM_Model.fbx (sem AnimationPlayer)

@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coux7i6l8f8wv"
-path.s3tc="res://.godot/imported/T_Eye_Brown.png-e3fcc8e6f8dcbe4a983ff7d6e7798165.s3tc.ctex"
+uid="uid://cxtylvtydj84d"
+path="res://.godot/imported/T_Eye_Brown.png-af4ff94b91324b76d9db6656df17121a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Base Characters/Textures/T_Eye_Brown.png"
-dest_files=["res://.godot/imported/T_Eye_Brown.png-e3fcc8e6f8dcbe4a983ff7d6e7798165.s3tc.ctex"]
+source_file="res://assets/characters/Base Characters/textures/T_Eye_Brown.png"
+dest_files=["res://.godot/imported/T_Eye_Brown.png-af4ff94b91324b76d9db6656df17121a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -38,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

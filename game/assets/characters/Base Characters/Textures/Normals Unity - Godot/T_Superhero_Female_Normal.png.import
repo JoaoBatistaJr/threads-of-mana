@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5i02rup7a8w4"
-path="res://.godot/imported/T_Superhero_Female_Normal.png-c1be11610500681c46dc22d0639c8f81.ctex"
+uid="uid://dbaknk4s3js8"
+path="res://.godot/imported/T_Superhero_Female_Normal.png-2e4875b9e78665fe62a85530d588c978.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Base Characters/Textures/Normals Unity - Godot/T_Superhero_Female_Normal.png"
-dest_files=["res://.godot/imported/T_Superhero_Female_Normal.png-c1be11610500681c46dc22d0639c8f81.ctex"]
+source_file="res://assets/characters/Base Characters/textures/Normals Unity - Godot/T_Superhero_Female_Normal.png"
+dest_files=["res://.godot/imported/T_Superhero_Female_Normal.png-2e4875b9e78665fe62a85530d588c978.ctex"]
 
 [params]
 

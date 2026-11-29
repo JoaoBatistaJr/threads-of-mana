@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://31y3740540ls"
-path="res://.godot/imported/T_Superhero_Male_Roughness.png-85c9527f0d40cfe256737fddd8b04ebb.ctex"
+uid="uid://b1lsuc25wyr0j"
+path="res://.godot/imported/T_Superhero_Male_Roughness.png-ce2c288efcbb80a466bc19fc64c1c056.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Base Characters/Textures/T_Superhero_Male_Roughness.png"
-dest_files=["res://.godot/imported/T_Superhero_Male_Roughness.png-85c9527f0d40cfe256737fddd8b04ebb.ctex"]
+source_file="res://assets/characters/Base Characters/textures/T_Superhero_Male_Roughness.png"
+dest_files=["res://.godot/imported/T_Superhero_Male_Roughness.png-ce2c288efcbb80a466bc19fc64c1c056.ctex"]
 
 [params]
 

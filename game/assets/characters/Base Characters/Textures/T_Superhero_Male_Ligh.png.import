@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy46dllhyrbax"
-path="res://.godot/imported/T_Superhero_Male_Ligh.png-32dce00a763c172503099a78b0ccf4e2.ctex"
+uid="uid://bshakqvhr4vvx"
+path="res://.godot/imported/T_Superhero_Male_Ligh.png-ed345015827667fe17e7c79f98121964.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/Base Characters/Textures/T_Superhero_Male_Ligh.png"
-dest_files=["res://.godot/imported/T_Superhero_Male_Ligh.png-32dce00a763c172503099a78b0ccf4e2.ctex"]
+source_file="res://assets/characters/Base Characters/textures/T_Superhero_Male_Ligh.png"
+dest_files=["res://.godot/imported/T_Superhero_Male_Ligh.png-ed345015827667fe17e7c79f98121964.ctex"]
 
 [params]
 
