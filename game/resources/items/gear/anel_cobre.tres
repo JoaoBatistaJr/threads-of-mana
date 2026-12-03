@@ -1,17 +1,19 @@
-[gd_resource type="Resource" script_class="GearData" format=3]
+[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://ctpdsb0wt4s4w"]
 
-[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Ring1.png" id="2_i"]
+[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" uid="uid://bqe7gfnljq2sf" path="res://assets/props/rpg_items/Icons/Ring1.png" id="2_i"]
 
 [resource]
 script = ExtResource("1_g")
 gear_slot = "ring"
-defense = 0.0
-bonus_attributes = {"luck": 1}
-stats = {}
-icon = ExtResource("2_i")
+bonus_attributes = {
+"luck": 1
+}
+visual_parts = null
+hide_base_parts = null
 id = "anel_cobre"
 name_key = "item_anel_cobre"
 category = "gear"
 max_stack = 1
+icon = ExtResource("2_i")
 value = 30

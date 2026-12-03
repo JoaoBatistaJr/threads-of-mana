@@ -64,7 +64,7 @@ func _label(text: String, size: int, color: Color = TEXT, wrap := false) -> Labe
 	var l := Label.new()
 	l.text = text
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", UiTheme.fs(size))
 	l.add_theme_color_override("font_color", color)
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -111,7 +111,7 @@ func _row(id: String) -> Button:
 	btn.toggle_mode = true
 	btn.button_group = _group
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.custom_minimum_size.y = 26
+	btn.custom_minimum_size.y = 40
 	btn.add_theme_stylebox_override("normal", _row_style(Color(UiTheme.ACCENT, 0.35), 1))
 	btn.add_theme_stylebox_override("hover", _row_style(GOLD, 1))
 	btn.add_theme_stylebox_override("pressed", _row_style(GOLD, 2))
@@ -154,7 +154,7 @@ func _show_detail(id: String) -> void:
 	bar.show_percentage = false
 	bar.max_value = 1.0
 	bar.value = _prog.skill_progress(id)
-	bar.custom_minimum_size.y = 12
+	bar.custom_minimum_size.y = 16
 	_detail.add_child(bar)
 	var xp := _label("MAX" if lvl >= PlayerProgress.MAX_SKILL else "%s / %s XP" % [_fmt(_prog.skill_xp(id)), _fmt(PlayerProgress.xp_for_level(lvl + 1))], 11, GRAY)
 	xp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -187,7 +187,7 @@ func _reward_row(level: int, perks: Array, current: int, is_next: bool) -> Contr
 	row.add_theme_constant_override("separation", 8)
 	pc.add_child(row)
 	var ll := _label(str(level), 13, color)
-	ll.custom_minimum_size.x = 24
+	ll.custom_minimum_size.x = 36
 	row.add_child(ll)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

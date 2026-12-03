@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://sxoxw36ffcpi"]
 
+[ext_resource type="PackedScene" uid="uid://dsssqsxistiaf" path="res://assets/props/rpg_items/FBX/Sword.fbx" id="1_cdpa3"]
 [ext_resource type="Texture2D" uid="uid://1v3qkp3elwus" path="res://assets/props/rpg_items/Icons/Sword.png" id="2_xawij"]
 [ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="3_1n4mt"]
 
@@ -11,11 +12,12 @@ action_interval = 0.9
 weapon_skill = "sword"
 base_damage = 11.0
 damage_type = "slash"
-held_offset = Vector3(-0.022, 0.084, 0.027)
-held_rotation_deg = Vector3(13.799999, 96, 83.19999)
-held_scale = 1.05
-sheath_offset = Vector3(-0.14, 0.48999995, -0.11)
-sheath_rotation_deg = Vector3(10.263699, -5.2284184, -161.16354)
+held_scene = ExtResource("1_cdpa3")
+held_offset = Vector3(-0.03, 0.08999999, 0.01)
+held_rotation_deg = Vector3(-9.846569, -79.84891, -76.7538)
+held_scale = 0.4343928893153101
+sheath_offset = Vector3(-0.21000002, 0.47999984, -0.10999997)
+sheath_rotation_deg = Vector3(9.510254, 1.6789205, -154.94032)
 id = "espada_ouro"
 name_key = "item_espada_ouro"
 category = "tools"

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://blavm5kql35lr"]
 
-[ext_resource type="Script" uid="uid://bfx8k6pa0wrqt" path="res://core/quests/quest_objective.gd" id="1_igf08"]
-[ext_resource type="Script" uid="uid://qupdq2tnktvr" path="res://core/quests/quest_data.gd" id="2_y2if0"]
+[ext_resource type="Script" uid="uid://bfx8k6pa0wrqt" path="res://scripts/quests/quest_objective.gd" id="1_igf08"]
+[ext_resource type="Script" uid="uid://qupdq2tnktvr" path="res://scripts/quests/quest_data.gd" id="2_y2if0"]
 
 [sub_resource type="Resource" id="Resource_igf08"]
 script = ExtResource("1_igf08")

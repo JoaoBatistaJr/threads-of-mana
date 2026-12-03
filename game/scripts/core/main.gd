@@ -15,7 +15,7 @@ var _menu: MainMenu
 var _title: TitleScreen
 var _ui: CanvasLayer          # janelas por cima de tudo (configurações, pausa)
 var _settings: SettingsWindow
-var _pause: PauseMenu
+var _pause: ThreadsPauseMenu
 var _world: Node
 var _last_name := ""
 var _was_in_game := false
@@ -173,11 +173,14 @@ func _build_ui() -> void:
 	add_child(_ui)
 	_settings = SettingsWindow.new()
 	_ui.add_child(_settings)
-	_pause = PauseMenu.new()
+	_pause = ThreadsPauseMenu.new()
 	_pause.resume.connect(_close_pause)
 	_pause.settings.connect(func():
 		_pause.visible = false
-		_settings.open())
+		if _world != null and _world.has_method("open_graphics_options"):
+			_world.open_graphics_options()
+		else:
+			_settings.open())
 	_pause.leave.connect(func(): _request_leave("menu"))
 	_pause.quit_game.connect(func(): _request_leave("quit"))
 	_ui.add_child(_pause)

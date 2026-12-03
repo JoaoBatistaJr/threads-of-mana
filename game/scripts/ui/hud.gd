@@ -14,6 +14,8 @@ var mini_sampler := Callable()   # sem minimapa: mantido só por compatibilidade
 
 var _level := Label.new()
 var _name := Label.new()
+var _xp_bar := ProgressBar.new()
+var _badge: LevelBadge
 var _hp := ProgressBar.new()
 var _hp_text := Label.new()
 var _mp := ProgressBar.new()
@@ -28,9 +30,10 @@ var _logs: Dictionary = {}
 var _tab_btns: Dictionary = {}
 var _channel := "Geral"
 var _fps := Label.new()
-var _chat_box: PanelContainer
+var _chat_box: Control
 var _chat_input: LineEdit
 var _chat_timer := 0.0
+var feed: HudFeed = HudFeed.new()
 
 
 func _init() -> void:
@@ -41,6 +44,7 @@ func _init() -> void:
 	_build_hotbar()
 	_build_quest()
 	_build_chat()
+	add_child(feed)
 	_fps.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_fps.offset_top = 6
 	_fps.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -54,6 +58,12 @@ func _init() -> void:
 func set_identity(player_name: String, level: int) -> void:
 	_name.text = player_name
 	_level.text = str(level)
+	if _badge != null:
+		_badge.level = level
+
+
+func set_xp(ratio: float) -> void:
+	_xp_bar.value = clampf(ratio, 0.0, 1.0)
 
 
 func set_stats(hp: float, hp_max: float, en: float, en_max: float) -> void:
@@ -118,13 +128,57 @@ func set_quest(title: String, lines: Array = []) -> void:
 		_quest_lines.add_child(l)
 
 
-func add_chat(channel: String, text: String) -> void:
+var _draw_hint := Label.new()
+
+
+# Dica "[X] Sacar arma / Guardar arma" (só com arma equipada).
+func set_draw_hint(has_weapon: bool, drawn: bool) -> void:
+	if _draw_hint.get_parent() == null:
+		_draw_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_draw_hint.position = Vector2(14, 84)
+		_draw_hint.add_theme_font_size_override("font_size", 14)
+		_draw_hint.add_theme_color_override("font_outline_color", Color.BLACK)
+		_draw_hint.add_theme_constant_override("outline_size", 5)
+		add_child(_draw_hint)
+	_draw_hint.visible = has_weapon
+	_draw_hint.text = "[X] %s" % ("Guardar arma" if drawn else "Sacar arma")
+
+
+func set_fps_visible(on: bool) -> void:
+	_fps.visible = on
+
+
+# Rastreador com várias missões: [{title, lines}]. Vazio esconde.
+func set_quests(entries: Array) -> void:
+	_quest.visible = not entries.is_empty()
+	_quest_title.visible = false
+	for c in _quest_lines.get_children():
+		_quest_lines.remove_child(c)
+		c.queue_free()
+	for e in entries:
+		var t := Label.new()
+		t.text = str(e.title)
+		t.add_theme_font_override("font", UiTheme.title_font())
+		t.add_theme_font_size_override("font_size", 16)
+		t.add_theme_color_override("font_color", UiTheme.GOLD)
+		_quest_lines.add_child(t)
+		for line in e.lines:
+			var l := Label.new()
+			l.text = str(line)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size = Vector2(240, 0)
+			l.add_theme_font_size_override("font_size", 13)
+			_quest_lines.add_child(l)
+
+
+func add_chat(channel: String, text: String, popup := true) -> void:
 	var log_: RichTextLabel = _logs.get(channel)
 	if log_ == null:
 		return
 	log_.append_text(text + "\n")
-	_chat_box.visible = true
-	_chat_timer = CHAT_HIDE_AFTER
+	if popup:   # popup=false: só registra no histórico, sem abrir o chat
+		_chat_box.visible = true
+		_chat_timer = CHAT_HIDE_AFTER
 
 
 func open_chat() -> void:
@@ -151,54 +205,72 @@ func _on_chat_submit(text: String) -> void:
 # ------------------------------ status ------------------------------
 
 func _build_status() -> void:
-	var plate := PanelContainer.new()
+	# Como no offline: losango com o nível, barras de vida/energia com ícone redondo e XP fino embaixo.
+	var plate := Control.new()
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.position = Vector2(14, 12)
+	plate.position = Vector2(10, 8)
+	plate.custom_minimum_size = Vector2(300, 84)
 	add_child(plate)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	plate.add_child(row)
 
-	var badge := PanelContainer.new()
-	var bsb := UiTheme.box(Color(0.02, 0.05, 0.11), UiTheme.GOLD, 2, 32)
-	bsb.set_content_margin_all(0)
-	badge.add_theme_stylebox_override("panel", bsb)
-	badge.custom_minimum_size = Vector2(60, 60)
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(badge)
-	_level.text = "1"
-	_level.add_theme_font_override("font", UiTheme.title_font())
-	_level.add_theme_font_size_override("font_size", 28)
-	_level.add_theme_color_override("font_color", UiTheme.GOLD)
-	_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge.add_child(_level)
+	_make_bar(_hp, _hp_text, UiTheme.HP, Vector2(62, 6), 22.0)
+	_make_bar(_mp, _mp_text, UiTheme.MP, Vector2(62, 32), 22.0)
+	plate.add_child(_hp)
+	plate.add_child(_mp)
 
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 3)
-	row.add_child(col)
-	_name.add_theme_font_override("font", UiTheme.title_font())
-	_name.add_theme_font_size_override("font_size", 17)
-	col.add_child(_name)
-	col.add_child(_make_bar(_hp, _hp_text, UiTheme.HP))
-	col.add_child(_make_bar(_mp, _mp_text, UiTheme.MP))
+	_xp_bar.show_percentage = false
+	_xp_bar.max_value = 1.0
+	_xp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_xp_bar.position = Vector2(36, 62)
+	_xp_bar.custom_minimum_size = Vector2(226, 5)
+	_xp_bar.size = Vector2(226, 5)
+	_xp_bar.add_theme_stylebox_override("background", UiTheme.box(Color(0.02, 0.03, 0.06, 0.75), Color(0, 0, 0, 0.5), 1, 0))
+	_xp_bar.add_theme_stylebox_override("fill", UiTheme.box(UiTheme.GOLD, Color(0, 0, 0, 0.0), 0, 0))
+	plate.add_child(_xp_bar)
+
+	var badge := LevelBadge.new()
+	badge.custom_minimum_size = Vector2(56, 56)
+	badge.size = Vector2(56, 56)
+	badge.position = Vector2(0, 2)
+	plate.add_child(badge)
+	_badge = badge
+
+	var heart := StatIcon.new("heart", UiTheme.HP.lightened(0.15))
+	heart.position = Vector2(48, 2)
+	plate.add_child(heart)
+	var bolt := StatIcon.new("bolt", UiTheme.MP.lightened(0.25))
+	bolt.position = Vector2(48, 28)
+	plate.add_child(bolt)
 	set_stats(100, 100, 100, 100)
 
 
-func _make_bar(bar: ProgressBar, text: Label, color: Color) -> Control:
+func _make_bar(bar: ProgressBar, text: Label, color: Color, pos: Vector2, h: float) -> void:
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(240, 20)
-	bar.add_theme_stylebox_override("fill", UiTheme.bar_style(color))
+	bar.position = pos
+	bar.custom_minimum_size = Vector2(250, h)
+	bar.size = Vector2(250, h)
+	bar.add_theme_stylebox_override("background", UiTheme.box(Color(0.02, 0.03, 0.06, 0.8), Color(0, 0, 0, 0.6), 1, 0))
+	var fill := UiTheme.bar_style(color)
+	fill.set_corner_radius_all(0)
+	bar.add_theme_stylebox_override("fill", fill)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var frame := Panel.new()   # borda da barra (como no offline)
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fs := StyleBoxFlat.new()
+	fs.bg_color = Color(0, 0, 0, 0)
+	fs.border_color = UiTheme.ACCENT
+	fs.set_border_width_all(2)
+	frame.add_theme_stylebox_override("panel", fs)
+	bar.add_child(frame)
 	text.set_anchors_preset(Control.PRESET_FULL_RECT)
-	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.offset_right = -8.0
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.add_theme_font_size_override("font_size", 12)
+	text.add_theme_font_size_override("font_size", 13)
 	text.add_theme_color_override("font_outline_color", Color.BLACK)
 	text.add_theme_constant_override("outline_size", 4)
 	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.add_child(text)
-	return bar
 
 
 func _set_bar(bar: ProgressBar, text: Label, v: float, v_max: float) -> void:
@@ -216,7 +288,7 @@ func _build_hotbar() -> void:
 	holder.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	holder.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	holder.offset_bottom = -10
-	holder.add_theme_stylebox_override("panel", UiTheme.box(Color(0.02, 0.05, 0.1, 0.3), Color(UiTheme.ACCENT, 0.3), 1, 6))
+	holder.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	add_child(holder)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -226,7 +298,7 @@ func _build_hotbar() -> void:
 		s.custom_minimum_size = Vector2(62, 62)
 		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sb := UiTheme.slot_box(UiTheme.BORDER)
-		sb.bg_color.a = 0.35
+		sb.bg_color.a = 0.42
 		s.add_theme_stylebox_override("panel", sb)
 		var n := Label.new()
 		n.text = str(i + 1)
@@ -273,23 +345,30 @@ func _build_quest() -> void:
 # ------------------------------- chat -------------------------------
 
 func _build_chat() -> void:
-	var box := PanelContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	box.offset_left = 14
-	box.offset_bottom = -14
-	box.custom_minimum_size = Vector2(380, 190)
-	box.visible = false
-	_chat_box = box
-	add_child(box)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	box.add_child(col)
+	# Raiz: abas FORA da caixa (em cima) e a caixa do chat (texto + campo) logo abaixo.
+	var root := VBoxContainer.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_theme_constant_override("separation", 2)
+	root.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	root.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	root.offset_left = 14
+	root.offset_bottom = -14
+	root.visible = false
+	_chat_box = root
+	add_child(root)
 
 	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 4)
-	col.add_child(tabs)
+	tabs.add_theme_constant_override("separation", 3)
+	tabs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(tabs)
+
+	var box := PanelContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.custom_minimum_size = Vector2(376, 170)
+	root.add_child(box)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	box.add_child(col)
 	var stack := Control.new()
 	stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -314,7 +393,7 @@ func _build_chat() -> void:
 		_logs[ch] = rt
 
 	var input := LineEdit.new()
-	input.placeholder_text = "Enter para falar"
+	input.placeholder_text = "Enter para falar  ·  /ajuda para comandos"
 	input.max_length = 200
 	input.mouse_filter = Control.MOUSE_FILTER_STOP
 	input.text_submitted.connect(_on_chat_submit)

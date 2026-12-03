@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="GearData" format=3]
+[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://n13jexmds4mp"]
 
-[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Glove.png" id="2_i"]
+[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" uid="uid://c5ni8dkdkm28n" path="res://assets/props/rpg_items/Icons/Glove.png" id="2_i"]
 
 [resource]
 script = ExtResource("1_g")
 gear_slot = "hands"
 defense = 1.0
-bonus_attributes = {}
-stats = {}
-icon = ExtResource("2_i")
+visual_parts = null
+hide_base_parts = null
 id = "luvas_couro"
 name_key = "item_luvas_couro"
 category = "gear"
 max_stack = 1
+icon = ExtResource("2_i")
 value = 25

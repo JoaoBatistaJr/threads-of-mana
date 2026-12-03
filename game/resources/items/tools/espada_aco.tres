@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://cnavyfq2sph5h"]
 
+[ext_resource type="PackedScene" uid="uid://dsssqsxistiaf" path="res://assets/props/rpg_items/FBX/Sword.fbx" id="1_okdpl"]
 [ext_resource type="Texture2D" uid="uid://bxniy8frgd7e0" path="res://assets/props/rpg_items/Icons/Sword_Big.png" id="2_4bee4"]
 [ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="3_v02f4"]
 
@@ -11,11 +12,12 @@ action_interval = 0.9
 weapon_skill = "sword"
 base_damage = 18.2
 damage_type = "slash"
-held_offset = Vector3(-0.03, 0.09999999, -0.09999999)
-held_rotation_deg = Vector3(-10, -89.999985, -89.999985)
-held_scale = 0.46195316
-sheath_offset = Vector3(-0.11999997, 0.68999964, -0.049999982)
-sheath_rotation_deg = Vector3(-13.838863, -175.38719, 165.26749)
+held_scene = ExtResource("1_okdpl")
+held_offset = Vector3(-0.03, 0.08999999, 0.01)
+held_rotation_deg = Vector3(-9.846569, -79.84891, -76.7538)
+held_scale = 0.4343928893153101
+sheath_offset = Vector3(-0.21000002, 0.47999984, -0.10999997)
+sheath_rotation_deg = Vector3(9.510254, 1.6789205, -154.94032)
 id = "espada_aco"
 name_key = "item_espada_aco"
 category = "tools"

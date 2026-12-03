@@ -1,7 +1,7 @@
 class_name CameraRig
 extends Node3D
 
-# Câmera orbital em 3ª pessoa. Clique = captura o mouse, Esc = solta, roda = zoom.
+# Câmera orbital em 3ª pessoa. Mouse livre; segurar o botão direito gira a câmera; roda = zoom.
 # Posicione este nó na cabeça do jogador; `yaw` é enviado ao servidor.
 
 const SENSITIVITY := 0.003
@@ -24,17 +24,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		yaw -= event.relative.x * SENSITIVITY * float(Settings.get_value("sens"))
 		pitch = clampf(pitch - event.relative.y * SENSITIVITY * float(Settings.get_value("sens")), -1.3, 0.6)
-	elif event is InputEventMouseButton and event.pressed:
-		# sobre qualquer janela/painel o scroll não mexe na câmera
-		if get_viewport().gui_get_hovered_control() != null and event.button_index != MOUSE_BUTTON_LEFT:
-			return
+	elif event is InputEventMouseButton:
+		var hovered := get_viewport().gui_get_hovered_control() != null
 		match event.button_index:
-			MOUSE_BUTTON_LEFT:
-				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			MOUSE_BUTTON_RIGHT:
+				# Mouse livre por padrão (clicar em NPC, menus). Segurar o botão direito gira a câmera.
+				if event.pressed and not hovered:
+					Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				elif not event.pressed:
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			MOUSE_BUTTON_WHEEL_UP:
-				distance = clampf(distance - 0.5, 2.0, 15.0)
+				if event.pressed and not hovered:
+					distance = clampf(distance - 0.5, 2.0, 15.0)
 			MOUSE_BUTTON_WHEEL_DOWN:
-				distance = clampf(distance + 0.5, 2.0, 15.0)
+				if event.pressed and not hovered:
+					distance = clampf(distance + 0.5, 2.0, 15.0)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 

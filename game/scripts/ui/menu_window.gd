@@ -37,13 +37,14 @@ func add_tab(id: String, label: String, key: String, content: Control = null) ->
 	content.visible = false
 	_stack.add_child(content)
 	var b := Button.new()
-	b.text = label
+	b.text = "%s  %s" % [label, key]
 	b.tooltip_text = "[%s]" % key
-	UiTheme.style_tab(b, 12)
+	UiTheme.style_tab(b, 17)
+	b.custom_minimum_size.y = 44
 	for st in ["normal", "hover", "pressed", "hover_pressed"]:
 		var sb := b.get_theme_stylebox(st).duplicate() as StyleBoxFlat
-		sb.content_margin_left = 7.0
-		sb.content_margin_right = 7.0
+		sb.content_margin_left = 12.0
+		sb.content_margin_right = 12.0
 		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(show_tab.bind(id))
 	_tab_bar.add_child(b)
@@ -80,14 +81,17 @@ func step(dir: int) -> void:
 
 
 # Janela compacta e centralizada (tamanho de projeto 640x490), ampliada com a altura da tela.
-const DESIGN_SIZE := Vector2(690.0, 545.0)
+# Mesma regra do offline: proporção 1.5, margens 24 (lados/topo) e 100 (embaixo, para a hotbar).
+const RATIO := 1.5
 
 func open() -> void:
 	var vp := get_viewport_rect().size
 	scale = Vector2.ONE   # sem escala: o stretch do projeto já amplia, e escalar de novo borra o texto
-	custom_minimum_size = DESIGN_SIZE
-	size = DESIGN_SIZE
-	place_at(((vp - DESIGN_SIZE) * 0.5).floor())
+	var h := minf(vp.y - 124.0, (vp.x - 48.0) / RATIO)
+	var win := Vector2(h * RATIO, h)
+	custom_minimum_size = win
+	size = win
+	place_at(Vector2(floorf((vp.x - win.x) * 0.5), 24.0))
 	super()
 
 

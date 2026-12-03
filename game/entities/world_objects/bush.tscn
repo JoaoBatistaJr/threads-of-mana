@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cjrco0s1fo0oq" path="res://resources/items/materials/fibras.tres" id="3_spryd"]
 [ext_resource type="Resource" uid="uid://bfsqjk1ckox0e" path="res://resources/items/materials/graveto.tres" id="4_lir5e"]
 [ext_resource type="Resource" uid="uid://cl6j0runkb6eq" path="res://resources/items/materials/fruta.tres" id="5_pgyts"]
+[ext_resource type="PackedScene" path="res://assets/nature/glTF/Bush_Common_Flowers.gltf" id="vis_gltf"]
 
 [sub_resource type="Resource" id="Resource_ptcki"]
 script = ExtResource("2_ubdq2")
@@ -27,22 +28,6 @@ metadata/_custom_type_script = "uid://u07xj25grc03"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q1xf6"]
 
-[sub_resource type="StandardMaterial3D" id="ph_bush_m"]
-albedo_color = Color(0.25, 0.5, 0.2, 1)
-
-[sub_resource type="SphereMesh" id="ph_bush"]
-material = SubResource("ph_bush_m")
-radius = 0.75
-height = 1.1
-
-[sub_resource type="StandardMaterial3D" id="ph_berry_m"]
-albedo_color = Color(0.75, 0.2, 0.3, 1)
-
-[sub_resource type="SphereMesh" id="ph_berry"]
-material = SubResource("ph_berry_m")
-radius = 0.09
-height = 0.18
-
 [node name="Bush" type="StaticBody3D" unique_id=116091467]
 script = ExtResource("1_gd1lu")
 health = 20
@@ -55,12 +40,4 @@ hand_pickup = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2016312597]
 shape = SubResource("SphereShape3D_q1xf6")
 
-[node name="Model" type="Node3D" parent="." unique_id=220928215]
-
-[node name="Leaves" type="MeshInstance3D" parent="Model" unique_id=543582710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("ph_bush")
-
-[node name="Berry" type="MeshInstance3D" parent="Model" unique_id=1669232023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.85, 0.3)
-mesh = SubResource("ph_berry")
+[node name="Model" parent="." instance=ExtResource("vis_gltf")]

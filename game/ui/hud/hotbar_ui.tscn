@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://drsvgjvb1f4qs"]
+
+[ext_resource type="Script" uid="uid://4k2ek3cctfco" path="res://ui/hud/hotbar_ui.gd" id="1_8xk2y"]
+
+[node name="HotbarUI" type="CanvasLayer" unique_id=1097819020]
+script = ExtResource("1_8xk2y")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=48890089]
+offset_right = 40.0
+offset_bottom = 40.0

@@ -3,8 +3,8 @@ extends RefCounted
 
 # Visual único da UI (azul-marinho + dourado, como no offline). Tudo sai daqui.
 
-const BG := Color(0.035, 0.07, 0.14, 0.95)
-const BG_DEEP := Color(0.02, 0.04, 0.09, 0.92)
+const BG := Color(0.035, 0.07, 0.14, 0.80)
+const BG_DEEP := Color(0.02, 0.04, 0.09, 0.78)
 const BORDER := Color(0.17, 0.43, 0.65)
 const BORDER_DIM := Color(0.14, 0.25, 0.40)
 const GOLD := Color(0.95, 0.76, 0.30)
@@ -46,7 +46,7 @@ static func panel_box() -> StyleBoxFlat:
 
 
 static func slot_box(border := BORDER_DIM) -> StyleBoxFlat:
-	return box(Color(0.05, 0.09, 0.17, 0.9), border, 1, 3)
+	return box(Color(0.05, 0.09, 0.17, 0.72), border, 1, 3)
 
 
 # Theme aplicado na raiz da UI; os filhos herdam.
@@ -141,6 +141,13 @@ static func rule() -> TextureRect:
 
 
 # Título de seção: texto serifado + linha de brilho.
+# Fator de escala das fontes dentro das abas (a janela é grande; o texto de projeto 640x490 ficava minúsculo).
+const FS := 1.4
+
+static func fs(n: int) -> int:
+	return int(roundf(n * FS))
+
+
 static func section_title(text: String, size := 20) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -148,7 +155,7 @@ static func section_title(text: String, size := 20) -> Control:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", title_font())
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", fs(size))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(l)
 	var line := rule()

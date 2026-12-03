@@ -9,7 +9,7 @@ const SLOTS := ["head", "neck", "chest", "hands", "waist", "legs", "feet", "back
 	"earring_1", "earring_2", "main_hand", "off_hand"]
 const MAIN := "main_hand"
 const OFF := "off_hand"
-const SLOT_NAMES := {"head": "Elmo", "neck": "Colar", "chest": "Peito", "hands": "Luvas", "waist": "Cinto",
+const SLOT_NAMES := {"head": "Elmo", "neck": "Colar", "chest": "Peito", "hands": "Luvas", "waist": "Bolsa",
 	"legs": "Calças", "feet": "Botas", "back": "Capa", "mount": "Montaria", "bracelet": "Bracelete",
 	"ring": "Anel", "earring": "Brinco", "trinket": "Berloque", "main_hand": "Mão principal", "off_hand": "Mão secundária"}
 

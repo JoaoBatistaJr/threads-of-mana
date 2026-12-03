@@ -28,14 +28,14 @@ const WALK_SPEED := 4.0
 const RUN_SPEED := 7.5
 const GROUND_ACCEL := 45.0
 const AIR_ACCEL := 12.0
-const JUMP_VELOCITY := 7.0
+const JUMP_VELOCITY := 9.0
 const GRAVITY := 22.0
 const TURN_RATE := 14.0
 const MAX_SLOPE := 1.0             # inclinação máxima caminhável (tangente; 1.0 = 45°)
 const SNAP_DOWN := 0.6             # desce degraus/declives até esta altura colado ao chão
 
 # Mundo (uma região de ~1 km²; ver mundo-e-zonas)
-const PROTOCOL := 9                # incrementar quando cliente e servidor deixarem de ser compatíveis
+const PROTOCOL := 15               # incrementar quando cliente e servidor deixarem de ser compatíveis
 const ZONE_SEED := 20261124
 const ZONE_HALF := 512.0           # metros do centro até a borda
 const CHUNK_SIZE := 64.0

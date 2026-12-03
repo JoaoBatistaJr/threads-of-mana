@@ -14,6 +14,14 @@ config/name="Threads of Mana"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7")
 
+[autoload]
+
+Audio="*uid://dikoxqoqvu7nt"
+ItemIcons="*uid://dyif7ddujekj6"
+SaveSystem="*uid://bscogcc5k70q"
+Vfx="*uid://bbobweg40re8w"
+GameRules="*uid://b6jamk6fbel4c"
+
 [filesystem]
 
 import/blender/enabled=false
