@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://j42to0ehm2dq"]
+[gd_resource type="Resource" script_class="GearData" format=3]
 
-[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" uid="uid://bs6gu4goki7w7" path="res://assets/props/rpg_items/Icons/Armor_Golden.png" id="2_i"]
-[ext_resource type="PackedScene" uid="uid://b4qwwoh7xiip8" path="res://assets/props/rpg_items/FBX/Armor_Golden.fbx" id="3_4iq4f"]
+[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Armor_Golden.png" id="2_i"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Armor_Golden.fbx" id="3_4iq4f"]
 
 [resource]
 script = ExtResource("1_g")
@@ -15,9 +15,11 @@ stats = {
 }
 visual_scene = ExtResource("3_4iq4f")
 visual_parts = PackedStringArray()
-hide_base_parts = null
+hide_base_parts = PackedStringArray()
 attach_bone = &"spine_03"
-attach_fit_size = 0.62
+attach_offset = Vector3(-0.00090952776, 0.07479275, -0.03909357)
+attach_rotation_deg = Vector3(-0.26957065, -7.8837104, -1.6564592)
+attach_scale = 0.4761026
 id = "armadura_dourada"
 name_key = "item_armadura_dourada"
 category = "gear"

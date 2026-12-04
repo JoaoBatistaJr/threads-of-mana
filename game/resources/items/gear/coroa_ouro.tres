@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://dwiculyi0xe45"]
+[gd_resource type="Resource" script_class="GearData" format=3]
 
-[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" uid="uid://bq2ifuqtw3kj5" path="res://assets/props/rpg_items/Icons/Crown2.png" id="2_i"]
-[ext_resource type="PackedScene" uid="uid://cyi78jnpag4ut" path="res://assets/props/rpg_items/FBX/Crown2.fbx" id="3_7djfg"]
+[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Crown2.png" id="2_i"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Crown2.fbx" id="3_7djfg"]
 
 [resource]
 script = ExtResource("1_g")
@@ -13,9 +13,10 @@ bonus_attributes = {
 }
 visual_scene = ExtResource("3_7djfg")
 visual_parts = PackedStringArray()
-hide_base_parts = null
+hide_base_parts = PackedStringArray()
 attach_bone = &"Head"
-attach_fit_size = 0.2
+attach_offset = Vector3(-0.0004602531, 0.21642779, 0.0030217278)
+attach_scale = 0.21385255
 id = "coroa_ouro"
 name_key = "item_coroa_ouro"
 category = "gear"

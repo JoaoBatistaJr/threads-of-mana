@@ -17,7 +17,7 @@ button{cursor:pointer}button:hover{border-color:var(--gold)}button.on{border-col
 .l-err{color:var(--err)}.l-item{color:#7fb8ff}.l-drop{color:#d7a8ff}.l-spawn{color:#8be0b0}.l-warn{color:var(--warn)}.l-srv{color:var(--t)}
 #msg{color:var(--m);margin-left:auto}
 </style></head><body>
-<header><h1>Servidor Mana</h1><button id="upd">Atualizar</button><button id="rst">Reiniciar</button></header>
+<header><h1>Servidor Mana</h1><button id="upd">Atualizar</button><button id="tst">Autoteste</button><button id="rst">Reiniciar</button></header>
 <div class="cards">
 <div class="card"><small>Servidor</small><b id="state">…</b></div>
 <div class="card"><small>Jogadores</small><b id="players">–</b></div>
@@ -44,7 +44,7 @@ const pb=document.createElement('button');pb.textContent='Pausar';pb.onclick=()=
 const clr=document.createElement('button');clr.textContent='Limpar';clr.onclick=()=>{lines=[];render()};chips.appendChild(clr);
 const msg=document.createElement('span');msg.id='msg';chips.appendChild(msg);
 let lines=[];
-function cls(l){if(/SCRIPT ERROR|ERROR:|Parse Error|Failed|FALHOU/.test(l))return'l-err';if(/TRAVADA/.test(l))return'l-warn';
+function cls(l){if(l.startsWith('✘'))return'l-err';if(l.startsWith('✔'))return'l-spawn';if(/SCRIPT ERROR|ERROR:|Parse Error|Failed|FALHOU/.test(l))return'l-err';if(/TRAVADA/.test(l))return'l-warn';
  if(/\[item\]/.test(l))return'l-item';if(/\[drop\]/.test(l))return'l-drop';if(/\[spawn\]/.test(l))return'l-spawn';return'l-srv'}
 function ok(l){return(!filter||filter.test(l))&&(!search||l.toLowerCase().includes(search))}
 function render(){const el=$('log');const near=el.scrollHeight-el.scrollTop-el.clientHeight<60;
@@ -71,6 +71,13 @@ async function poll(){
 async function act(p,btn,txt){if(!confirm(txt))return;btn.disabled=true;msg.textContent='executando…';
  try{const r=await(await fetch(p,{method:'POST',headers:H})).json();add('--- '+(r.out||'').split('\n').slice(-6).join('\n--- '))}catch(e){add('--- falha: '+e)}
  btn.disabled=false;msg.textContent=''}
+async function selftest(){const b=$('tst');b.disabled=true;msg.textContent='rodando autoteste…';
+ try{const r=await(await fetch('/api/selftest',{method:'POST',headers:H})).json();
+  add('--- AUTOTESTE: '+(r.ok?'TUDO OK':r.fails+' FALHA(S)')+' de '+r.total+' ('+(r.ms||0)+' ms)');
+  (r.results||[]).forEach(t=>add((t.ok?'✔ ':'✘ ')+t.name+(t.detail?' — '+t.detail:'')));
+  if(r.error)add('✘ erro ao rodar: '+r.error)}catch(e){add('✘ falha: '+e)}
+ b.disabled=false;msg.textContent=''}
+$('tst').onclick=selftest;
 $('upd').onclick=()=>act('/api/update',$('upd'),'Baixar a versão nova e reiniciar o servidor? Quem está jogando cai.');
 $('rst').onclick=()=>act('/api/restart',$('rst'),'Reiniciar o servidor? Quem está jogando cai.');
 stream();poll();

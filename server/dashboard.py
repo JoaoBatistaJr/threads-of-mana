@@ -19,6 +19,7 @@ UNIT = "threads-server"
 LOG_CMD = os.environ.get("DASH_LOG_CMD", f"journalctl -u {UNIT} -f -n 300 -o short-iso --no-pager")
 FATAL = re.compile(r"Failed to load script|Compile Error|Failed to compile")
 TOTAL = re.compile(r"\(total (\d+)\)")
+GODOT = "/opt/threads/bin/godot"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -53,6 +54,18 @@ def status():
     tag = (m.group(1) + (f" +{m.group(2)}" if m.group(2) != "0" else "")) if m else "sem tag"
     return {"state": state, "service": active, "tunnel": tunnel, "players": players,
             "errors": errors, "tag": tag, "since": since, "commit": commit}
+
+
+def selftest():
+    """Roda tests/server_selftest.gd sem rede e sem abrir porta; não toca no servidor ao vivo."""
+    out = sh(f"{GODOT} --headless --path {REPO}/game --script res://tests/server_selftest.gd", timeout=120)
+    for ln in out.splitlines():
+        if ln.startswith("SELFTEST_JSON "):
+            try:
+                return json.loads(ln[len("SELFTEST_JSON "):])
+            except ValueError:
+                break
+    return {"ok": False, "fails": 1, "total": 0, "results": [], "error": out[-1500:] or "sem saída"}
 
 
 def read_token():
@@ -113,6 +126,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path == "/api/restart":
             out = sh(f"systemctl restart {UNIT}")
             return self._send(200, json.dumps({"out": out or "servidor reiniciado"}))
+        if path == "/api/selftest":
+            return self._send(200, json.dumps(selftest()))
         if path == "/api/update":
             out = sh(f"bash {REPO}/server/update.sh", timeout=300)
             # o painel também pode ter mudado: reinicia depois de responder

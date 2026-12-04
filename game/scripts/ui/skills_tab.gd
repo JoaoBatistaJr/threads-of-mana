@@ -162,7 +162,12 @@ func _show_detail(id: String) -> void:
 	_detail.add_child(UiTheme.section_title("Recompensas por nível", 14))
 	var by_level := {}
 	for p in PerkDb.perks_of(id):
-		by_level.get_or_add(int(p["level"]), []).append(p)
+		var e: Dictionary = by_level.get_or_add(int(p["level"]), {"perks": [], "groups": {}})
+		e.perks.append(p)
+	for ab in AbilityData.all_for_skill(id):
+		var e: Dictionary = by_level.get_or_add(ab.required_level, {"perks": [], "groups": {}})
+		var group: Array = e.groups.get_or_add(ab.group_key(), [])
+		group.append(ab)
 	var levels := by_level.keys()
 	levels.sort()
 	var next := -1
@@ -174,7 +179,7 @@ func _show_detail(id: String) -> void:
 		_detail.add_child(_reward_row(l, by_level[l], lvl, l == next))
 
 
-func _reward_row(level: int, perks: Array, current: int, is_next: bool) -> Control:
+func _reward_row(level: int, entry: Dictionary, current: int, is_next: bool) -> Control:
 	var unlocked := level <= current
 	var color := TEXT if unlocked else (GOLD if is_next else GRAY)
 	var pc := PanelContainer.new()
@@ -191,10 +196,28 @@ func _reward_row(level: int, perks: Array, current: int, is_next: bool) -> Contr
 	row.add_child(ll)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 6)
 	row.add_child(col)
-	for p in perks:
+	for p in entry.perks:
 		col.add_child(_label(("✓ " if unlocked else "") + PerkDb.describe(p["mods"]), 11, color, true))
+	for key in entry.groups:
+		col.add_child(_ability_block(entry.groups[key], color, unlocked))
 	return pc
+
+
+func _ability_block(variants: Array, color: Color, unlocked: bool) -> Control:
+	const STANCES := {"dual": "Com duas armas", "shield": "Com escudo"}
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 2)
+	for a: AbilityData in variants:
+		if a.stance != "":
+			box.add_child(_label(String(STANCES.get(a.stance, a.stance)), 10, GOLD if not unlocked else GRAY))
+		box.add_child(_label(("✓ " if unlocked else "") + a.label(), 12, color, true))
+		var d := tr(a.desc_key())
+		if d != a.desc_key():
+			box.add_child(_label(d, 11, GRAY, true))
+		box.add_child(_label("Recarga: %s s" % str(snappedf(a.cooldown, 0.1)), 10, GRAY))
+	return box
 
 
 func _fmt(v: float) -> String:

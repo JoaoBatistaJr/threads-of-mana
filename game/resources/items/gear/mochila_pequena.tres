@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://dbhegla11es32"]
+[gd_resource type="Resource" script_class="GearData" format=3]
 
-[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" uid="uid://dleul2g8fhmj3" path="res://assets/props/rpg_items/Icons/Backpack.png" id="2_i"]
-[ext_resource type="PackedScene" uid="uid://bsth5fvx5bogj" path="res://assets/props/rpg_items/FBX/Backpack.fbx" id="3_18s8b"]
+[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Backpack.png" id="2_i"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Backpack.fbx" id="3_18s8b"]
 
 [resource]
 script = ExtResource("1_g")
@@ -14,7 +14,9 @@ visual_scene = ExtResource("3_18s8b")
 visual_parts = PackedStringArray()
 hide_base_parts = PackedStringArray()
 attach_bone = &"spine_03"
-attach_fit_size = 0.4
+attach_offset = Vector3(-0.0033289453, 0.05145926, -0.24443123)
+attach_rotation_deg = Vector3(-0.14702918, -179.01344, -3.4665592)
+attach_scale = 0.37976512
 id = "mochila_pequena"
 name_key = "item_mochila_pequena"
 category = "gear"

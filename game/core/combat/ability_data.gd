@@ -122,6 +122,21 @@ static func all_for_skill(skill: String) -> Array[AbilityData]:
 	return out
 
 
+## Habilidade pelo id (null se não existir).
+static func by_id(ability_id: String) -> AbilityData:
+	_scan()
+	for a in _all:
+		if a.id == ability_id:
+			return a
+	return null
+
+
+## Nome traduzido; sem tradução, usa o id formatado.
+func label() -> String:
+	var t := tr(name_key())
+	return t if t != name_key() else id.replace("_", " ").capitalize()
+
+
 ## Chave do grupo de variantes.
 func group_key() -> String:
 	return variant_group if variant_group != "" else id

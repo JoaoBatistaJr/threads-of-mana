@@ -63,6 +63,9 @@ var _pack_silent := false
 var _attack_t := -1.0
 var _attack_victim: PlayerRef
 var _attack_dmg := 0.0
+var fx := {}            # efeitos: kind -> {power, left}
+var fx_src := 0         # peer que aplicou o último efeito
+var fx_killer := -1     # peer que matou por sangramento (pendente)
 
 
 func _init(p_server: MobServer, p_id: int, p_data: MobData, pos: Vector3) -> void:
@@ -92,6 +95,9 @@ func _init(p_server: MobServer, p_id: int, p_data: MobData, pos: Vector3) -> voi
 func tick(delta: float) -> void:
 	if is_dead:
 		return
+	_tick_effects(delta)
+	if is_dead:
+		return
 	_tick_evolution(delta)
 	_perceive_t -= delta
 	if _perceive_t <= 0.0:
@@ -101,9 +107,13 @@ func tick(delta: float) -> void:
 		return
 	_desired = Vector2.ZERO
 	_has_face = false
-	if data.behavior != null:
+	var stunned := fx.has("stun")
+	if data.behavior != null and not stunned:
 		data.behavior.tick(self, delta)
-	_tick_attack(delta)
+	if fx.has("slow"):
+		_desired *= 1.0 - clampf(float(fx.slow.power), 0.0, 0.9)
+	if not stunned:
+		_tick_attack(delta)
 	_regen(delta)
 	_move(delta)
 
@@ -138,7 +148,8 @@ func _tick_attack(delta: float) -> void:
 	_attack_t -= delta
 	if _attack_t <= 0.0:
 		_attack_t = data.attack_interval
-		server.mob_strike(self, _attack_victim, _attack_dmg * randf_range(0.9, 1.1))
+		var weak := 1.0 - (clampf(float(fx.weaken.power), 0.0, 0.9) if fx.has("weaken") else 0.0)
+		server.mob_strike(self, _attack_victim, _attack_dmg * weak * randf_range(0.9, 1.1))
 
 
 func _perceive() -> void:
@@ -340,3 +351,44 @@ func _apply_level_stats() -> void:
 	var ratio := hp / maxf(max_hp, 1.0)
 	max_hp = GameRules.mob_max_health(data)
 	hp = max_hp * ratio
+
+
+# ---------------------------------------------------------------- Efeitos (habilidades de arma)
+
+func apply_effect(kind: String, power: float, duration: float, src_peer: int = 0) -> void:
+	if is_dead:
+		return
+	fx_src = src_peer
+	if kind == "knockback":
+		var r := server.ref_of(src_peer)
+		if r == null:
+			return
+		var dir := global_position - r.global_position
+		dir.y = 0.0
+		dir = dir.normalized() if dir.length() > 0.01 else Vector3.FORWARD
+		var np := global_position + dir * power
+		np = server.keep_out_of_town(global_position, np)
+		np.y = server.ground(np.x, np.z)
+		global_position = np
+		return
+	fx[kind] = {"power": power, "left": duration, "src": src_peer}
+
+
+func _tick_effects(delta: float) -> void:
+	if fx.is_empty():
+		return
+	for kind in fx.keys():
+		var e: Dictionary = fx[kind]
+		if kind == "bleed":
+			hp -= float(e.power) * delta
+			hurt_time = 0.0
+			if hp <= 0.0:
+				hp = 0.0
+				is_dead = true
+				fx_killer = int(e.src)
+		e.left = float(e.left) - delta
+		if float(e.left) <= 0.0:
+			fx.erase(kind)
+		if is_dead:
+			fx.clear()
+			return

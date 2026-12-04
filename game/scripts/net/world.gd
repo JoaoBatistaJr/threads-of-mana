@@ -31,6 +31,13 @@ class ServerPlayer extends RefCounted:
 	var prog_dirty := false
 	var atk_target := -1      # id do mob atacado (-1 = nenhum)
 	var atk_timer := 0.0
+	var ab_charge := {}       # id da habilidade -> energia 0..1
+	var ab_recover := {}      # id -> instante (ms) em que volta a carregar
+	var ab_global := 0        # instante (ms) liberado para a próxima habilidade
+	var sheathe_idle := 0.0   # segundos sem combate com a arma sacada
+	var regen_pool := 0.0    # vida a recuperar aos poucos (poções)
+	var regen_rate := 0.0
+	var ab_last := ""         # último estado enviado ao cliente
 
 const NO_NODE := Vector3i(0, 0, -1)
 
@@ -104,6 +111,8 @@ const NPC_RANGE := 4.0
 var _quests: Dictionary = {}          # servidor: peer -> {"active": {id: {"kills": []}}, "done": {id: true}, "tracked": []}
 var _q_state := {"a": {}, "d": [], "t": [], "v": []}   # cliente: último estado recebido
 var _hud: Hud
+var _ab_bar: NetAbilityBar
+const AB_KEYS := [KEY_Q, KEY_R, KEY_T, KEY_F, KEY_G]
 var _prog := PlayerProgress.new()      # cliente: cópia da progressão enviada pelo servidor
 var _inv: Array = []   # cliente: linhas {u: uid, id, n, p: posição, q, d, c}
 const LOGOUT_SECONDS := 5.0   # espera para trocar de personagem / sair (movimento cancela)
@@ -186,6 +195,10 @@ func _ready() -> void:
 	_hud.chat_submitted.connect(_on_chat_submitted)
 	_hud.set_identity(player_name, 1)
 	layer.add_child(_hud)
+	_ab_bar = NetAbilityBar.new()
+	_ab_bar.blocked = func() -> bool:
+		return (_menu != null and _menu.visible) or not _has_weapon or not bool(_visuals.get(multiplayer.get_unique_id(), {}).get("drawn", false))
+	layer.add_child(_ab_bar)
 	_label = Label.new()
 	_label.position = Vector2(12, 120)
 	_label.visible = dev
@@ -236,6 +249,9 @@ func _ready() -> void:
 	_prig.inventory.request.connect(_on_inv_request)
 	_prig.equipment.request.connect(_on_inv_request)
 	_prig.equipment.notice.connect(func(t: String): _hud.add_chat("Sistema", t))
+	var hotbar_ui := NetHotbar.new()
+	layer.add_child(hotbar_ui)
+	hotbar_ui.setup(_prig.equipment)
 	_details = (load("res://ui/inventory/item_details_panel.tscn") as PackedScene).instantiate() as ItemDetailsPanel
 	layer.add_child(_details)
 	_inv_tab = InventoryTab.new()
@@ -331,6 +347,8 @@ func _on_peer_disconnected(id: int) -> void:
 	_inv_items.destroy_owner(_owner_of(id), "desconexão")
 	_inv_items.destroy_owner(_eq_owner(id), "desconexão")
 	_inv_items.destroy_owner(_bar_owner(id), "desconexão")
+	_inv_items.destroy_owner(_hb_owner(id), "desconexão")
+	_inv_items.capacity.erase(_hb_owner(id))
 	_inv_items.capacity.erase(_eq_owner(id))
 	_inv_items.capacity.erase(_bar_owner(id))
 	_bar_active.erase(id)
@@ -369,6 +387,7 @@ func register(requested_name: String, protocol: int) -> void:
 	_players[id] = p
 	_inv_items.set_capacity(_eq_owner(id), 64)
 	_inv_items.set_capacity(_bar_owner(id), 64)
+	_inv_items.set_capacity(_hb_owner(id), 64)
 	var saved := PlayerStore.load_data(n)
 	if not saved.is_empty():
 		_player_restore(id, saved)
@@ -624,12 +643,153 @@ func _eq_owner(id: int) -> String:
 
 
 # ---- slots de ferramenta: itens ficam no dono "bar:<id>" com a chave bpos (índice do tipo) ----
+const HB_SIZE := 5
 const BAR_SIZE := 5   # slots de ferramenta: machado, picareta, pá, enxada, foice (EquipmentComponent.TOOL_TYPES)
 var _bar_active: Dictionary = {}
 
 
 func _bar_owner(id: int) -> String:
 	return "bar:%d" % id
+
+
+func _hb_owner(id: int) -> String:
+	return "hb:%d" % id
+
+
+func _hb_entry(id: int, slot: int) -> Dictionary:
+	for e in _inv_items.owned_by(_hb_owner(id)):
+		if int(e.get("hpos", -1)) == slot:
+			return e
+	return {}
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func hb_op(op: String, a: int, b: int) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	var p: ServerPlayer = _players.get(id)
+	if p == null or p.dead:
+		return
+	var me := _owner_of(id)
+	var hb := _hb_owner(id)
+	match op:
+		"to":
+			var used := _inv_fix(id)
+			if not used.has(a) or b < 0 or b >= HB_SIZE:
+				return
+			var e: Dictionary = used[a]
+			var cur := _hb_entry(id, b)
+			if not _inv_items.move(e.uid, me, hb, "hotbar"):
+				return
+			e["hpos"] = b
+			e.erase("pos")
+			if not cur.is_empty() and _inv_items.move(cur.uid, hb, me, "hotbar"):
+				cur["pos"] = a
+				cur.erase("hpos")
+		"from":
+			var cur2 := _hb_entry(id, a)
+			if cur2.is_empty():
+				return
+			if _free_slots(id) < 1:
+				notice.rpc_id(id, "Inventário cheio")
+				return
+			var used2 := _inv_fix(id)
+			if _inv_items.move(cur2.uid, hb, me, "hotbar"):
+				cur2.erase("hpos")
+				cur2["pos"] = b if b >= 0 and b < INV_MAX and not used2.has(b) else -1
+		"swap":
+			if a < 0 or b < 0 or a >= HB_SIZE or b >= HB_SIZE or a == b:
+				return
+			var ea := _hb_entry(id, a)
+			var eb := _hb_entry(id, b)
+			if ea.is_empty() and eb.is_empty():
+				return
+			if not ea.is_empty():
+				ea["hpos"] = b
+			if not eb.is_empty():
+				eb["hpos"] = a
+		"use":
+			_hb_use(id, p, a)
+			return
+		_:
+			return
+	_send_inventory(id)
+
+
+# Usar o atalho: arma/equipamento troca com o vestido; consumível é gasto; o resto não faz nada.
+func _hb_use(id: int, p: ServerPlayer, index: int) -> void:
+	var e := _hb_entry(id, index)
+	if e.is_empty():
+		return
+	var item: ItemData = e.data
+	if item is ConsumableData:
+		_hb_consume(id, p, e, item as ConsumableData)
+		return
+	if not EquipRules.can_equip(item):
+		return
+	var worn := _worn(id)
+	var slot := EquipRules.pick_slot(item, worn)
+	var err := EquipRules.error(item, slot, worn.get(EquipRules.MAIN))
+	if err == "" and not _is_admin(id):
+		var pr: PlayerProgress = p.progress_data
+		var levels := {}
+		for sk in pr.skills:
+			levels[sk] = pr.skill_level(sk)
+		var attrs := {}
+		for at in PlayerProgress.ATTRIBUTES:
+			attrs[at] = StatCalc.attr_total(pr, at, true)
+		var unmet := item.unmet_requirements(levels, attrs, PlayerProgress.BASE_ATTRIBUTE)
+		if not unmet.is_empty():
+			err = "Requer " + ", ".join(unmet)
+	if err != "":
+		notice.rpc_id(id, err)
+		return
+	var back: Array = []
+	var old := _eq_entry(id, slot)
+	if not old.is_empty():
+		back.append(old)
+	if slot == EquipRules.MAIN and item is ToolData and (item as ToolData).hand_count() >= 2:
+		var off := _eq_entry(id, EquipRules.OFF)
+		if not off.is_empty():
+			back.append(off)
+	if back.size() - 1 > _free_slots(id):
+		notice.rpc_id(id, "Inventário cheio")
+		return
+	var hb := _hb_owner(id)
+	if not _inv_items.move(e.uid, hb, _eq_owner(id), "equipar", 1):
+		return
+	e["slot"] = slot
+	e.erase("hpos")
+	var first := true
+	for bk in back:
+		if first:
+			first = false
+			if _inv_items.move(bk.uid, _eq_owner(id), hb, "desequipar"):
+				bk.erase("slot")
+				bk["hpos"] = index
+				continue
+		_inv_items.move(bk.uid, _eq_owner(id), _owner_of(id), "desequipar")
+		bk.erase("slot")
+		bk["pos"] = -1
+	_gear_changed(id)
+
+
+func _hb_consume(id: int, p: ServerPlayer, e: Dictionary, c: ConsumableData) -> void:
+	if c.heal <= 0.0 and c.regen_total <= 0.0 and c.restore_stamina <= 0.0 and c.buff_mods.is_empty():
+		return
+	if _inv_items.count_of(_hb_owner(id), c.id) < 1:
+		return
+	_inv_items.consume(_hb_owner(id), c.id, 1, "usar")
+	if c.heal > 0.0:
+		p.hp = minf(p.max_hp, p.hp + c.heal)
+		p.hp_dirty = true
+	if c.regen_total > 0.0 and c.regen_seconds > 0.0:
+		p.regen_pool += c.regen_total
+		p.regen_rate = maxf(p.regen_rate, c.regen_total / c.regen_seconds)
+	_hp_push(id, p, 0)
+	log_msg.rpc_id(id, "Usou %s." % ItemRegistry.display_name(c.id))
+	_send_hotbar(id)
 
 
 func _bar_entry(id: int, slot: int) -> Dictionary:
@@ -646,7 +806,14 @@ func _send_hotbar(id: int) -> void:
 		r["u"] = e.uid
 		r["p"] = int(e.get("bpos", -1))
 		rows.append(r)
-	bar_sync.rpc_id(id, rows, int(_bar_active.get(id, -1)))
+	bar_sync.rpc_id(id, rows, -1)
+	var hrows: Array = []
+	for e in _inv_items.owned_by(_hb_owner(id)):
+		var hr := ItemInstance.to_save(e)
+		hr["u"] = e.uid
+		hr["p"] = int(e.get("hpos", -1))
+		hrows.append(hr)
+	hb_sync.rpc_id(id, hrows)
 
 
 @rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
@@ -693,8 +860,15 @@ func bar_op(op: String, a: int, b: int) -> void:
 func bar_sync(rows: Array, active: int) -> void:
 	if is_server:
 		return
-	_prig.inventory.apply_hotbar(rows)
+	_prig.inventory.apply_tools(rows)
 	_prig.equipment.apply_active(active)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func hb_sync(rows: Array) -> void:
+	if is_server:
+		return
+	_prig.inventory.apply_hotbar(rows)
 
 
 func _eq_entry(id: int, slot: String) -> Dictionary:
@@ -1318,6 +1492,7 @@ func _logout_tick() -> void:
 func _update_prompt() -> void:
 	var best := NO_NODE
 	var text := ""
+	var best_pos := Vector3.ZERO
 	if _local_ready and _wg != null and not _menu.visible and _npc_nearest(_local.pos, NPC_RANGE) == null:
 		if _cl_sw == null:
 			_cl_sw = ServerWorld.new(_wg.generator)
@@ -1327,6 +1502,7 @@ func _update_prompt() -> void:
 				continue
 			best_d = n["dist"]
 			best = n["key"]
+			best_pos = n["pos"]
 			text = _gather_verb(n["info"])
 	_prompt_key = best
 	if _prompt_lbl == null:
@@ -1334,11 +1510,7 @@ func _update_prompt() -> void:
 		_prompt_layer.layer = 60
 		add_child(_prompt_layer)
 		_prompt_lbl = Label.new()
-		_prompt_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-		_prompt_lbl.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		_prompt_lbl.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		_prompt_lbl.offset_bottom = -150
-		_prompt_lbl.add_theme_font_size_override("font_size", 20)
+		_prompt_lbl.add_theme_font_size_override("font_size", 18)
 		_prompt_lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 		_prompt_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
 		_prompt_lbl.add_theme_constant_override("outline_size", 6)
@@ -1346,6 +1518,13 @@ func _update_prompt() -> void:
 		_prompt_layer.add_child(_prompt_lbl)
 	_prompt_lbl.visible = best != NO_NODE
 	_prompt_lbl.text = text
+	if best != NO_NODE and _rig != null and _rig.camera != null:
+		var cam: Camera3D = _rig.camera
+		var wp := best_pos + Vector3(0.0, 0.9, 0.0)
+		if cam.is_position_behind(wp):
+			_prompt_lbl.visible = false
+		else:
+			_prompt_lbl.position = cam.unproject_position(wp) + Vector2(28.0, -14.0)
 
 
 func _gather_verb(info: HarvestInfo) -> String:
@@ -1902,6 +2081,8 @@ func _on_inv_request(op: String, args: Array) -> void:
 			unequip.rpc_id(1, str(args[0]))
 		"bar":
 			bar_op.rpc_id(1, str(args[0]), int(args[1]), int(args[2]))
+		"hb":
+			hb_op.rpc_id(1, str(args[0]), int(args[1]), int(args[2]))
 
 
 func open_graphics_options() -> void:
@@ -1946,6 +2127,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			attack_mob.rpc_id(1, mv.mob_id)
 			_mark_targeted()
 			return
+		var bag := _bag_under_mouse(event.position)
+		if bag >= 0:
+			if _bag_pos[bag].distance_to(_local.pos) <= LootBags.RANGE:
+				loot_open.rpc_id(1)
+			else:
+				_hud.add_chat("Sistema", "Chegue mais perto da bolsa.")
+			return
 		if _hover_key != NO_NODE and _hover_ok:
 			gather_at.rpc_id(1, _hover_key)
 			return
@@ -1967,22 +2155,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _menu.visible and (event.physical_keycode == KEY_Q or event.physical_keycode == KEY_E):
 			_menu.step(-1 if event.physical_keycode == KEY_Q else 1)
 			return
+	if event is InputEventKey and event.pressed and not event.echo and not _menu.visible and not _dead \
+			and event.physical_keycode >= KEY_1 and event.physical_keycode <= KEY_5:
+		_prig.equipment.select_hotbar(event.physical_keycode - KEY_1)
+		return
+	if event is InputEventKey and event.pressed and not event.echo and not _menu.visible and not _dead and AB_KEYS.has(event.physical_keycode):
+		use_ability.rpc_id(1, AB_KEYS.find(event.physical_keycode))
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_X and _has_weapon:
 		set_drawn.rpc_id(1, not bool(_visuals.get(multiplayer.get_unique_id(), {}).get("drawn", false)))
-		return
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F:
-		if _loot_panel.visible:
-			_loot_panel.close_panel()
-		else:
-			loot_open.rpc_id(1)
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
 		var near := _npc_nearest(_local.pos, NPC_RANGE)
 		if near != null:
 			_npc_interact(near)
 			return
+		if _loot_panel.visible:
+			_loot_panel.close_panel()
+			return
 		if _prompt_key != NO_NODE:
 			gather_at.rpc_id(1, _prompt_key)
+		else:
+			loot_open.rpc_id(1)
 		return
 
 
@@ -2460,6 +2654,11 @@ func _save_player(id: int) -> void:
 		var bd := ItemInstance.to_save(e)
 		bd["p"] = int(e.get("bpos", -1))
 		bar.append(bd)
+	var hb: Array = []
+	for e in _inv_items.owned_by(_hb_owner(id)):
+		var hd := ItemInstance.to_save(e)
+		hd["p"] = int(e.get("hpos", -1))
+		hb.append(hd)
 	var eq: Array = []
 	for e in _inv_items.owned_by(_eq_owner(id)):
 		var d := ItemInstance.to_save(e)
@@ -2468,7 +2667,7 @@ func _save_player(id: int) -> void:
 		eq.append(d)
 	PlayerStore.save_data(p.display_name, {
 		"v": 1, "name": p.display_name, "saved_at": Time.get_unix_time_from_system(),
-		"prog": p.progress_data.to_dict(), "items": items, "eq": eq, "bar": bar,
+		"prog": p.progress_data.to_dict(), "items": items, "eq": eq, "bar": bar, "hb": hb,
 		"quests": _quests.get(id, {"active": {}, "done": {}, "tracked": []}),
 		"pos": [p.state.pos.x, p.state.pos.z],
 	})
@@ -2507,6 +2706,18 @@ func _player_restore(id: int, d: Dictionary) -> void:
 		for x in _inv_items.owned_by(_bar_owner(id)):
 			if not bbefore.has(x.uid):
 				x["bpos"] = int(it.get("p", -1))
+	for it in d.get("hb", []):
+		var hitem := ItemRegistry.get_item(str(it.get("id", "")))
+		if hitem == null:
+			continue
+		var hbefore := {}
+		for x in _inv_items.owned_by(_hb_owner(id)):
+			hbefore[x.uid] = true
+		_inv_items.mint(hitem, maxi(1, int(it.get("n", 1))), _hb_owner(id), "carregar",
+			float(it.get("q", -1.0)), float(it.get("d", -1.0)), str(it.get("c", "")))
+		for x in _inv_items.owned_by(_hb_owner(id)):
+			if not hbefore.has(x.uid):
+				x["hpos"] = int(it.get("p", -1))
 	for it in d.get("eq", []):
 		var item := ItemRegistry.get_item(str(it.get("id", "")))
 		if item == null:
@@ -2879,6 +3090,15 @@ const MARK_RANGE := 30.0
 
 func _mobs_tick() -> void:
 	_mobs.tick(Const.DT, _players)
+	for m in _mobs.mobs.values():
+		if m.is_dead and m.fx_killer >= 0:
+			var killer: int = m.fx_killer
+			m.fx_killer = -1
+			var kp: ServerPlayer = _players.get(killer)
+			if kp != null:
+				_mob_killed(killer, kp, m)
+			else:
+				_mobs.kill(m)
 	for id in _players.keys():
 		_player_combat(id, _players[id])
 	if _tick % Const.SNAPSHOT_EVERY == 0:
@@ -2896,6 +3116,22 @@ func _player_combat(id: int, p: ServerPlayer) -> void:
 			_player_respawn(id, p)
 		return
 	p.since_hurt += Const.DT
+	if p.drawn:
+		if _tick % 12 == id % 12 and _engaged(id, p):
+			p.sheathe_idle = 0.0
+		else:
+			p.sheathe_idle += Const.DT
+		if p.sheathe_idle >= SHEATHE_AFTER:
+			p.drawn = false
+			p.sheathe_idle = 0.0
+			receive_visual.rpc(id, _visual_of(id))
+	if p.regen_pool > 0.0:
+		var step := minf(p.regen_pool, p.regen_rate * Const.DT)
+		p.regen_pool -= step
+		p.hp = minf(p.max_hp, p.hp + step)
+		p.hp_dirty = true
+		if p.regen_pool <= 0.0:
+			p.regen_rate = 0.0
 	if _tick % 30 == id % 30:
 		var mx := float(StatCalc.compute(p.progress_data, true)["max_health"])
 		if not is_equal_approx(mx, p.max_hp):
@@ -2911,6 +3147,23 @@ func _player_combat(id: int, p: ServerPlayer) -> void:
 		p.prog_dirty = false
 		_send_progress(id)
 	_player_attack(id, p)
+	if _tick % 8 == id % 8:
+		_ab_push(id, p)
+
+
+const SHEATHE_AFTER := 8.0
+
+
+# Em combate: atacando, tomou/deu dano há pouco ou algum mob o persegue.
+func _engaged(id: int, p: ServerPlayer) -> bool:
+	if p.atk_target >= 0 or p.since_hurt < 2.0:
+		return true
+	for m in _mobs.mobs.values():
+		if not m.is_dead:
+			var t = m.get_target()
+			if t != null and t.peer == id:
+				return true
+	return false
 
 
 func _hp_push(id: int, p: ServerPlayer, hurt: int) -> void:
@@ -2965,9 +3218,10 @@ func _player_attack(id: int, p: ServerPlayer) -> void:
 		if _players[peer].state.pos.distance_to(p.state.pos) <= Const.INTEREST_RADIUS:
 			player_swing.rpc_id(peer, id, _attack_style(tool), p.atk_timer)
 	_player_swing(id, p, mob, tool, st)
+	_ab_on_basic(id, p, tool)
 
 
-func _player_swing(id: int, p: ServerPlayer, mob: MobSim, tool: ToolData, st: Dictionary) -> void:
+func _player_swing(id: int, p: ServerPlayer, mob: MobSim, tool: ToolData, st: Dictionary, ab: AbilityData = null, grant_xp := true) -> Dictionary:
 	var pr: PlayerProgress = p.progress_data
 	var skill := tool.combat_skill()
 	var dmg_bonus := pr.modifier(skill, "damage_mult") if skill != "" else 0.0
@@ -2977,12 +3231,22 @@ func _player_swing(id: int, p: ServerPlayer, mob: MobSim, tool: ToolData, st: Di
 	var q := _attack_quality(id, tool)
 	if q >= 0.0:
 		dmg *= 0.5 + clampf(q, 0.0, 100.0) / 100.0
+	if ab != null:
+		dmg *= ab.damage_mult
+		if ab.execute_bonus > 0.0 and mob.hp / maxf(mob.max_hp, 1.0) <= ab.execute_threshold:
+			dmg *= 1.0 + ab.execute_bonus
 	var spread := tool.variance()
 	dmg *= randf_range(1.0 - spread, 1.0 + spread)
-	var hit := randf() < clampf(BASE_HIT + hit_bonus + tool.hit_bonus() - mob.data.dodge_chance, MIN_HIT, MAX_HIT)
+	var chance := BASE_HIT + hit_bonus + tool.hit_bonus() - mob.data.dodge_chance
+	if ab != null:
+		chance += ab.hit_bonus
+	var hit := (ab != null and ab.always_hit) or randf() < clampf(chance, MIN_HIT, MAX_HIT)
 	var crit := false
 	if hit:
-		crit = randf() < float(st["crit_chance"]) + tool.crit_chance_bonus() + crit_bonus
+		var cc := float(st["crit_chance"]) + tool.crit_chance_bonus() + crit_bonus
+		if ab != null:
+			cc += ab.crit_bonus
+		crit = (ab != null and ab.guaranteed_crit) or randf() < cc
 		if crit:
 			dmg *= tool.crit_mult()
 	mob.on_attacked_by(_mobs.ref_of(id))
@@ -2990,16 +3254,184 @@ func _player_swing(id: int, p: ServerPlayer, mob: MobSim, tool: ToolData, st: Di
 	var dealt := -1
 	var killed := false
 	if hit:
-		var res := mob.take_damage(dmg, tool.damage_type)
+		var res := mob.take_damage(dmg, tool.damage_type, ab.armor_pierce if ab != null else 0.0)
 		dealt = int(res.get("damage", 0))
 		killed = bool(res.get("killed", false))
 	var ratio := mob.hp / maxf(mob.max_hp, 1.0)
 	for peer in _mob_seen:
 		if _mob_seen[peer].has(mob.id):
 			mob_hit.rpc_id(peer, mob.id, dealt, crit, ratio)
-	_grant_combat_xp(id, p, tool, mob, hit, crit)
+	if grant_xp:
+		_grant_combat_xp(id, p, tool, mob, hit, crit)
 	if killed:
 		_mob_killed(id, p, mob)
+	return {"hit": hit, "crit": crit, "dealt": maxi(dealt, 0), "killed": killed}
+
+
+# ---------------------------------------------------------------- Habilidades de arma
+
+const ABILITY_XP_MULT := 1.5
+const AB_GLOBAL_CD_MS := 600
+const AB_SLOTS := 5
+
+
+func _ab_stance(id: int) -> String:
+	var off := _eq_entry(id, EquipRules.OFF)
+	if off.is_empty():
+		return ""
+	if off.data is ToolData and (off.data as ToolData).is_weapon():
+		return "dual"
+	if off.data is GearData:
+		return "shield"
+	return ""
+
+
+# Habilidades liberadas da arma/postura atuais (até AB_SLOTS).
+func _ab_list(id: int, p: ServerPlayer, tool: ToolData) -> Array[AbilityData]:
+	var out: Array[AbilityData] = []
+	if tool == null or not tool.is_weapon() or tool.id == "unarmed":
+		return out
+	var pr: PlayerProgress = p.progress_data
+	for a in AbilityData.for_stance(tool.combat_skill(), _ab_stance(id)):
+		if pr.skill_level(a.weapon_skill) >= a.required_level and out.size() < AB_SLOTS:
+			out.append(a)
+	return out
+
+
+func _ab_on_basic(id: int, p: ServerPlayer, tool: ToolData) -> void:
+	var now := Time.get_ticks_msec()
+	var rate := tool.charge_rate()
+	for a in _ab_list(id, p, tool):
+		if now < int(p.ab_recover.get(a.id, 0)):
+			continue
+		p.ab_charge[a.id] = minf(1.0, float(p.ab_charge.get(a.id, 0.0)) + rate / a.attacks_to_charge())
+
+
+func _ab_push(id: int, p: ServerPlayer, force := false) -> void:
+	var tool := _attack_tool(id)
+	var now := Time.get_ticks_msec()
+	var ids: Array = []
+	var charges: Array = []
+	var rec: Array = []
+	for a in _ab_list(id, p, tool):
+		ids.append(a.id)
+		charges.append(snappedf(float(p.ab_charge.get(a.id, 0.0)), 0.02))
+		rec.append(snappedf(maxf(float(int(p.ab_recover.get(a.id, 0)) - now) / 1000.0, 0.0), 0.2))
+	var sig := str([ids, charges, rec])
+	if not force and sig == p.ab_last:
+		return
+	p.ab_last = sig
+	ab_sync.rpc_id(id, ids, charges, rec)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func ab_sync(ids: Array, charges: Array, recover: Array) -> void:
+	if is_server or _ab_bar == null:
+		return
+	_ab_bar.update_state(ids, charges, recover)
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func use_ability(index: int) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	var p: ServerPlayer = _players.get(id)
+	if p == null or p.dead:
+		return
+	if not p.drawn:
+		return
+	var tool := _attack_tool(id)
+	var list := _ab_list(id, p, tool)
+	if index < 0 or index >= list.size():
+		return
+	var a: AbilityData = list[index]
+	var now := Time.get_ticks_msec()
+	if float(p.ab_charge.get(a.id, 0.0)) < 1.0 or now < p.ab_global:
+		return
+	var target: MobSim = _mobs.mobs.get(p.atk_target)
+	var reach := tool.effective_range() * a.range_mult
+	if target == null or target.is_dead:
+		target = null
+		var best := INF
+		for m in _mobs.mobs.values():
+			if m.is_dead:
+				continue
+			var d := MobSim.flat_distance(p.state.pos, m.global_position)
+			if d <= reach + m.data.body_scale * 0.5 and d < best:
+				best = d
+				target = m
+	if target == null:
+		log_msg.rpc_id(id, "Sem alvo ao alcance.")
+		return
+	if MobSim.flat_distance(p.state.pos, target.global_position) > reach + target.data.body_scale * 0.5:
+		log_msg.rpc_id(id, "Alvo fora de alcance.")
+		return
+	var st := StatCalc.compute(p.progress_data, true)
+	_auto_draw(id, p)
+	p.ab_charge[a.id] = 0.0
+	p.ab_recover[a.id] = now + int(a.recovery_time * 1000.0)
+	p.ab_global = now + AB_GLOBAL_CD_MS
+	_set_atk(id, p, target.id)
+	var victims: Array[MobSim] = [target]
+	if a.cleave_radius > 0.0:
+		for m in _mobs.mobs.values():
+			if m != target and not m.is_dead and MobSim.flat_distance(m.global_position, target.global_position) <= a.cleave_radius:
+				victims.append(m)
+	for peer in _players:
+		if _players[peer].state.pos.distance_to(p.state.pos) <= Const.INTEREST_RADIUS:
+			player_swing.rpc_id(peer, id, _attack_style(tool), 0.6)
+	var any_hit := false
+	var any_crit := false
+	for v in victims:
+		var total := 0
+		var landed := false
+		for i in maxi(a.hits, 1):
+			if v.is_dead:
+				break
+			var r := _player_swing(id, p, v, tool, st, a, false)
+			if r.hit:
+				landed = true
+				any_crit = any_crit or r.crit
+				total += int(r.dealt)
+		any_hit = any_hit or landed
+		if landed and not v.is_dead:
+			_ab_effects(id, v, total, a)
+	_grant_ability_xp(id, p, tool, target, any_hit, any_crit)
+	_ab_push(id, p, true)
+
+
+func _ab_effects(id: int, mob: MobSim, dealt: int, a: AbilityData) -> void:
+	if a.stun_time > 0.0:
+		mob.apply_effect("stun", 1.0, a.stun_time, id)
+	if a.slow_amount > 0.0 and a.slow_time > 0.0:
+		mob.apply_effect("slow", a.slow_amount, a.slow_time, id)
+	if a.bleed_ratio > 0.0 and a.bleed_time > 0.0:
+		mob.apply_effect("bleed", float(dealt) * a.bleed_ratio / a.bleed_time, a.bleed_time, id)
+	if a.weaken_amount > 0.0 and a.weaken_time > 0.0:
+		mob.apply_effect("weaken", a.weaken_amount, a.weaken_time, id)
+	if a.knockback > 0.0:
+		mob.apply_effect("knockback", a.knockback, 0.0, id)
+
+
+func _grant_ability_xp(id: int, p: ServerPlayer, tool: ToolData, mob: MobSim, hit: bool, crit: bool) -> void:
+	var skill := tool.combat_skill()
+	if skill == "":
+		return
+	var pr: PlayerProgress = p.progress_data
+	var xp := COMBAT_XP_PER_HIT * ABILITY_XP_MULT * (1.0 + XP_PER_MOB_LEVEL * float(mob.level - 1))
+	xp *= clampf(1.0 + XP_LEVEL_DIFF_STEP * float(mob.level - pr.skill_level(skill)), 0.1, 2.0)
+	if crit:
+		xp *= 1.0 + CRIT_XP_BONUS
+	if not hit:
+		xp *= MISS_XP_MULT
+	var lv := pr.add_skill_xp(skill, xp)
+	feed_xp.rpc_id(id, skill, xp, pr.skill_level(skill), pr.skill_progress(skill))
+	if lv > 0:
+		log_msg.rpc_id(id, "%s subiu para o nível %d!" % [PerkDb.skill_name(skill), lv])
+		_send_progress(id)
+	else:
+		p.prog_dirty = true
 
 
 func _grant_combat_xp(id: int, p: ServerPlayer, tool: ToolData, mob: MobSim, hit: bool, crit: bool) -> void:
@@ -3294,6 +3726,25 @@ func _render_mobs(rt: float) -> void:
 		mv.rotation.y = r[1]
 	if _dead and _dead_lbl != null:
 		_dead_lbl.text = "Você foi derrotado — renascendo em %d s" % maxi(ceili((_dead_until - Time.get_ticks_msec()) / 1000.0), 0)
+
+
+func _bag_under_mouse(mouse: Vector2) -> int:
+	if _rig == null or _rig.camera == null:
+		return -1
+	var cam: Camera3D = _rig.camera
+	var o := cam.project_ray_origin(mouse)
+	var dir := cam.project_ray_normal(mouse)
+	var best := -1
+	var best_t := 1e9
+	for bid in _bag_pos:
+		var c: Vector3 = _bag_pos[bid] + Vector3(0.0, 0.25, 0.0)
+		var t := (c - o).dot(dir)
+		if t < 0.0 or t > 60.0 or t >= best_t:
+			continue
+		if (o + dir * t - c).length() <= 0.7:
+			best = bid
+			best_t = t
+	return best
 
 
 func _mob_under_mouse(mouse: Vector2) -> MobView:

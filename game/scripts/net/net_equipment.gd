@@ -61,14 +61,22 @@ func _tool_index(type: String) -> int:
 	return TOOL_TYPES.find(type)
 
 
+func _tool_entry_at(i: int) -> Dictionary:
+	var ni := inventory as NetInventory
+	if ni == null or i < 0 or i >= ni.tool_slots.size() or ni.tool_slots[i] == null:
+		return {}
+	return ni.tool_slots[i]
+
+
 func get_tool_entry(tool_type: String) -> Dictionary:
 	var i := _tool_index(tool_type)
-	return inventory.get_hotbar_entry(i) if inventory != null and i >= 0 else {}
+	return _tool_entry_at(i)
 
 
 func get_tool_slot(tool_type: String) -> ToolData:
 	var i := _tool_index(tool_type)
-	return inventory.get_hotbar_data(i) as ToolData if inventory != null and i >= 0 else null
+	var e := _tool_entry_at(i)
+	return e.get("data") as ToolData if not e.is_empty() else null
 
 
 func equip_tool_from_inventory(inv_index: int, target_type: String = "") -> bool:
@@ -87,44 +95,70 @@ func equip_tool_from_inventory(inv_index: int, target_type: String = "") -> bool
 
 func unequip_tool_slot(tool_type: String) -> bool:
 	var i := _tool_index(tool_type)
-	if i < 0 or inventory.get_hotbar_data(i) == null:
+	if i < 0 or _tool_entry_at(i).is_empty():
 		return false
 	request.emit("bar", ["from", i, 0])
 	return true
 
 
-# Duplo clique / menu: armas vão para a mão; ferramentas para o slot do tipo.
+# Duplo clique / menu: armas vão para a mão, ferramentas para o slot do tipo, o resto para a hotbar.
+func _first_empty_hotbar() -> int:
+	for i in BAR_SIZE:
+		if inventory.get_hotbar_data(i) == null:
+			return i
+	return -1
+
+
 func send_to_hotbar(inv_index: int) -> bool:
 	var data := inventory.get_slot_data(inv_index) if inventory != null else null
+	if data == null:
+		return false
 	if data is ToolData and (data as ToolData).is_pure_weapon():
 		return equip_gear_from_inventory(inv_index)
 	if data is ToolData and _tool_index((data as ToolData).tool_type) >= 0:
 		return equip_tool_from_inventory(inv_index)
-	return false
+	var target := _first_empty_hotbar()
+	if target < 0:
+		notice.emit("Hotbar cheia.")
+		return false
+	return move_inventory_to_hotbar(inv_index, target)
 
 
-func move_inventory_to_hotbar(_inv_index: int, _hb_index: int) -> bool:
-	return false
+func move_inventory_to_hotbar(inv_index: int, hb_index: int) -> bool:
+	if inventory == null or hb_index < 0 or hb_index >= BAR_SIZE:
+		return false
+	return inventory.move_to_hotbar(inv_index, hb_index)
 
 
-func set_hotbar_slot(_index: int, _item: ItemData) -> void:
-	pass
+func set_hotbar_slot(index: int, item: ItemData) -> void:
+	if inventory == null or index < 0 or index >= BAR_SIZE:
+		return
+	if item == null:
+		hotbar_to_inventory(index)
+		return
+	for i in inventory.slots.size():
+		if inventory.slots[i] != null and inventory.slots[i].data == item:
+			move_inventory_to_hotbar(i, index)
+			return
 
 
-func select_hotbar(_index: int) -> void:
-	pass
+func select_hotbar(index: int) -> void:
+	if inventory == null or index < 0 or index >= BAR_SIZE or inventory.get_hotbar_data(index) == null:
+		return
+	request.emit("hb", ["use", index, 0])
 
 
-func swap_hotbar(_a_index: int, _b_index: int) -> void:
-	pass
+func swap_hotbar(a_index: int, b_index: int) -> void:
+	if inventory != null:
+		inventory.swap_hotbar(a_index, b_index)
 
 
-func hotbar_to_inventory(_hb_index: int, _inv_index: int = -1) -> bool:
-	return false
+func hotbar_to_inventory(hb_index: int, inv_index: int = -1) -> bool:
+	return inventory != null and inventory.hotbar_to_inventory(hb_index, inv_index)
 
 
-func unequip_hotbar(_index: int) -> bool:
-	return false
+func unequip_hotbar(index: int) -> bool:
+	return hotbar_to_inventory(index)
 
 
 func apply_active(_index: int) -> void:

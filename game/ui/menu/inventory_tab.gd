@@ -394,17 +394,29 @@ func _freeze_idle_pose(copy: Node3D, model: Node3D) -> void:
 
 
 func _freeze_player(ap: AnimationPlayer) -> void:
-	ap.set_process(false)
-	ap.set_physics_process(false)
 	if "body" in ap:
 		ap.set("body", null)
+	if "driven" in ap:
+		ap.set("driven", false)
+	ap.set_physics_process(false)
+	ap.set_process(true)
+	ap.process_callback = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+	var idle := ""
 	for clip in ap.get_animation_list():
 		if clip == "Idle" or clip.ends_with("/Idle"):
-			ap.play(clip)
-			ap.seek(0.0, true)
-			ap.pause()
-			return
-	ap.stop()
+			idle = clip
+			break
+	if idle == "":
+		ap.stop()
+		return
+	if not ap.animation_finished.is_connected(_on_preview_anim_done.bind(ap, idle)):
+		ap.animation_finished.connect(_on_preview_anim_done.bind(ap, idle))
+	ap.play(idle)
+
+
+func _on_preview_anim_done(_n: StringName, ap: AnimationPlayer, idle: String) -> void:
+	if is_instance_valid(ap):
+		ap.play(idle)
 
 
 func _build_inventory_panel() -> Control:

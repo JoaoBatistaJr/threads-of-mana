@@ -283,6 +283,7 @@ func _set_bar(bar: ProgressBar, text: Label, v: float, v_max: float) -> void:
 
 func _build_hotbar() -> void:
 	var holder := PanelContainer.new()
+	holder.visible = false   # a hotbar real é o NetHotbar
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	holder.grow_horizontal = Control.GROW_DIRECTION_BOTH
