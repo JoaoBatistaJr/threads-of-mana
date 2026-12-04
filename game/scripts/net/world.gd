@@ -2281,6 +2281,7 @@ func _typing() -> bool:
 func _spawn_avatar(id: int, pos: Vector3) -> void:
 	var av := Avatar.new()
 	av.setup(id, _names.get(id, "..."))
+	av.ground_fn = func(x: float, z: float) -> float: return _terrain.height(x, z)
 	av.position = pos
 	add_child(av)
 	if _visuals.has(id):
@@ -3402,6 +3403,22 @@ func use_ability(index: int) -> void:
 
 
 func _ab_effects(id: int, mob: MobSim, dealt: int, a: AbilityData) -> void:
+	var tags: PackedStringArray = []
+	if a.stun_time > 0.0:
+		tags.append("Atordoado")
+	if a.slow_amount > 0.0 and a.slow_time > 0.0:
+		tags.append("Lento")
+	if a.bleed_ratio > 0.0 and a.bleed_time > 0.0:
+		tags.append("Sangrando")
+	if a.weaken_amount > 0.0 and a.weaken_time > 0.0:
+		tags.append("Enfraquecido")
+	if a.knockback > 0.0:
+		tags.append("Empurrado")
+	if not tags.is_empty():
+		var kind := 1 if a.bleed_ratio > 0.0 and a.stun_time <= 0.0 else 2
+		for peer in _mob_seen:
+			if _mob_seen[peer].has(mob.id):
+				mob_status.rpc_id(peer, mob.id, " · ".join(tags), kind)
 	if a.stun_time > 0.0:
 		mob.apply_effect("stun", 1.0, a.stun_time, id)
 	if a.slow_amount > 0.0 and a.slow_time > 0.0:
@@ -3605,7 +3622,7 @@ func hp_sync(hp: int, hp_max: int, hurt: int) -> void:
 		if hurt > 0 and _avatars.has(me):
 			(_avatars[me] as Avatar).play_reaction("hit")
 			if Audio.has_event("player_grunt"):
-				Audio.play("player_grunt")
+				Audio.play_voice("player_grunt", (_avatars[me] as Avatar).gender)
 	if _avatars.has(me) and hurt != 0:
 		var at: Vector3 = _avatars[me].global_position + Vector3(0.0, 2.4, 0.0)
 		MobView.popup(self, at, "Esquivou" if hurt < 0 else str(hurt), Color(0.7, 0.9, 1.0) if hurt < 0 else Color(1.0, 0.35, 0.3))
@@ -3622,7 +3639,7 @@ func player_dead(seconds: float) -> void:
 		_atk_wanted = -1
 		_mark_id = -1
 		_mark_targeted()
-		Audio.play("player_death")
+		Audio.play_voice("player_death", (_avatars[multiplayer.get_unique_id()] as Avatar).gender if _avatars.has(multiplayer.get_unique_id()) else "m")
 		var av: Avatar = _avatars.get(multiplayer.get_unique_id())
 		if av != null:
 			av.play_reaction("death")
@@ -3685,6 +3702,17 @@ func mob_snapshot(ids: PackedInt32Array, pos: PackedVector3Array, yaw: PackedFlo
 
 
 @rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func mob_status(id: int, text: String, kind: int) -> void:
+	if is_server:
+		return
+	var mv: MobView = _mob_views.get(id)
+	if mv == null:
+		return
+	DamagePopup.spawn(self, mv.global_position + Vector3(0.0, 2.2 * mv.data.body_scale + 1.0, 0.0), text,
+		DamagePopup.Kind.BLEED if kind == 1 else DamagePopup.Kind.STATUS)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
 func mob_hit(id: int, dealt: int, crit: bool, ratio: float) -> void:
 	if is_server:
 		return
@@ -3692,9 +3720,12 @@ func mob_hit(id: int, dealt: int, crit: bool, ratio: float) -> void:
 	if mv == null:
 		return
 	mv.hit(ratio)
-	var text := "Errou" if dealt < 0 else str(maxi(dealt, 1)) + ("!" if crit else "")
-	var col := Color(0.8, 0.8, 0.8) if dealt < 0 else (Color(1.0, 0.85, 0.2) if crit else Color(1.0, 1.0, 1.0))
-	MobView.popup(self, mv.global_position + Vector3(0.0, 2.2 * mv.data.body_scale + 0.6, 0.0), text, col)
+	var at := mv.global_position + Vector3(0.0, 2.2 * mv.data.body_scale + 0.6, 0.0)
+	if dealt < 0:
+		DamagePopup.spawn(self, at, "Errou", DamagePopup.Kind.MISS)
+	else:
+		DamagePopup.spawn(self, at, str(maxi(dealt, 1)) + ("!" if crit else ""),
+			DamagePopup.Kind.CRIT if crit else DamagePopup.Kind.NORMAL, float(dealt))
 	if dealt >= 0:
 		Vfx.spawn("crit" if crit else "hit", mv.center())
 	else:

@@ -15,6 +15,7 @@ const UAL2 := "res://assets/animations/human/ual2/Unreal-Godot/UAL2_Standard.glb
 
 const AIR_ENTER := 2.0    # |vy| acima disto = saiu do chão
 const AIR_EXIT := 0.8
+const GROUND_TOL := 0.18   # m acima do terreno ainda conta como no chão
 const AIR_EXIT_MS := 100     # |vy| abaixo disto = voltou ao chão
 const JUMP_LOCK_MS := 260
 const LAND_LOCK_MS := 150
@@ -76,6 +77,8 @@ var _face_yaw := 0.0
 var _face_init := false
 var _stopping := false
 var _air := false
+## Altura do terreno em (x, z); permite saber se o avatar está de fato no ar (evita ficar preso na queda em rampas).
+var ground_fn: Callable = Callable()
 var _raw_vy := 0.0
 var _jump_done := false
 var _low_since_ms := 0
@@ -493,7 +496,12 @@ func _update_animation(v: Vector3, delta: float) -> void:
 
 	# --- ar: histerese (entra com |vy| alto, sai com |vy| baixo) ---
 	var was_air := _air
-	if not _air and absf(_raw_vy) > AIR_ENTER:
+	var has_ground := ground_fn.is_valid()
+	var grounded := has_ground and position.y - float(ground_fn.call(position.x, position.z)) <= GROUND_TOL
+	if _air and grounded and now - _air_start_ms > 120:
+		_air = false
+		_low_since_ms = 0
+	elif not _air and absf(_raw_vy) > AIR_ENTER and not grounded:
 		_air = true
 		_went_up = _raw_vy > 0.0
 		_air_start_ms = now

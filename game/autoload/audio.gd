@@ -333,8 +333,21 @@ func _process(delta: float) -> void:
 # ---------------------------------------------------------------- Efeitos
 
 ## Toca o evento. [param pos] (Vector3) toca no mundo; sem ele toca 2D. [param extra_db] soma ao volume.
-func play(event: String, pos: Variant = null, extra_db: float = 0.0) -> void:
-	var files: Array[String] = _files_of(event)
+## Voz do personagem: só arquivos do gênero ("m"/"f") quando os nomes/pastas permitem distinguir.
+func play_voice(event: String, gender: String, pos: Variant = null, extra_db: float = 0.0) -> void:
+	var sub: Array[String] = []
+	for f in _files_of(event):
+		var low: String = f.to_lower()
+		var name: String = low.get_file()
+		var fem: bool = low.contains("female") or low.contains("/fem") or name.contains("woman") or name.contains("girl") or name.begins_with("f_") or name.contains("_f_")
+		var mal: bool = not fem and (low.contains("/male") or low.contains("male") or name.contains("man") or name.contains("boy") or name.begins_with("m_") or name.contains("_m_"))
+		if (fem and gender == "f") or (mal and gender != "f"):
+			sub.append(f)
+	play(event, pos, extra_db, sub)
+
+
+func play(event: String, pos: Variant = null, extra_db: float = 0.0, only: Array[String] = []) -> void:
+	var files: Array[String] = only if not only.is_empty() else _files_of(event)
 	if files.is_empty():
 		return
 	var now: float = Time.get_ticks_msec() / 1000.0
