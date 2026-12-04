@@ -10,6 +10,7 @@ class ServerPlayer extends RefCounted:
 	var last_seq := 0
 	var ack := 0
 	var display_name := ""
+	var token := ""          # prova de que o personagem é deste jogador
 	var drawn := false        # arma sacada (tecla X)
 	var gathering := false    # coleta ligada (tecla E); só continua se houver recurso ao alcance
 	var tool := HarvestInfo.Tool.HAND   # equipada automaticamente conforme o recurso
@@ -179,7 +180,7 @@ func _ready() -> void:
 
 	multiplayer.connected_to_server.connect(func():
 		_set_status("Entrando...")
-		register.rpc_id(1, player_name, Const.PROTOCOL)
+		register.rpc_id(1, player_name, Const.PROTOCOL, _identity_token(player_name))
 		)
 	multiplayer.connection_failed.connect(func():
 		_closing = true
@@ -316,6 +317,19 @@ func _on_peer_connected(id: int) -> void:
 			pp.set_timeout(32, 10000, 60000)   # tolera travadas longas do cliente (ms)
 
 
+# Identidade do personagem neste PC: um segredo por nome, guardado só no cliente.
+func _identity_token(n: String) -> String:
+	var cfg := ConfigFile.new()
+	cfg.load("user://identity.cfg")
+	var key := n.strip_edges().to_lower()
+	var t := str(cfg.get_value("tokens", key, ""))
+	if t.length() < 16:
+		t = Crypto.new().generate_random_bytes(16).hex_encode()
+		cfg.set_value("tokens", key, t)
+		cfg.save("user://identity.cfg")
+	return t
+
+
 func _name_taken(n: String) -> bool:
 	for pl in _players.values():
 		if str(pl.display_name).to_lower() == n.to_lower():
@@ -361,7 +375,7 @@ func _on_peer_disconnected(id: int) -> void:
 
 # O jogador só entra na simulação depois de se registrar com um nome válido.
 @rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
-func register(requested_name: String, protocol: int) -> void:
+func register(requested_name: String, protocol: int, token: String) -> void:
 	if not is_server:
 		return
 	var id := multiplayer.get_remote_sender_id()
@@ -379,8 +393,16 @@ func register(requested_name: String, protocol: int) -> void:
 		multiplayer.multiplayer_peer.disconnect_peer(id)
 		print("[server] nome em uso '%s' (conexão %d recusada)" % [n, id])
 		return
+	var saved := PlayerStore.load_data(n)
+	var owner_token := str(saved.get("token", ""))
+	if token.length() < 16 or (owner_token != "" and owner_token != token):
+		rejected.rpc_id(id, "O nome \"%s\" já pertence a outro jogador." % n, true)
+		multiplayer.multiplayer_peer.disconnect_peer(id)
+		print("[server] nome pertence a outro jogador '%s' (conexão %d recusada)" % [n, id])
+		return
 	var p := ServerPlayer.new()
 	p.display_name = n
+	p.token = token
 	p.state.terrain = _terrain
 	p.state.pos = Vector3(randf_range(-5.0, 5.0), 0.0, randf_range(-5.0, 5.0))
 	p.state.pos.y = _terrain.height(p.state.pos.x, p.state.pos.z)   # cidade inicial (spawn em 0,0)
@@ -388,7 +410,6 @@ func register(requested_name: String, protocol: int) -> void:
 	_inv_items.set_capacity(_eq_owner(id), 64)
 	_inv_items.set_capacity(_bar_owner(id), 64)
 	_inv_items.set_capacity(_hb_owner(id), 64)
-	var saved := PlayerStore.load_data(n)
 	if not saved.is_empty():
 		_player_restore(id, saved)
 	else:
@@ -2667,7 +2688,7 @@ func _save_player(id: int) -> void:
 		d["q"] = float(e.get("quality", -1.0))
 		eq.append(d)
 	PlayerStore.save_data(p.display_name, {
-		"v": 1, "name": p.display_name, "saved_at": Time.get_unix_time_from_system(),
+		"v": 1, "name": p.display_name, "token": p.token, "saved_at": Time.get_unix_time_from_system(),
 		"prog": p.progress_data.to_dict(), "items": items, "eq": eq, "bar": bar, "hb": hb,
 		"quests": _quests.get(id, {"active": {}, "done": {}, "tracked": []}),
 		"pos": [p.state.pos.x, p.state.pos.z],

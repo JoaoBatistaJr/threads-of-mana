@@ -234,6 +234,24 @@ func _find_skeleton(node: Node) -> Skeleton3D:
 	return null
 
 
+## Arma guardada na cintura: segue a posição do quadril mas não herda o balanço (rotação) dele,
+## ficando firme como a das costas. Chamado a cada frame.
+func _process(_delta: float) -> void:
+	if _skeleton == null or not _holders.has("hip") or _tuning:
+		return
+	var att: BoneAttachment3D = _holders["hip"].att
+	if att.get_child_count() == 0:
+		return
+	var idx := _skeleton.find_bone(hip_bone)
+	if idx < 0:
+		return
+	var pivot := att.get_child(0) as Node3D
+	if pivot == null:
+		return
+	var rest := _skeleton.get_bone_global_rest(idx)
+	pivot.global_basis = _skeleton.global_transform.basis * rest.basis
+
+
 func _make_holder(key: String, bone: StringName) -> void:
 	if _skeleton.find_bone(bone) < 0 and key == "back":
 		bone = &"Chest"
