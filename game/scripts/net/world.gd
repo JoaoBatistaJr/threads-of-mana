@@ -119,6 +119,10 @@ var _hud: Hud
 var _ab_bar: NetAbilityBar
 var _stam := StaminaState.new()
 var _status: NetStatus
+var _craft_page: NetCraftPage
+var _station_win: NetStationWindow
+var _stations: Array = []
+var _stations_hooked := false
 var _skill_lv := {}
 var _banner: NetLevelBanner
 var _hp_cur := 100.0
@@ -284,6 +288,9 @@ func _ready() -> void:
 	_char_tab.reset.connect(func(): reset_attributes.rpc_id(1))
 	_inv_tab.setup(_prig, _details)
 	_menu.add_tab("inventory", "Inventário", "I", _inv_tab)
+	_craft_page = NetCraftPage.new()
+	_craft_page.craft_request.connect(func(r: String, q: int, st: String): craft_hand.rpc_id(1, r, q, st))
+	_menu.add_tab("crafting", "Criação", "B", _craft_page)
 	_menu.add_tab("character", "Personagem", "C", _char_tab)
 	_menu.add_tab("map", "Mapa", "M")
 	_menu.add_tab("skills", "Habilidades", "K", _skills_tab)
@@ -312,13 +319,18 @@ func _ready() -> void:
 	_npc_panel.craft_request.connect(func(n: String, r: String, q: int): craft_npc.rpc_id(1, n, r, q))
 	_npc_panel.trade_opened.connect(func(n: String): shop_open.rpc_id(1, n))
 	layer.add_child(_npc_panel)
+	_station_win = NetStationWindow.new()
+	_station_win.craft_request.connect(func(r: String, q: int, st: String): craft_hand.rpc_id(1, r, q, st))
+	layer.add_child(_station_win)
 	_admin_panel = AdminPanel.new()
 	_admin_panel.give_request.connect(func(i: String, n: int): admin_give.rpc_id(1, i, n))
 	layer.add_child(_admin_panel)
 	_menu.show_tab("inventory")
 	_menu.tab_changed.connect(func(id: String):
 		if id == "inventory":
-			_refresh_preview_model())
+			_refresh_preview_model()
+		elif id == "crafting":
+			_craft_page.setup("hand", RecipeCatalog.for_station("hand"), _prig.inventory, _skill_level_fn()))
 	add_child(layer)
 	_set_status("Conectando...")
 	get_tree().create_timer(1.5).timeout.connect(func():
@@ -790,9 +802,9 @@ func _hb_use(id: int, p: ServerPlayer, index: int) -> void:
 	var old := _eq_entry(id, slot)
 	if not old.is_empty():
 		back.append(old)
-	if slot == EquipRules.MAIN and item is ToolData and (item as ToolData).hand_count() >= 2:
+	if slot == EquipRules.MAIN and item is ToolData:
 		var off := _eq_entry(id, EquipRules.OFF)
-		if not off.is_empty():
+		if not off.is_empty() and off.data is ToolData and EquipRules.error(off.data, EquipRules.OFF, item) != "":
 			back.append(off)
 	if back.size() - 1 > _free_slots(id):
 		notice.rpc_id(id, "Inventário cheio")
@@ -1015,9 +1027,9 @@ func equip(uid: String, slot: String) -> void:
 	var old := _eq_entry(id, slot)
 	if not old.is_empty():
 		back.append(old)
-	if slot == EquipRules.MAIN and item is ToolData and (item as ToolData).hand_count() >= 2:
+	if slot == EquipRules.MAIN and item is ToolData:
 		var off := _eq_entry(id, EquipRules.OFF)
-		if not off.is_empty():
+		if not off.is_empty() and off.data is ToolData and EquipRules.error(off.data, EquipRules.OFF, item) != "":
 			back.append(off)
 	if back.size() > _free_slots(id) + 1:
 		notice.rpc_id(id, "Inventário cheio")
@@ -1543,6 +1555,7 @@ func _update_prompt() -> void:
 	var best := NO_NODE
 	var text := ""
 	var best_pos := Vector3.ZERO
+	var shown := false
 	if _local_ready and _wg != null and not _menu.visible and _npc_nearest(_local.pos, NPC_RANGE) == null:
 		if _cl_sw == null:
 			_cl_sw = ServerWorld.new(_wg.generator)
@@ -1554,6 +1567,14 @@ func _update_prompt() -> void:
 			best = n["key"]
 			best_pos = n["pos"]
 			text = _gather_verb(n["info"])
+		if best == NO_NODE:
+			var stn := _station_near(_local.pos, "", STATION_RANGE)
+			if stn != null:
+				shown = true
+				best_pos = stn.global_position
+				text = "%s [E]" % STATION_NAMES.get(str(stn.get("station_type")), "Usar")
+	if best != NO_NODE:
+		shown = true
 	_prompt_key = best
 	if _prompt_lbl == null:
 		_prompt_layer = CanvasLayer.new()
@@ -1566,9 +1587,9 @@ func _update_prompt() -> void:
 		_prompt_lbl.add_theme_constant_override("outline_size", 6)
 		_prompt_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_prompt_layer.add_child(_prompt_lbl)
-	_prompt_lbl.visible = best != NO_NODE
+	_prompt_lbl.visible = shown
 	_prompt_lbl.text = text
-	if best != NO_NODE and _rig != null and _rig.camera != null:
+	if shown and _rig != null and _rig.camera != null:
 		var cam: Camera3D = _rig.camera
 		var wp := best_pos + Vector3(0.0, 0.9, 0.0)
 		if cam.is_position_behind(wp):
@@ -2207,7 +2228,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_label.visible = not _label.visible
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		const TAB_KEYS := {KEY_I: "inventory", KEY_C: "character", KEY_M: "map",
+		const TAB_KEYS := {KEY_I: "inventory", KEY_B: "crafting", KEY_C: "character", KEY_M: "map",
 			KEY_K: "skills", KEY_J: "quests", KEY_L: "codex", KEY_O: "cards"}
 		if TAB_KEYS.has(event.physical_keycode):
 			_menu.toggle_tab(TAB_KEYS[event.physical_keycode])
@@ -2229,6 +2250,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var near := _npc_nearest(_local.pos, NPC_RANGE)
 		if near != null:
 			_npc_interact(near)
+			return
+		var st := _station_near(_local.pos, "", STATION_RANGE)
+		if st != null:
+			_open_station(str(st.get("station_type")))
 			return
 		if _loot_panel.visible:
 			_loot_panel.close_panel()
@@ -2994,6 +3019,128 @@ func shop_op(npc_id: String, op: String, item_id: String, qty: int) -> void:
 	else:
 		return
 	_send_inventory(id)
+
+
+# ---- Bancadas (fogueira) e criação manual do jogador (CraftingSystem.craft offline) ----
+const STATION_RANGE := 3.5
+const STATION_NAMES := {"campfire": "Fogueira"}
+
+
+func _on_station_added(n: Node) -> void:
+	if n is StaticBody3D and "station_type" in n and not _stations.has(n):
+		_stations.append(n)
+
+
+func _station_nodes() -> Array:
+	if not _stations_hooked:
+		_stations_hooked = true
+		get_tree().node_added.connect(_on_station_added)
+		for n in get_tree().root.find_children("*", "StaticBody3D", true, false):
+			_on_station_added(n)
+	_stations = _stations.filter(func(n): return is_instance_valid(n) and n.is_inside_tree())
+	return _stations
+
+
+# Bancada mais próxima (type "" = qualquer bancada que não seja a mão).
+func _station_near(pos: Vector3, type: String, rng: float) -> Node3D:
+	var best: Node3D = null
+	var best_d := rng
+	for n in _station_nodes():
+		var t := str(n.get("station_type"))
+		if t == "hand" or t == "" or (type != "" and t != type):
+			continue
+		var d: float = (n as Node3D).global_position.distance_to(pos)
+		if d <= best_d:
+			best_d = d
+			best = n
+	return best
+
+
+func _skill_level_fn() -> Callable:
+	return func(sk: String) -> int: return _prog.skill_level(sk)
+
+
+func _open_station(type: String) -> void:
+	if _menu.visible:
+		_menu.close()
+	_station_win.open_for(type, STATION_NAMES.get(type, "Bancada"), RecipeCatalog.for_station(type), _prig.inventory, _skill_level_fn())
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func craft_hand(recipe_id: String, qty: int, station: String) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	var p: ServerPlayer = _players.get(id)
+	if p == null or p.dead:
+		return
+	var r := RecipeCatalog.find(recipe_id)
+	if r == null or r.station_type != station:
+		return
+	if station != "hand" and _station_near(p.state.pos, station, STATION_RANGE + 1.5) == null:
+		craft_result.rpc_id(id, false, "Chegue perto da bancada.")
+		return
+	var pr: PlayerProgress = p.progress_data
+	var sreq := r.get_skill_requirements()
+	for sk in sreq:
+		if pr.skill_level(str(sk)) < int(sreq[sk]):
+			craft_result.rpc_id(id, false, "%s nível %d necessário." % [PerkDb.skill_name(str(sk)), int(sreq[sk])])
+			return
+	qty = clampi(qty, 1, 99)
+	var me := _owner_of(id)
+	var need := r.get_required_items()
+	var done := 0
+	var made := 0
+	for _i in qty:
+		var ok := true
+		for iid in need:
+			if _inv_items.count_of(me, iid) < int(need[iid]):
+				ok = false
+		if not ok:
+			break
+		var q_sum := 0.0
+		var q_n := 0.0
+		for iid in need:
+			for e in _inv_items.owned_by(me):
+				if e.data.id == iid and e.data.uses_quality():
+					q_sum += ItemInstance.quality_of(e) * float(e.amount)
+					q_n += float(e.amount)
+		var ing_q := q_sum / q_n if q_n > 0.0 else -1.0
+		for iid in need:
+			_inv_items.consume(me, iid, int(need[iid]), "criar:" + r.id)
+		var lvl := float(pr.skill_level(r.related_skill)) if r.related_skill != "" else 1.0
+		var quality := HandCraft.quality(lvl, ing_q)
+		quality = clampf(quality + pr.modifier(r.related_skill, "quality_bonus"), ItemInstance.MIN_QUALITY, ItemInstance.MAX_QUALITY)
+		var amount := r.result_amount
+		if randf() < pr.modifier(r.related_skill, "bonus_output_chance"):
+			amount += r.result_amount
+		var res := _inv_items.mint(r.result_item, amount, me, "criar:" + r.id, quality, -1.0, str(p.display_name))
+		if int(res.left) > 0:
+			_loot_drop(id, r.result_item, int(res.left), quality, "criar:" + r.id)
+		made += amount
+		done += 1
+		var grants := r.get_xp_grants()
+		for sk in grants:
+			var lv := pr.add_skill_xp(str(sk), float(grants[sk]))
+			feed_xp.rpc_id(id, str(sk), float(grants[sk]), pr.skill_level(str(sk)), pr.skill_progress(str(sk)))
+			if lv > 0:
+				log_msg.rpc_id(id, "%s subiu para o nível %d!" % [PerkDb.skill_name(str(sk)), lv])
+		p.prog_dirty = true
+	if done == 0:
+		craft_result.rpc_id(id, false, "Ingredientes insuficientes.")
+		return
+	feed_item.rpc_id(id, r.result_item.id, made)
+	craft_result.rpc_id(id, true, "%s x%d" % [tr(r.result_item.name_key), made])
+	_send_inventory(id)
+	_send_progress(id)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func craft_result(ok: bool, text: String) -> void:
+	if is_server:
+		return
+	_craft_page.show_result(ok, text)
+	_station_win.page.show_result(ok, text)
 
 
 @rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)

@@ -25,6 +25,9 @@ var _tp_action := Button.new()
 var _tp_buy_btn := Button.new()
 var _tp_sell_btn := Button.new()
 var _tp_npc_coins := Label.new()
+var _info := ItemInfoBox.new()
+var _lvl_bar := HBoxContainer.new()
+var _lvl_filter := 0   # 0 = todos os níveis
 
 
 func _init(page_mode: String) -> void:
@@ -51,10 +54,18 @@ func _init(page_mode: String) -> void:
 		modes.add_child(sp)
 		_tp_npc_coins.add_theme_color_override("font_color", UiTheme.MUTED)
 		modes.add_child(_tp_npc_coins)
+	if mode == "craft":
+		_lvl_bar.add_theme_constant_override("separation", 4)
+		add_child(_lvl_bar)
+	var split := HBoxContainer.new()
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.add_theme_constant_override("separation", 12)
+	add_child(split)
+	_tp_list.custom_minimum_size = Vector2(300, 0)
 	_tp_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tp_list.allow_search = false
 	_tp_list.icon_mode = ItemList.ICON_MODE_LEFT
-	_tp_list.fixed_icon_size = Vector2i(40, 40)
+	_tp_list.fixed_icon_size = Vector2i(36, 36)
 	_tp_list.add_theme_font_size_override("font_size", UiTheme.fs(13))
 	_tp_list.item_selected.connect(func(i: int):
 		_selected = i
@@ -62,15 +73,25 @@ func _init(page_mode: String) -> void:
 		_tp_status.text = ""
 		_update_details())
 	_tp_list.item_activated.connect(func(_i: int): _on_action())
-	add_child(_tp_list)
+	split.add_child(_tp_list)
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", UiTheme.inner_panel(12))
+	split.add_child(panel)
+	var info_col := VBoxContainer.new()
+	info_col.add_theme_constant_override("separation", 8)
+	panel.add_child(info_col)
+	info_col.add_child(_info)
+	info_col.add_child(UiTheme.rule())
 	_tp_details.bbcode_enabled = true
 	_tp_details.fit_content = true
 	_tp_details.scroll_active = false
-	_tp_details.custom_minimum_size = Vector2(0, 110 if mode == "craft" else 80)
 	_tp_details.add_theme_font_size_override("normal_font_size", UiTheme.fs(12))
 	_tp_details.add_theme_font_size_override("bold_font_size", UiTheme.fs(12))
-	add_child(_tp_details)
+	info_col.add_child(_tp_details)
 	_tp_status.add_theme_color_override("font_color", UiTheme.MUTED)
+	_tp_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_tp_status)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -100,6 +121,7 @@ func setup(data: NpcData, level: int, inv: InventoryComponent) -> void:
 	inventory = inv
 	inventory.inventory_changed.connect(refresh)
 	_buy_mode = true
+	_lvl_filter = 0
 	_tp_status.text = ""
 	refresh()
 
@@ -148,11 +170,25 @@ func refresh() -> void:
 				_add(data, price, "%s x%d" % [tr(data.name_key), owned], can_pay >= 1, maxi(1, mini(owned, can_pay)))
 	else:
 		_tp_action.text = "Criar"
+		var levels: Array[int] = []
 		for r in npc.recipes:
-			if r == null or r.result_item == null:
+			if r != null and r.result_item != null and r.npc_level <= npc_level and not levels.has(r.npc_level):
+				levels.append(r.npc_level)
+		levels.sort()
+		if _lvl_filter != 0 and not levels.has(_lvl_filter):
+			_lvl_filter = 0
+		_build_level_tabs(levels)
+		var shown: Array = []
+		for r in npc.recipes:
+			if r == null or r.result_item == null or r.npc_level > npc_level:
 				continue
+			if _lvl_filter != 0 and r.npc_level != _lvl_filter:
+				continue
+			shown.append(r)
+		shown.sort_custom(func(a: RecipeData, b: RecipeData) -> bool: return a.npc_level < b.npc_level)
+		for r in shown:
 			var ok := _craftable(r)
-			var idx := _tp_list.add_item("%s   -   Nv %d" % [tr(r.result_item.name_key), r.npc_level], ItemIcons.get_icon(r.result_item))
+			var idx := _tp_list.add_item(tr(r.result_item.name_key), ItemIcons.get_icon(r.result_item))
 			if not ok:
 				_tp_list.set_item_custom_fg_color(idx, Color(1.0, 0.45, 0.45))
 			_entries.append({"recipe": r, "max": 99})
@@ -161,6 +197,24 @@ func refresh() -> void:
 		_tp_list.select(0)
 	_quantity = 1
 	_update_details()
+
+
+func _build_level_tabs(levels: Array[int]) -> void:
+	for c in _lvl_bar.get_children():
+		c.queue_free()
+	_lvl_bar.visible = levels.size() > 1
+	var opts: Array = [0] + levels
+	for lv in opts:
+		var b := Button.new()
+		b.text = "Todos" if lv == 0 else "Nível %d" % lv
+		b.toggle_mode = true
+		b.button_pressed = lv == _lvl_filter
+		UiTheme.style_tab(b, UiTheme.fs(12))
+		var l: int = lv
+		b.pressed.connect(func():
+			_lvl_filter = l
+			refresh())
+		_lvl_bar.add_child(b)
 
 
 func _add(item: ItemData, price: int, label: String, ok: bool, max_qty: int) -> void:
@@ -190,6 +244,7 @@ func _change_qty(d: int) -> void:
 func _update_details() -> void:
 	_tp_qty.text = str(_quantity)
 	if _selected < 0:
+		_info.show_item(null)
 		_tp_details.text = "[color=#9aa6c4]%s[/color]" % ("Nada à venda." if mode == "shop" else "Este NPC ainda não fabrica nada para você.")
 		_tp_action.disabled = true
 		return
@@ -197,15 +252,14 @@ func _update_details() -> void:
 	if mode == "shop":
 		var item: ItemData = e.item
 		var total: int = int(e.price) * _quantity
-		var t := "[b]%s[/b]  x%d\n" % [tr(item.name_key), _quantity]
-		if item.description_key != "":
-			t += "[color=#9aa6c4]%s[/color]\n" % tr(item.description_key)
-		t += "[color=#ffd75a]Total: %d[/color]" % total
+		_info.show_item(item)
+		var t := "[b]Quantidade:[/b] %d\n[color=#ffd75a]Total: %d moedas[/color]" % [_quantity, total]
 		_tp_details.text = t
 		_tp_action.disabled = (inventory.get_amount("coin") < total) if _buy_mode else (npc_coins < total)
 	else:
 		var r: RecipeData = e.recipe
-		var t2 := "[b]%s[/b]  x%d\n" % [tr(r.result_item.name_key), r.result_amount * _quantity]
+		_info.show_item(r.result_item)
+		var t2 := "[b]Produz:[/b] x%d\n[b]Requer:[/b]\n" % (r.result_amount * _quantity)
 		var need := r.get_required_items()
 		for id in need:
 			var have := inventory.get_amount(id)

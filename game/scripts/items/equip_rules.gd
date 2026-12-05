@@ -58,10 +58,20 @@ static func error(item: ItemData, slot: String, main: ItemData) -> String:
 			return "Arma de duas mãos só na mão principal"
 		if _torch(t):
 			return "" if main != null else "Equipe uma arma principal antes"
+		var m := main as ToolData
+		if m == null or m.hand_count() >= 2:
+			return "Equipe uma arma de uma mão na principal"
+		var ms := m.combat_skill()
+		var ts := t.combat_skill()
+		if ts == "sword":
+			return "Espada só na mão principal"
+		if ms == "sword":
+			if ts == "dagger" or ts == "axe":
+				return ""
+			return "Espada combina com adaga, machado de uma mão ou escudo"
 		if not t.can_dual_wield():
 			return "Essa arma não pode ser usada na mão secundária"
-		var m := main as ToolData
-		if m == null or not m.can_dual_wield() or m.combat_skill() != t.combat_skill():
+		if not m.can_dual_wield() or ms != ts:
 			return "A arma principal precisa ser do mesmo tipo"
 		return ""
 	return "Esse item não pode ser equipado"
