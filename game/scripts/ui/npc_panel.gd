@@ -31,6 +31,7 @@ var _np_soon := Label.new()
 var _np_shop := NpcTradePage.new("shop")
 var _np_craft := NpcTradePage.new("craft")
 var _np_inv: InventoryComponent
+var _np_coins := Label.new()
 
 
 func _init() -> void:
@@ -61,6 +62,13 @@ func _init() -> void:
 	_np_greet.custom_minimum_size.x = 226
 	_np_greet.add_theme_font_size_override("font_size", UiTheme.fs(11))
 	lv.add_child(_np_greet)
+	var fill := Control.new()
+	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	lv.add_child(fill)
+	lv.add_child(UiTheme.rule())
+	_np_coins.add_theme_font_size_override("font_size", UiTheme.fs(15))
+	_np_coins.add_theme_color_override("font_color", UiTheme.GOLD)
+	lv.add_child(_np_coins)
 	root.add_child(left)
 
 	var right := VBoxContainer.new()
@@ -152,6 +160,7 @@ func open_for(npc: NpcData, state: Dictionary) -> void:
 	custom_minimum_size = SIZE
 	size = SIZE
 	place_at(((vp - SIZE) * 0.5).floor())
+	_np_update_coins()
 	_np_refresh()
 	open()
 
@@ -173,6 +182,13 @@ func _np_level() -> int:
 
 func bind_inventory(inv: InventoryComponent) -> void:
 	_np_inv = inv
+	if inv != null and not inv.inventory_changed.is_connected(_np_update_coins):
+		inv.inventory_changed.connect(_np_update_coins)
+	_np_update_coins()
+
+
+func _np_update_coins() -> void:
+	_np_coins.text = "Suas moedas: %d" % (_np_inv.get_amount("coin") if _np_inv != null else 0)
 
 
 func trade_result(ok: bool, text: String, npc_coins: int) -> void:

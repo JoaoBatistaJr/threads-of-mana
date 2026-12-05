@@ -18,7 +18,7 @@ const AIR_EXIT := 0.8
 const GROUND_TOL := 0.18   # m acima do terreno ainda conta como no chão
 const AIR_EXIT_MS := 100     # |vy| abaixo disto = voltou ao chão
 const JUMP_LOCK_MS := 260
-const LAND_LOCK_MS := 150
+const LAND_LOCK_MS := 450   # teto: o clipe de pouso toca inteiro (ou até começar a correr)
 const HOLD_MS := 140      # tempo mínimo entre trocas de clipe no chão
 const DIR_MARGIN := 12.0  # graus além da fronteira para trocar de direção
 const VEL_SMOOTH := 6.0
@@ -528,7 +528,7 @@ func _update_animation(v: Vector3, delta: float) -> void:
 			_play_key("air", "Forward")
 			_anim.speed_scale = 1.0
 		return
-	if was_air and now - _air_start_ms > 600 and _resolved.has("land") and speed < LOCO_ENTER[2]:
+	if was_air and now - _air_start_ms > 300 and _resolved.has("land") and speed < LOCO_ENTER[2] + 1.5:
 		_one_shot("land", LAND_LOCK_MS)
 	if now < _lock_until_ms:
 		_sync_speed("land", speed, delta)
@@ -600,6 +600,11 @@ func _one_shot(key: String, ms: int) -> void:
 		return
 	_state = &""
 	_play_key(key, "Forward")
+	_anim.speed_scale = 1.0
+	if _state != &"" and _anim.has_animation(_state):
+		var a := _anim.get_animation(_state)
+		a.loop_mode = Animation.LOOP_NONE
+		ms = mini(ms, int(a.length * 1000.0))
 	_lock_until_ms = Time.get_ticks_msec() + ms
 	_switch_ms = _lock_until_ms
 

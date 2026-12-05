@@ -10,6 +10,10 @@ class ServerPlayer extends RefCounted:
 	var last_seq := 0
 	var ack := 0
 	var display_name := ""
+	var stam := StaminaState.new()
+	var fx := {}             # efeitos ativos {id: {name,left,duration,debuff,glyph,desc,item}}
+	var fx_dirty := false
+	var stam_sent := ""
 	var token := ""          # prova de que o personagem é deste jogador
 	var drawn := false        # arma sacada (tecla X)
 	var gathering := false    # coleta ligada (tecla E); só continua se houver recurso ao alcance
@@ -113,6 +117,13 @@ var _quests: Dictionary = {}          # servidor: peer -> {"active": {id: {"kill
 var _q_state := {"a": {}, "d": [], "t": [], "v": []}   # cliente: último estado recebido
 var _hud: Hud
 var _ab_bar: NetAbilityBar
+var _stam := StaminaState.new()
+var _status: NetStatus
+var _skill_lv := {}
+var _banner: NetLevelBanner
+var _hp_cur := 100.0
+var _hp_max := 100.0
+var _vit_sig := ""
 const AB_KEYS := [KEY_Q, KEY_R, KEY_T, KEY_F, KEY_G]
 var _prog := PlayerProgress.new()      # cliente: cópia da progressão enviada pelo servidor
 var _inv: Array = []   # cliente: linhas {u: uid, id, n, p: posição, q, d, c}
@@ -196,6 +207,15 @@ func _ready() -> void:
 	_hud.chat_submitted.connect(_on_chat_submitted)
 	_hud.set_identity(player_name, 1)
 	layer.add_child(_hud)
+	var status_holder := Node.new()
+	status_holder.name = "StatusHolder"
+	_status = NetStatus.new()
+	_status.name = "NetStatus"
+	status_holder.add_child(_status)
+	status_holder.add_child(NetStatusHud.new())
+	add_child(status_holder)
+	_banner = NetLevelBanner.new()
+	add_child(_banner)
 	_ab_bar = NetAbilityBar.new()
 	_ab_bar.blocked = func() -> bool:
 		return (_menu != null and _menu.visible) or not _has_weapon or not bool(_visuals.get(multiplayer.get_unique_id(), {}).get("drawn", false))
@@ -808,6 +828,12 @@ func _hb_consume(id: int, p: ServerPlayer, e: Dictionary, c: ConsumableData) -> 
 	if c.regen_total > 0.0 and c.regen_seconds > 0.0:
 		p.regen_pool += c.regen_total
 		p.regen_rate = maxf(p.regen_rate, c.regen_total / c.regen_seconds)
+		_fx_add(p, "regen_" + c.id, ItemRegistry.display_name(c.id), c.regen_seconds, false, "", "", c.id)
+	if not c.buff_mods.is_empty() and c.buff_seconds > 0.0:
+		_fx_add(p, "buff_" + c.id, ItemRegistry.display_name(c.id), c.buff_seconds, false, c.buff_glyph, "", c.id)
+	if c.restore_stamina > 0.0:
+		p.stam.restore(c.restore_stamina)
+		_stam_push(id, p, true)
 	_hp_push(id, p, 0)
 	log_msg.rpc_id(id, "Usou %s." % ItemRegistry.display_name(c.id))
 	_send_hotbar(id)
@@ -1389,6 +1415,9 @@ func progress_sync(data: Dictionary) -> void:
 		return
 	var old_level := _prog.level
 	_prog.from_dict(data)
+	for sk in _prog.skills:
+		if not _skill_lv.has(sk):
+			_skill_lv[sk] = _prog.skill_level(sk)
 	if _prog_seen and _prog.level > old_level:
 		_fx_level_up()
 	_prog_seen = true
@@ -1692,7 +1721,9 @@ func _server_tick() -> void:
 			if p.dead:
 				p.state.step(Vector2.ZERO, inp[2], false, false)
 			else:
-				p.state.step(inp[1], inp[2], (inp[3] & 1) != 0, (inp[3] & 2) != 0)
+				var spr: bool = (inp[3] & 2) != 0 and inp[1].length() > 0.1 and p.stam.can_sprint()
+				p.state.step(inp[1], inp[2], (inp[3] & 1) != 0, spr)
+				p.stam.tick(Const.DT, spr)
 			p.ack = inp[0]
 		_server_gather(id, p)
 	_server_nodes_tick()
@@ -1952,6 +1983,14 @@ func feed_xp(skill_id: String, xp: float, level: int, progress: float) -> void:
 	if is_server or _hud == null:
 		return
 	_hud.feed.add_xp(PerkDb.skill_name(skill_id), level, progress, xp)
+	var prev: int = int(_skill_lv.get(skill_id, level))
+	_skill_lv[skill_id] = level
+	if level > prev:
+		_banner.show_text("%s nível %d!" % [PerkDb.skill_name(skill_id), level])
+		var vfx := get_node_or_null("/root/Vfx")
+		var av: Node3D = _avatars.get(multiplayer.get_unique_id())
+		if vfx != null and av != null:
+			vfx.call("attach", "skill_up", av)
 
 
 # Mensagem do servidor para a aba Sistema do chat (respostas de comandos, avisos).
@@ -2241,7 +2280,10 @@ func _client_tick() -> void:
 	_seq += 1
 	_prev_pos = _local.pos
 	_prev_yaw = _local.yaw
-	_local.step(inp[0], inp[1], (inp[2] & 1) != 0, (inp[2] & 2) != 0)
+	var spr: bool = (inp[2] & 2) != 0 and inp[0].length() > 0.1 and _stam.can_sprint()
+	_local.step(inp[0], inp[1], (inp[2] & 1) != 0, spr)
+	_stam.tick(Const.DT, spr)
+	_show_vitals()
 	_pending.append([_seq, inp[0], inp[1], inp[2]])
 	if _pending.size() > 120:
 		_pending.pop_front()
@@ -3129,7 +3171,10 @@ func _mobs_tick() -> void:
 
 func _player_combat(id: int, p: ServerPlayer) -> void:
 	if p.hp < 0.0:
-		p.max_hp = float(StatCalc.compute(p.progress_data, true)["max_health"])
+		var st0 := StatCalc.compute(p.progress_data, true)
+		p.max_hp = float(st0["max_health"])
+		p.stam.set_max(float(st0["max_stamina"]))
+		p.stam.cur = p.stam.max_value
 		p.hp = p.max_hp
 		_hp_push(id, p, 0)
 	if p.dead:
@@ -3154,8 +3199,21 @@ func _player_combat(id: int, p: ServerPlayer) -> void:
 		p.hp_dirty = true
 		if p.regen_pool <= 0.0:
 			p.regen_rate = 0.0
+	if not p.fx.is_empty():
+		for k in p.fx.keys():
+			p.fx[k].left = float(p.fx[k].left) - Const.DT
+			if p.fx[k].left <= 0.0:
+				p.fx.erase(k)
+				p.fx_dirty = true
+	if p.fx_dirty:
+		p.fx_dirty = false
+		_fx_push(id, p)
+	if _tick % 6 == id % 6:
+		_stam_push(id, p)
 	if _tick % 30 == id % 30:
-		var mx := float(StatCalc.compute(p.progress_data, true)["max_health"])
+		var st1 := StatCalc.compute(p.progress_data, true)
+		p.stam.set_max(float(st1["max_stamina"]))
+		var mx := float(st1["max_health"])
 		if not is_equal_approx(mx, p.max_hp):
 			p.max_hp = mx
 			p.hp = minf(p.hp, mx)
@@ -3186,6 +3244,52 @@ func _engaged(id: int, p: ServerPlayer) -> bool:
 			if t != null and t.peer == id:
 				return true
 	return false
+
+
+func _fx_add(p: ServerPlayer, id: String, nm: String, secs: float, debuff: bool, glyph: String, desc: String, item_id: String) -> void:
+	if secs <= 0.0:
+		return
+	var old: float = float(p.fx[id].left) if p.fx.has(id) else 0.0
+	p.fx[id] = {"id": id, "name": nm, "left": maxf(secs, old), "duration": secs, "debuff": debuff, "glyph": glyph, "desc": desc, "item": item_id}
+	p.fx_dirty = true
+
+
+func _fx_push(id: int, p: ServerPlayer) -> void:
+	var rows: Array = []
+	for k in p.fx:
+		var e: Dictionary = p.fx[k]
+		rows.append([e.id, e.name, e.left, e.debuff, e.glyph, e.desc, e.item])
+	fx_sync.rpc_id(id, rows)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func fx_sync(rows: Array) -> void:
+	if is_server or _status == null:
+		return
+	_status.effects.clear()
+	for r in rows:
+		var item: ItemData = ItemRegistry.get_item(str(r[6])) if str(r[6]) != "" else null
+		_status.effects[str(r[0])] = {"id": str(r[0]), "name": str(r[1]), "glyph": str(r[4]) if str(r[4]) != "" else str(r[1]).substr(0, 1).to_upper(),
+			"item": item, "debuff": bool(r[3]), "left": float(r[2]), "duration": float(r[2]), "desc": str(r[5])}
+	_status.effects_changed.emit()
+
+
+func _stam_push(id: int, p: ServerPlayer, force := false) -> void:
+	var sig := "%d|%d|%s" % [roundi(p.stam.cur), roundi(p.stam.max_value), p.stam.exhausted]
+	if not force and sig == p.stam_sent:
+		return
+	p.stam_sent = sig
+	stam_sync.rpc_id(id, p.stam.cur, p.stam.max_value, p.stam.exhausted)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func stam_sync(cur: float, mx: float, exhausted: bool) -> void:
+	if is_server:
+		return
+	_stam.max_value = mx
+	_stam.cur = cur
+	_stam.exhausted = exhausted
+	_show_vitals()
 
 
 func _hp_push(id: int, p: ServerPlayer, hurt: int) -> void:
@@ -3551,6 +3655,8 @@ func _player_die(id: int, p: ServerPlayer, mob: MobSim) -> void:
 func _player_respawn(id: int, p: ServerPlayer) -> void:
 	p.dead = false
 	p.hp = p.max_hp
+	p.stam.cur = p.stam.max_value
+	p.stam.exhausted = false
 	p.since_hurt = 99.0
 	_teleport(id, randf_range(-5.0, 5.0), randf_range(-5.0, 5.0))
 	_hp_push(id, p, 0)
@@ -3632,11 +3738,21 @@ func atk_sync(mob_id: int) -> void:
 	_mark_targeted()
 
 
+func _show_vitals() -> void:
+	var sig := "%d|%d|%d|%d" % [roundi(_hp_cur), roundi(_hp_max), roundi(_stam.cur), roundi(_stam.max_value)]
+	if sig == _vit_sig:
+		return
+	_vit_sig = sig
+	_hud.set_stats(_hp_cur, _hp_max, _stam.cur, _stam.max_value)
+
+
 @rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
 func hp_sync(hp: int, hp_max: int, hurt: int) -> void:
 	if is_server:
 		return
-	_hud.set_stats(float(hp), float(hp_max), 100.0, 100.0)
+	_hp_cur = float(hp)
+	_hp_max = float(hp_max)
+	_show_vitals()
 	var me := multiplayer.get_unique_id()
 	if hurt != 0:
 		Audio.notify_combat()

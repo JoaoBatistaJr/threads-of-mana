@@ -521,8 +521,10 @@ func clear_hover() -> void:
 func refresh() -> void:
 	if _grid == null:
 		return
-	clear_hover()
+	var keep: int = _hovered.index if _hovered != null and is_instance_valid(_hovered) else -1
 	if _slots.size() != InventoryComponent.MAX_SLOTS:
+		clear_hover()
+		keep = -1
 		_build_grid()
 	for i in FILTERS.size():
 		_filter_buttons[i].button_pressed = (FILTERS[i] == _filter)
@@ -535,6 +537,11 @@ func refresh() -> void:
 		slot.modulate = Color(1.0, 0.45, 0.45) if over else Color.WHITE
 	_capacity_label.text = "%s: %d/%d" % [tr("ui_inventory_slots"), _inventory.used_slots(), cap]
 	_refresh_gear()
+	if keep >= 0 and keep < _slots.size() and _slots[keep].item != null:
+		_hovered = _slots[keep]
+		_show_details(_hovered, _hovered.item, _hovered.entry)
+	else:
+		clear_hover()
 
 
 func _refresh_gear() -> void:
