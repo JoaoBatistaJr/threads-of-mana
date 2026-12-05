@@ -1,0 +1,60 @@
+name: release
+
+# Publicar versão: git tag v0.1.0 && git push origin v0.1.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"   # ajuste para a versão exata que você usa
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Gravar versão no build
+        run: |
+          printf 'class_name BuildInfo\nextends RefCounted\n\nconst BUILD := "%s"\n' "$GITHUB_REF_NAME" > game/scripts/core/build_info.gd
+          cat game/scripts/core/build_info.gd
+
+      - name: Exportar jogo e launcher (Windows e Linux)
+        run: |
+          mkdir -p build/game-win build/game-linux build/launcher-win build/launcher-linux
+          godot --headless --path game --import || true
+          godot --headless --path game --export-release "Windows" "$GITHUB_WORKSPACE/build/game-win/Game.exe"
+          godot --headless --path game --export-release "Linux" "$GITHUB_WORKSPACE/build/game-linux/Game.x86_64"
+          godot --headless --path launcher --import || true
+          # ícone do .exe: se o Godot não conseguir editar recursos, exporta sem ícone
+          godot --headless --path launcher --export-release "Windows" "$GITHUB_WORKSPACE/build/launcher-win/ThreadsOfMana.exe" || {
+            sed -i 's/modify_resources=true/modify_resources=false/' launcher/export_presets.cfg
+            godot --headless --path launcher --export-release "Windows" "$GITHUB_WORKSPACE/build/launcher-win/ThreadsOfMana.exe"
+          }
+          godot --headless --path launcher --export-release "Linux" "$GITHUB_WORKSPACE/build/launcher-linux/ThreadsOfMana.x86_64"
+          test -f build/launcher-win/ThreadsOfMana.exe && test -f build/launcher-linux/ThreadsOfMana.x86_64
+
+      - name: Compactar (zip preserva o bit de execução no Linux)
+        run: |
+          (cd build/game-win && zip -r ../game-windows.zip .)
+          (cd build/game-linux && zip -r ../game-linux.zip .)
+          (cd build/launcher-win && zip -r ../launcher-windows.zip .)
+          (cd build/launcher-linux && zip -r ../launcher-linux.zip .)
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/game-windows.zip
+            build/game-linux.zip
+            build/launcher-windows.zip
+            build/launcher-linux.zip
+          generate_release_notes: true

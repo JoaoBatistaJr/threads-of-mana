@@ -200,7 +200,10 @@ func _ready() -> void:
 		)
 	multiplayer.connection_failed.connect(func():
 		_closing = true
-		disconnected.emit("Não foi possível conectar ao servidor", true))
+		if BuildAuth.error != "":
+			disconnected.emit(BuildAuth.error, false)
+		else:
+			disconnected.emit("Não foi possível conectar ao servidor", true))
 	multiplayer.server_disconnected.connect(func():
 		_closing = true
 		disconnected.emit("Servidor reiniciando ou conexão perdida", true))

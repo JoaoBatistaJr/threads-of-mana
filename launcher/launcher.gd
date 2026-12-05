@@ -33,7 +33,12 @@ var _api: HTTPRequest
 var _dl: HTTPRequest
 var _status: Label
 var _silent := false   # verificação periódica de nova versão (sem mexer na tela se nada mudou)
-const RECHECK_EVERY := 90.0
+const RECHECK_EVERY := 300.0
+const C_OK := Color("#5f9f6b")
+const C_WORK := Color("#4a7fc0")
+const C_WARN := Color("#c9a25a")
+var _play_after_check := false
+var _retry_pending := false
 var _bar: ProgressBar
 var _play: Button
 var _news_http: HTTPRequest
@@ -134,6 +139,7 @@ func _process(_d: float) -> void:
 		var total := _dl.get_body_size()
 		var got := _dl.get_downloaded_bytes()
 		if total > 0:
+			_bar_color(C_WORK)
 			_bar.value = 100.0 * got / total
 			_set_status("Baixando %s  (%.1f / %.1f MB)" % [_pending_tag, got / 1048576.0, total / 1048576.0], false)
 
@@ -162,13 +168,19 @@ func _on_release(result: int, code: int, _h: PackedStringArray, body: PackedByte
 		return
 
 	if tag == _local_version() and FileAccess.file_exists(_game_path()):
+		if _play_after_check:
+			_launch()
+			return
 		if not quiet:
 			_ready_to_play("Atualizado (%s)" % tag)
 		return
+	_play_after_check = false
+	_play.disabled = true
+	_bar.value = 0
+	_bar_color(C_WORK)
 
 	if quiet:
 		_auto = false
-		_play.disabled = true
 		_set_status("Nova atualização %s encontrada, baixando..." % tag)
 	_pending_tag = tag
 	_dl.download_file = _zip_path
@@ -239,25 +251,46 @@ func _game_path() -> String:
 
 
 func _offline(msg: String) -> void:
-	if FileAccess.file_exists(_game_path()):
-		_ready_to_play("%s — jogando com a versão instalada (%s)" % [msg, _local_version()])
-	else:
-		_set_status("%s. Verifique sua internet e reabra o launcher." % msg)
+	_play_after_check = false
+	_play.disabled = true
+	_bar.value = 100
+	_bar_color(C_WARN)
+	_set_status("%s. Não foi possível verificar a versão do jogo; tentando de novo..." % msg)
+	if not _retry_pending:
+		_retry_pending = true
+		get_tree().create_timer(10.0).timeout.connect(func():
+			_retry_pending = false
+			_check_release())
 
 
 func _ready_to_play(msg: String) -> void:
 	_set_status(msg)
+	_bar.value = 100
+	_bar_color(C_OK)
 	_play.disabled = false
 	if _auto:
 		_on_play()
 
 
 func _on_play() -> void:
+	_play_after_check = true
+	_play.disabled = true
+	_set_status("Verificando versão...")
+	_check_release()
+
+
+func _launch() -> void:
 	var pid := OS.create_process(_game_path(), ["--", "--address=%s" % _server_address, "--port=%d" % _server_port])
 	if pid <= 0:
+		_play_after_check = false
+		_play.disabled = false
 		_set_status("Não foi possível abrir o jogo")
 		return
 	get_tree().quit()
+
+
+func _bar_color(c: Color) -> void:
+	_bar.add_theme_stylebox_override("fill", _box(c, Color(0, 0, 0, 0), 6, 0))
 
 
 func _set_status(text: String, log := true) -> void:

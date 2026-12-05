@@ -55,6 +55,7 @@ func _start_server() -> void:
 		push_error("Falha ao iniciar servidor: %s" % error_string(err))
 		get_tree().quit(1)
 		return
+	BuildAuth.install(multiplayer as SceneMultiplayer)
 	multiplayer.multiplayer_peer = peer
 	_spawn_world(true)
 
@@ -66,6 +67,7 @@ func _join(player_name: String) -> void:
 	if err != OK:
 		_give_up("Falha ao iniciar rede: %s" % error_string(err))
 		return
+	BuildAuth.install(multiplayer as SceneMultiplayer)
 	multiplayer.multiplayer_peer = peer
 	_last_name = player_name
 	_spawn_world(false, player_name)
