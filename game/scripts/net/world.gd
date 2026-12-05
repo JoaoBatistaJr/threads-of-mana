@@ -11,6 +11,7 @@ class ServerPlayer extends RefCounted:
 	var ack := 0
 	var display_name := ""
 	var stam := StaminaState.new()
+	var invisible := false
 	var fx := {}             # efeitos ativos {id: {name,left,duration,debuff,glyph,desc,item}}
 	var fx_dirty := false
 	var stam_sent := ""
@@ -323,7 +324,7 @@ func _ready() -> void:
 	_station_win.craft_request.connect(func(r: String, q: int, st: String): craft_hand.rpc_id(1, r, q, st))
 	layer.add_child(_station_win)
 	_admin_panel = AdminPanel.new()
-	_admin_panel.give_request.connect(func(i: String, n: int): admin_give.rpc_id(1, i, n))
+	_admin_panel.action.connect(func(op: String, a: Array): admin_do.rpc_id(1, op, a))
 	layer.add_child(_admin_panel)
 	_menu.show_tab("inventory")
 	_menu.tab_changed.connect(func(id: String):
@@ -1784,7 +1785,7 @@ func _broadcast_snapshot() -> void:
 		var mp: ServerPlayer = _players[me]
 		var near: Array = []   # [dist², id]
 		for id in _players:
-			if id == me:
+			if id == me or _players[id].invisible:
 				continue
 			var d := Vector2(_players[id].state.pos.x - mp.state.pos.x, _players[id].state.pos.z - mp.state.pos.z).length_squared()
 			if d <= r2:
@@ -3252,6 +3253,72 @@ func admin_flag(on: bool) -> void:
 
 
 @rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
+func admin_do(op: String, args: Array) -> void:
+	if not is_server:
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if not _players.has(id) or not _is_admin(id):
+		return
+	var p: ServerPlayer = _players[id]
+	match op:
+		"give":
+			var item := ItemRegistry.get_item(str(args[0]))
+			if item == null:
+				return
+			var qty := clampi(int(args[1]), 1, 999)
+			var q := clampf(float(args[2]), 0.0, 100.0)
+			var d := maxf(float(args[3]), 0.0)
+			var crafter := str(args[4]).left(24)
+			var r := _inv_items.mint(item, qty, _owner_of(id), "adm", q if q > 0.0 else -1.0, d if d > 0.0 else -1.0, crafter)
+			_send_inventory(id)
+			var got := qty - int(r.left)
+			if got > 0:
+				feed_item.rpc_id(id, item.id, got)
+			sys_msg.rpc_id(id, "Criou %d× %s%s" % [got, ItemRegistry.display_name(item.id), " (inventário cheio)" if int(r.left) > 0 else ""])
+			print("[ADM] %s criou %dx %s q=%s d=%s" % [p.display_name, got, item.id, q, d])
+		"tp_player":
+			var to := _find_player(str(args[0]))
+			if to != -1:
+				_teleport(id, _players[to].state.pos.x + 1.5, _players[to].state.pos.z)
+		"bring":
+			var who := _find_player(str(args[0]))
+			if who != -1 and who != id:
+				_teleport(who, p.state.pos.x + 1.5, p.state.pos.z)
+				sys_msg.rpc_id(who, "Você foi trazido por um administrador.")
+		"kick":
+			var k := _find_player(str(args[0]))
+			if k != -1 and k != id:
+				rejected.rpc_id(k, "Você foi removido por um administrador.", false)
+				multiplayer.multiplayer_peer.disconnect_peer(k)
+		"tp_xy":
+			_teleport(id, clampf(float(args[0]), -5000.0, 5000.0), clampf(float(args[1]), -5000.0, 5000.0))
+		"invis":
+			p.invisible = bool(args[0])
+			sys_msg.rpc_id(id, "Invisível: %s" % ("ligado" if p.invisible else "desligado"))
+		"heal":
+			p.hp = p.max_hp
+			p.stam.cur = p.stam.max_value
+			p.stam.exhausted = false
+			_hp_push(id, p, 0)
+			_stam_push(id, p, true)
+		"say":
+			_admin_command(id, "anunciar", str(args[0]).split(" ", false))
+		"list":
+			var rows: Array = []
+			for pid in _players:
+				var o: ServerPlayer = _players[pid]
+				rows.append([pid, str(o.display_name), o.state.pos.x, o.state.pos.z, o.hp, o.invisible])
+			admin_players.rpc_id(id, rows)
+
+
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func admin_players(rows: Array) -> void:
+	if is_server:
+		return
+	_admin_panel.set_players(rows)
+
+
+@rpc("any_peer", "call_remote", "reliable", Const.CH_RELIABLE)
 func admin_give(item_id: String, amount: int) -> void:
 	if not is_server:
 		return
@@ -3300,7 +3367,15 @@ const MARK_RANGE := 30.0
 
 
 func _mobs_tick() -> void:
-	_mobs.tick(Const.DT, _players)
+	var seen := _players
+	for pid in _players:
+		if _players[pid].invisible:
+			seen = _players.duplicate()
+			for q in seen.keys():
+				if seen[q].invisible:
+					seen.erase(q)
+			break
+	_mobs.tick(Const.DT, seen)
 	for m in _mobs.mobs.values():
 		if m.is_dead and m.fx_killer >= 0:
 			var killer: int = m.fx_killer

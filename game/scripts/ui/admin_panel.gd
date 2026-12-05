@@ -1,45 +1,151 @@
 class_name AdminPanel
 extends GameWindow
 
-# Painel ADM (F1): pegar qualquer item sem craftar. Só abre para quem o servidor marcou como ADM;
-# o servidor valida de novo em admin_give (o cliente nunca decide).
+# Painel ADM (F1). Só abre para quem o servidor marcou como ADM; toda ação vira admin_do no
+# servidor, que valida de novo (o cliente nunca decide).
 
-signal give_request(item_id: String, amount: int)
+signal action(op: String, args: Array)
 
-const SIZE := Vector2(620, 560)
+const SIZE := Vector2(660, 600)
 
+var _tabs := TabContainer.new()
 var _ad_search := LineEdit.new()
 var _ad_list := ItemList.new()
 var _ad_qty := SpinBox.new()
+var _ad_quality := SpinBox.new()
+var _ad_dur := SpinBox.new()
+var _ad_crafter := LineEdit.new()
 var _ad_ids: Array = []
+var _pl_list := ItemList.new()
+var _pl_names: Array = []
+var _invis := CheckButton.new()
+var _tp_x := SpinBox.new()
+var _tp_z := SpinBox.new()
+var _say := LineEdit.new()
+var _timer := Timer.new()
 
 
 func _init() -> void:
 	super("Painel ADM", SIZE)
 	theme = UiTheme.make_theme()
+	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.add_child(_tabs)
+	_build_items()
+	_build_players()
+	_build_tools()
+	_timer.wait_time = 2.0
+	_timer.timeout.connect(func(): if visible and _tabs.current_tab == 1: action.emit("list", []))
+	add_child(_timer)
+	_timer.start()
+	_tabs.tab_changed.connect(func(t: int): if t == 1: action.emit("list", []))
+
+
+func _page(title: String) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.name = title
+	v.add_theme_constant_override("separation", 8)
+	_tabs.add_child(v)
+	return v
+
+
+func _spin(min_v: float, max_v: float, val: float) -> SpinBox:
+	var s := SpinBox.new()
+	s.min_value = min_v
+	s.max_value = max_v
+	s.value = val
+	s.custom_minimum_size.x = 90
+	return s
+
+
+func _label(t: String) -> Label:
+	var l := Label.new()
+	l.text = t
+	return l
+
+
+func _button(t: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(cb)
+	return b
+
+
+func _build_items() -> void:
+	var v := _page("Itens")
 	_ad_search.placeholder_text = "Buscar item (nome ou id)"
 	_ad_search.text_changed.connect(func(_t: String): _ad_fill())
-	body.add_child(_ad_search)
+	v.add_child(_ad_search)
 	_ad_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_ad_list.add_theme_font_size_override("font_size", 14)
 	_ad_list.item_activated.connect(func(_i: int): _ad_give())
-	body.add_child(_ad_list)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	var l := Label.new()
-	l.text = "Quantidade"
-	row.add_child(l)
-	_ad_qty.min_value = 1
-	_ad_qty.max_value = 999
-	_ad_qty.value = 1
-	row.add_child(_ad_qty)
-	var b := Button.new()
-	b.text = "Pegar (duplo clique)"
-	b.focus_mode = Control.FOCUS_NONE
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.pressed.connect(_ad_give)
-	row.add_child(b)
-	body.add_child(row)
+	v.add_child(_ad_list)
+	var r1 := HBoxContainer.new()
+	r1.add_theme_constant_override("separation", 8)
+	r1.add_child(_label("Qtd"))
+	_ad_qty = _spin(1, 999, 1)
+	r1.add_child(_ad_qty)
+	r1.add_child(_label("Qualidade (0 = padrão)"))
+	_ad_quality = _spin(0, 100, 0)
+	r1.add_child(_ad_quality)
+	r1.add_child(_label("Durab. (0 = padrão)"))
+	_ad_dur = _spin(0, 9999, 0)
+	r1.add_child(_ad_dur)
+	v.add_child(r1)
+	var r2 := HBoxContainer.new()
+	r2.add_theme_constant_override("separation", 8)
+	r2.add_child(_label("Criador"))
+	_ad_crafter.placeholder_text = "nome gravado no item (opcional)"
+	_ad_crafter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r2.add_child(_ad_crafter)
+	var b := _button("Criar item", _ad_give)
+	b.custom_minimum_size.x = 140
+	r2.add_child(b)
+	v.add_child(r2)
+
+
+func _build_players() -> void:
+	var v := _page("Jogadores")
+	_pl_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_pl_list.add_theme_font_size_override("font_size", 14)
+	v.add_child(_pl_list)
+	var r := HBoxContainer.new()
+	r.add_theme_constant_override("separation", 8)
+	for def in [["Ir até", "tp_player"], ["Trazer", "bring"], ["Expulsar", "kick"]]:
+		var op: String = def[1]
+		var b := _button(def[0], func(): _player_action(op))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		r.add_child(b)
+	v.add_child(r)
+
+
+func _build_tools() -> void:
+	var v := _page("Ferramentas")
+	_invis.text = "Invisível (jogadores e mobs não me veem)"
+	_invis.focus_mode = Control.FOCUS_NONE
+	_invis.toggled.connect(func(on: bool): action.emit("invis", [on]))
+	v.add_child(_invis)
+	v.add_child(_button("Curar vida e energia", func(): action.emit("heal", [])))
+	var r := HBoxContainer.new()
+	r.add_theme_constant_override("separation", 8)
+	r.add_child(_label("Teleportar para  X"))
+	_tp_x = _spin(-5000, 5000, 0)
+	r.add_child(_tp_x)
+	r.add_child(_label("Z"))
+	_tp_z = _spin(-5000, 5000, 0)
+	r.add_child(_tp_z)
+	r.add_child(_button("Ir", func(): action.emit("tp_xy", [_tp_x.value, _tp_z.value])))
+	v.add_child(r)
+	var s := HBoxContainer.new()
+	s.add_theme_constant_override("separation", 8)
+	_say.placeholder_text = "Anúncio para todos os jogadores"
+	_say.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.add_child(_say)
+	s.add_child(_button("Anunciar", func():
+		if _say.text.strip_edges() != "":
+			action.emit("say", [_say.text.strip_edges()])
+			_say.text = ""))
+	v.add_child(s)
 
 
 func toggle() -> void:
@@ -53,6 +159,27 @@ func toggle() -> void:
 	_ad_fill()
 	open()
 	_ad_search.grab_focus()
+
+
+func set_players(rows: Array) -> void:
+	var keep := ""
+	var sel := _pl_list.get_selected_items()
+	if not sel.is_empty() and sel[0] < _pl_names.size():
+		keep = _pl_names[sel[0]]
+	_pl_list.clear()
+	_pl_names.clear()
+	for r in rows:
+		var tag := "  [invisível]" if bool(r[5]) else ""
+		_pl_list.add_item("%s   vida %d   (%d, %d)%s" % [r[1], int(r[4]), int(r[2]), int(r[3]), tag])
+		_pl_names.append(str(r[1]))
+		if str(r[1]) == keep:
+			_pl_list.select(_pl_names.size() - 1)
+
+
+func _player_action(op: String) -> void:
+	var sel := _pl_list.get_selected_items()
+	if not sel.is_empty():
+		action.emit(op, [_pl_names[sel[0]]])
 
 
 func _ad_fill() -> void:
@@ -71,4 +198,4 @@ func _ad_fill() -> void:
 func _ad_give() -> void:
 	var sel := _ad_list.get_selected_items()
 	if not sel.is_empty():
-		give_request.emit(_ad_ids[sel[0]], int(_ad_qty.value))
+		action.emit("give", [_ad_ids[sel[0]], int(_ad_qty.value), _ad_quality.value, _ad_dur.value, _ad_crafter.text.strip_edges()])
