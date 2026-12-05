@@ -10,10 +10,15 @@ class ServerPlayer extends RefCounted:
 	var last_seq := 0
 	var ack := 0
 	var display_name := ""
+	var gm := false          # personagem GM: ADM permanente + título [GM]
 	var stam := StaminaState.new()
 	var invisible := false
 	var fx := {}             # efeitos ativos {id: {name,left,duration,debuff,glyph,desc,item}}
 	var fx_dirty := false
+	var buffs := {}          # {id_do_efeito: {stat: valor}} somados ao equipamento no StatCalc
+	var bleeds: Array = []   # [{dps, left}]
+	var bleed_t := 0.0
+	var stun_left := 0.0
 	var stam_sent := ""
 	var token := ""          # prova de que o personagem é deste jogador
 	var drawn := false        # arma sacada (tecla X)
@@ -439,6 +444,7 @@ func register(requested_name: String, protocol: int, token: String) -> void:
 	var p := ServerPlayer.new()
 	p.display_name = n
 	p.token = token
+	p.gm = bool(saved.get("gm", false))
 	p.state.terrain = _terrain
 	p.state.pos = Vector3(randf_range(-5.0, 5.0), 0.0, randf_range(-5.0, 5.0))
 	p.state.pos.y = _terrain.height(p.state.pos.x, p.state.pos.z)   # cidade inicial (spawn em 0,0)
@@ -465,9 +471,9 @@ func register(requested_name: String, protocol: int, token: String) -> void:
 		loot_state.rpc_id(id, b.id, b.pos, true)
 	for other in _players:
 		if other != id:
-			receive_name.rpc_id(id, other, _players[other].display_name)
+			receive_name.rpc_id(id, other, _shown_name(other))
 			receive_visual.rpc_id(id, other, _visual_of(other))
-	receive_name.rpc(id, n)
+	receive_name.rpc(id, _shown_name(id))
 	if _is_admin(id):
 		admin_flag.rpc_id(id, true)
 	var dead := PackedInt32Array()
@@ -833,7 +839,8 @@ func _hb_use(id: int, p: ServerPlayer, index: int) -> void:
 
 
 func _hb_consume(id: int, p: ServerPlayer, e: Dictionary, c: ConsumableData) -> void:
-	if c.heal <= 0.0 and c.regen_total <= 0.0 and c.restore_stamina <= 0.0 and c.buff_mods.is_empty():
+	var stops_bleed := bool(c.get("stops_bleed"))
+	if c.heal <= 0.0 and c.regen_total <= 0.0 and c.restore_stamina <= 0.0 and c.buff_mods.is_empty() and not stops_bleed:
 		return
 	if _inv_items.count_of(_hb_owner(id), c.id) < 1:
 		return
@@ -846,7 +853,11 @@ func _hb_consume(id: int, p: ServerPlayer, e: Dictionary, c: ConsumableData) -> 
 		p.regen_rate = maxf(p.regen_rate, c.regen_total / c.regen_seconds)
 		_fx_add(p, "regen_" + c.id, ItemRegistry.display_name(c.id), c.regen_seconds, false, "", "", c.id)
 	if not c.buff_mods.is_empty() and c.buff_seconds > 0.0:
-		_fx_add(p, "buff_" + c.id, ItemRegistry.display_name(c.id), c.buff_seconds, false, c.buff_glyph, "", c.id)
+		_fx_add(p, "buff_" + c.id, ItemRegistry.display_name(c.id), c.buff_seconds, false, c.buff_glyph, _describe_mods(c.buff_mods), c.id)
+		p.buffs["buff_" + c.id] = c.buff_mods
+		_buff_changed(id, p)
+	if stops_bleed:
+		_bleeds_clear(p)
 	if c.restore_stamina > 0.0:
 		p.stam.restore(c.restore_stamina)
 		_stam_push(id, p, true)
@@ -955,6 +966,14 @@ func _free_slots(id: int) -> int:
 
 # Recalcula os bônus de equipamento, reenvia progressão, equipamento e inventário.
 func _gear_changed(id: int) -> void:
+	_recalc_gear(id)
+	_send_progress(id)
+	_send_equipment(id)
+	_send_inventory(id)
+
+
+# Equipamento + buffs ativos → gear_attrs/gear_stats (o StatCalc só lê esses campos).
+func _recalc_gear(id: int) -> void:
 	var pr: PlayerProgress = _players[id].progress_data
 	pr.gear_attrs = {}
 	pr.gear_stats = {}
@@ -967,9 +986,27 @@ func _gear_changed(id: int) -> void:
 				pr.gear_attrs[a] = int(pr.gear_attrs.get(a, 0)) + int(g.bonus_attributes[a])
 			for k in g.stats:
 				pr.gear_stats[k] = float(pr.gear_stats.get(k, 0.0)) + float(g.stats[k])
+	for src in _players[id].buffs:
+		var mods: Dictionary = _players[id].buffs[src]
+		for k in mods:
+			var key := str(k)
+			if key.begins_with("attr_"):
+				var a := key.trim_prefix("attr_")
+				pr.gear_attrs[a] = int(pr.gear_attrs.get(a, 0)) + int(mods[k])
+			else:
+				pr.gear_stats[key] = float(pr.gear_stats.get(key, 0.0)) + float(mods[k])
+
+
+# Buff entrou/saiu: recalcula, ajusta máximos e reenvia a progressão.
+func _buff_changed(id: int, p: ServerPlayer) -> void:
+	_recalc_gear(id)
+	var st := StatCalc.compute(p.progress_data, true)
+	p.stam.set_max(float(st["max_stamina"]))
+	p.max_hp = float(st["max_health"])
+	p.hp = minf(p.hp, p.max_hp)
+	p.hp_dirty = true
 	_send_progress(id)
-	_send_equipment(id)
-	_send_inventory(id)
+	_stam_push(id, p, true)
 
 
 # O que os outros jogadores veem: {"eq": {slot: id_do_item}} (cabelo/gênero entram aqui quando a criação enviar).
@@ -1091,7 +1128,7 @@ func chat_send(text: String) -> void:
 		_chat_command(id, t)
 		return
 	for pid in _players:
-		chat_msg.rpc_id(pid, _players[id].display_name, t, id)
+		chat_msg.rpc_id(pid, _shown_name(id), t, id)
 
 
 @rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
@@ -1108,8 +1145,13 @@ func chat_msg(from: String, text: String, sender: int) -> void:
 # ADM (THREADS_ADMINS="Nome1,Nome2" ou servidor dev): /dar <item> [qtd] /itens <busca> /tp <x> <z> /ir <nome>
 #   /trazer <nome> /kick <nome> /anunciar <texto>
 
+func _shown_name(id: int) -> String:
+	var p: ServerPlayer = _players[id]
+	return ("[GM] " + p.display_name) if p.gm else p.display_name
+
+
 func _is_admin(id: int) -> bool:
-	if _admin_ids.has(id):
+	if _admin_ids.has(id) or _players[id].gm:
 		return true
 	if OS.has_feature("dev_server") or OS.has_environment("THREADS_TEST_GEAR"):
 		return true
@@ -1179,9 +1221,12 @@ func _chat_command(id: int, line: String) -> void:
 				sys_msg.rpc_id(id, "Comando desconhecido: /adm (use /ajuda)")
 			else:
 				_admin_ids[id] = true
+				p.gm = true
+				receive_name.rpc(id, _shown_name(id))
+				_save_player(id)
 				admin_flag.rpc_id(id, true)
 				print("[server] '%s' virou ADM" % p.display_name)
-				sys_msg.rpc_id(id, "Modo ADM ativado. F1 abre o painel de itens; /ajuda lista os comandos.")
+				sys_msg.rpc_id(id, "Este personagem agora é GM (permanente). F1 abre o painel; /ajuda lista os comandos.")
 		_:
 			if not admin or not _admin_command(id, cmd, args):
 				sys_msg.rpc_id(id, "Comando desconhecido: /%s (use /ajuda)" % cmd)
@@ -1743,7 +1788,7 @@ func _server_tick() -> void:
 			if p.queue.is_empty():
 				break
 			var inp: Array = p.queue.pop_front()
-			if p.dead:
+			if p.dead or p.stun_left > 0.0:
 				p.state.step(Vector2.ZERO, inp[2], false, false)
 			else:
 				var spr: bool = (inp[3] & 1) != 0 and inp[1].length() > 0.1 and p.stam.can_sprint()
@@ -2304,7 +2349,7 @@ func _client_tick() -> void:
 			_bot_gather_t = 0.0
 			interact.rpc_id(1, true)
 	var inp := _gather_input()
-	if _dead:
+	if _dead or (_status != null and _status.effects.has("stun")):
 		inp = [Vector2.ZERO, inp[1], 0]
 	_seq += 1
 	_prev_pos = _local.pos
@@ -2759,7 +2804,7 @@ func _save_player(id: int) -> void:
 		d["q"] = float(e.get("quality", -1.0))
 		eq.append(d)
 	PlayerStore.save_data(p.display_name, {
-		"v": 1, "name": p.display_name, "token": p.token, "saved_at": Time.get_unix_time_from_system(),
+		"v": 1, "name": p.display_name, "token": p.token, "gm": p.gm, "saved_at": Time.get_unix_time_from_system(),
 		"prog": p.progress_data.to_dict(), "items": items, "eq": eq, "bar": bar, "hb": hb,
 		"quests": _quests.get(id, {"active": {}, "done": {}, "tracked": []}),
 		"pos": [p.state.pos.x, p.state.pos.z],
@@ -3295,6 +3340,8 @@ func admin_do(op: String, args: Array) -> void:
 				multiplayer.multiplayer_peer.disconnect_peer(k)
 		"tp_xy":
 			_teleport(id, clampf(float(args[0]), -5000.0, 5000.0), clampf(float(args[1]), -5000.0, 5000.0))
+		"fx":
+			_player_effect(id, p, str(args[0]), 0.3 if str(args[0]) == "slow" else 5.0, 8.0)
 		"invis":
 			p.invisible = bool(args[0])
 			sys_msg.rpc_id(id, "Invisível: %s" % ("ligado" if p.invisible else "desligado"))
@@ -3430,6 +3477,9 @@ func _player_combat(id: int, p: ServerPlayer) -> void:
 			if p.fx[k].left <= 0.0:
 				p.fx.erase(k)
 				p.fx_dirty = true
+				if p.buffs.erase(k):
+					_buff_changed(id, p)
+	_status_tick(id, p)
 	if p.fx_dirty:
 		p.fx_dirty = false
 		_fx_push(id, p)
@@ -3469,6 +3519,77 @@ func _engaged(id: int, p: ServerPlayer) -> bool:
 			if t != null and t.peer == id:
 				return true
 	return false
+
+
+const BLEED_TICK := 0.5
+const STATUS_NAMES := {"stun": ["Atordoado", "A", "Você não pode agir."], "slow": ["Lentidão", "L", "Velocidade -%d%%"],
+	"weaken": ["Enfraquecido", "F", "Dano causado -%d%%"], "bleed": ["Sangramento", "S", "Perde %d de vida por segundo."]}
+const STAT_LABELS := {"max_health": "Vida máxima", "max_stamina": "Energia máxima", "defense": "Defesa", "move_speed": "Velocidade de movimento",
+	"damage_mult": "Dano", "crit_chance": "Crítico", "dodge_chance": "Esquiva", "inventory_slots": "Espaços de inventário",
+	"attr_strength": "Força", "attr_agility": "Agilidade", "attr_vitality": "Vitalidade", "attr_intelligence": "Inteligência",
+	"attr_wisdom": "Sabedoria", "attr_luck": "Sorte"}
+
+
+func _describe_mods(mods: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for k in mods:
+		parts.append("%s %+d" % [STAT_LABELS.get(str(k), str(k)), roundi(float(mods[k]))])
+	return "\n".join(parts)
+
+
+# Estado vindo de um inimigo (ou do ADM): stun, slow, weaken, bleed. Mesmos nomes e regras do offline.
+func _player_effect(id: int, p: ServerPlayer, kind: String, power: float, secs: float) -> void:
+	if p.dead or secs <= 0.0 or not STATUS_NAMES.has(kind):
+		return
+	var n: Array = STATUS_NAMES[kind]
+	var desc: String = n[2]
+	match kind:
+		"stun":
+			p.stun_left = maxf(p.stun_left, secs)
+		"bleed":
+			p.bleeds.append({"dps": power, "left": secs})
+			desc = desc % roundi(power)
+		_:
+			desc = desc % roundi(clampf(power, 0.0, 0.9) * 100.0)
+	_fx_add(p, kind, n[0], secs, true, n[1], desc, "")
+	sys_msg.rpc_id(id, {"stun": "Você está atordoado!", "slow": "Você está lento!", "weaken": "Você está enfraquecido!", "bleed": "Você está sangrando!"}[kind])
+
+
+func _bleeds_clear(p: ServerPlayer) -> void:
+	p.bleeds.clear()
+	if p.fx.erase("bleed"):
+		p.fx_dirty = true
+
+
+func _fx_clear(p: ServerPlayer) -> void:
+	p.bleeds.clear()
+	p.stun_left = 0.0
+	p.fx.clear()
+	p.fx_dirty = true
+
+
+func _status_tick(id: int, p: ServerPlayer) -> void:
+	p.stun_left = maxf(p.stun_left - Const.DT, 0.0)
+	if p.bleeds.is_empty() or p.dead:
+		return
+	p.bleed_t -= Const.DT
+	if p.bleed_t > 0.0:
+		return
+	p.bleed_t = BLEED_TICK
+	var total := 0.0
+	for b in p.bleeds:
+		total += float(b.dps) * BLEED_TICK
+		b.left = float(b.left) - BLEED_TICK
+	p.bleeds = p.bleeds.filter(func(b): return float(b.left) > 0.0)
+	if p.bleeds.is_empty() and p.fx.erase("bleed"):
+		p.fx_dirty = true
+	p.hp -= total
+	p.since_hurt = 0.0
+	if p.hp <= 0.0:
+		p.hp = 0.0
+		_player_die_env(id, p, "o sangramento")
+	else:
+		p.hp_dirty = true
 
 
 func _fx_add(p: ServerPlayer, id: String, nm: String, secs: float, debuff: bool, glyph: String, desc: String, item_id: String) -> void:
@@ -3863,7 +3984,21 @@ func _on_mob_strike(peer: int, mob: MobSim, dmg: float) -> void:
 		_hp_push(peer, p, int(out))
 
 
+func _player_die_env(id: int, p: ServerPlayer, cause: String) -> void:
+	p.dead = true
+	p.respawn_t = RESPAWN_SECONDS
+	p.gathering = false
+	p.queue.clear()
+	_set_atk(id, p, -1)
+	_combat_until.erase(id)
+	_fx_clear(p)
+	_hp_push(id, p, 0)
+	player_dead.rpc_id(id, RESPAWN_SECONDS)
+	log_msg.rpc_id(id, "Você foi derrotado por %s." % cause)
+
+
 func _player_die(id: int, p: ServerPlayer, mob: MobSim) -> void:
+	_fx_clear(p)
 	p.dead = true
 	p.respawn_t = RESPAWN_SECONDS
 	p.gathering = false
@@ -3883,6 +4018,10 @@ func _player_respawn(id: int, p: ServerPlayer) -> void:
 	p.stam.cur = p.stam.max_value
 	p.stam.exhausted = false
 	p.since_hurt = 99.0
+	if not p.buffs.is_empty():
+		p.buffs.clear()
+		_buff_changed(id, p)
+	p.hp = p.max_hp
 	_teleport(id, randf_range(-5.0, 5.0), randf_range(-5.0, 5.0))
 	_hp_push(id, p, 0)
 	player_dead.rpc_id(id, 0.0)

@@ -126,6 +126,12 @@ func _build_tools() -> void:
 	_invis.toggled.connect(func(on: bool): action.emit("invis", [on]))
 	v.add_child(_invis)
 	v.add_child(_button("Curar vida e energia", func(): action.emit("heal", [])))
+	var fxr := HBoxContainer.new()
+	fxr.add_theme_constant_override("separation", 8)
+	fxr.add_child(_label("Testar status em mim"))
+	for k in ["bleed", "stun", "slow", "weaken"]:
+		fxr.add_child(_button(k, func(): action.emit("fx", [k])))
+	v.add_child(fxr)
 	var r := HBoxContainer.new()
 	r.add_theme_constant_override("separation", 8)
 	r.add_child(_label("Teleportar para  X"))
