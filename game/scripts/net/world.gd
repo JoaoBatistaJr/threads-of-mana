@@ -98,7 +98,7 @@ var _loot: LootBags                  # servidor
 var _bag_vis: Dictionary = {}        # cliente: id -> Node3D
 var _bag_pos: Dictionary = {}
 var _loot_id := -1                   # cliente: bolsa aberta
-var _loot_panel: LootPanel
+var _loot_panel: NetLootWindow
 var _menu: MenuWindow
 var _inv_tab: InventoryTab   # InventoryTab do offline (ui/menu/inventory_tab.gd), sem alterações
 var _details: ItemDetailsPanel
@@ -255,7 +255,7 @@ func _ready() -> void:
 	_gather_bar.offset_top = -120.0
 	_gather_bar.offset_bottom = -102.0
 	layer.add_child(_gather_bar)
-	_loot_panel = LootPanel.new()
+	_loot_panel = NetLootWindow.new()
 	_loot_panel.take.connect(func(uid: String): loot_take.rpc_id(1, _loot_id, uid))
 	_loot_panel.take_all.connect(func(): loot_take_all.rpc_id(1, _loot_id))
 	_loot_panel.closed.connect(func(): _loot_id = -1)
@@ -1721,8 +1721,8 @@ func _server_tick() -> void:
 			if p.dead:
 				p.state.step(Vector2.ZERO, inp[2], false, false)
 			else:
-				var spr: bool = (inp[3] & 2) != 0 and inp[1].length() > 0.1 and p.stam.can_sprint()
-				p.state.step(inp[1], inp[2], (inp[3] & 1) != 0, spr)
+				var spr: bool = (inp[3] & 1) != 0 and inp[1].length() > 0.1 and p.stam.can_sprint()
+				p.state.step(inp[1], inp[2], spr, (inp[3] & 2) != 0)
 				p.stam.tick(Const.DT, spr)
 			p.ack = inp[0]
 		_server_gather(id, p)
@@ -2280,11 +2280,11 @@ func _client_tick() -> void:
 	_seq += 1
 	_prev_pos = _local.pos
 	_prev_yaw = _local.yaw
-	var spr: bool = (inp[2] & 2) != 0 and inp[0].length() > 0.1 and _stam.can_sprint()
-	_local.step(inp[0], inp[1], (inp[2] & 1) != 0, spr)
+	var spr: bool = (inp[2] & 1) != 0 and inp[0].length() > 0.1 and _stam.can_sprint()
+	_local.step(inp[0], inp[1], spr, (inp[2] & 2) != 0)
 	_stam.tick(Const.DT, spr)
 	_show_vitals()
-	_pending.append([_seq, inp[0], inp[1], inp[2]])
+	_pending.append([_seq, inp[0], inp[1], (inp[2] & 2) | (1 if spr else 0)])
 	if _pending.size() > 120:
 		_pending.pop_front()
 	if randf() >= sim_loss:

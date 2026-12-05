@@ -153,7 +153,7 @@ func open_for(npc: NpcData, state: Dictionary) -> void:
 	_np_shop.npc = null
 	_np_craft.npc = null
 	_np_name.text = npc.person_name()
-	_np_role.text = npc.role_title()
+	_np_set_role()
 	var g := npc.greeting()
 	_np_greet.text = g if g != "" else "..."
 	var vp := get_viewport_rect().size
@@ -165,8 +165,17 @@ func open_for(npc: NpcData, state: Dictionary) -> void:
 	open()
 
 
+func _np_set_role() -> void:
+	var t := _np_npc.role_title()
+	if _np_npc.has_crafting():
+		t += "  ·  Nível %d" % _np_level()
+	_np_role.text = t
+
+
 func show_state(state: Dictionary) -> void:
 	_np_state = state
+	if _np_npc != null:
+		_np_set_role()
 	if visible and _np_npc != null:
 		_np_refresh()
 

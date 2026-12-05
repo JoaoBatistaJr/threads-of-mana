@@ -374,22 +374,40 @@ func _strip_hand_items(copy: Node3D) -> void:
 ## Congela o preview na pose Idle. Se o modelo duplicado trouxe um animador próprio
 ## (que seguiria o jogador real), ele é desligado e travado no Idle.
 func _freeze_idle_pose(copy: Node3D, model: Node3D) -> void:
+	for n in [copy] + copy.find_children("*", "Avatar", true, false):
+		(n as Node).set_process(false)
+		(n as Node).set_physics_process(false)
 	var own: Array = copy.find_children("*", "AnimationPlayer", true, false)
 	if not own.is_empty():
 		for ap in own:
 			_freeze_player(ap as AnimationPlayer)
 		return
-	var src := _player.get_node_or_null("CharacterAnimator") as AnimationPlayer
+	var src: AnimationPlayer = null
+	for n in ["Animator", "CharacterAnimator"]:
+		src = _player.find_child(n, true, false) as AnimationPlayer
+		if src != null:
+			break
 	if src == null:
 		return
-	var root_node: Node = src.get_node_or_null(src.root_node)
-	if root_node == null or not model.is_ancestor_of(root_node):
+	var src_root: Node = src.get_node_or_null(src.root_node)
+	if src_root == null:
+		return
+	var tgt: Node = null
+	if model == src_root or model.is_ancestor_of(src_root):
+		tgt = copy if model == src_root else copy.get_node_or_null(model.get_path_to(src_root))
+	if tgt == null:
+		tgt = copy.find_child(String(src_root.name), true, false)
+	if tgt == null:
+		for sk in copy.find_children("*", "Skeleton3D", true, false):
+			tgt = sk.get_parent().get_parent() if sk.get_parent().get_parent() != null else sk.get_parent()
+			break
+	if tgt == null:
 		return
 	var ap := AnimationPlayer.new()
 	copy.add_child(ap)
 	for lib_name in src.get_animation_library_list():
 		ap.add_animation_library(lib_name, src.get_animation_library(lib_name))
-	ap.root_node = NodePath("../" + str(model.get_path_to(root_node)))
+	ap.root_node = ap.get_path_to(tgt)
 	_freeze_player(ap)
 
 
@@ -407,11 +425,20 @@ func _freeze_player(ap: AnimationPlayer) -> void:
 			idle = clip
 			break
 	if idle == "":
+		for clip in ap.get_animation_list():
+			var lc := String(clip).to_lower()
+			if lc.ends_with("idle") or lc.ends_with("idle01"):
+				idle = clip
+				break
+	if idle == "":
+		push_warning("Preview: clipe Idle não encontrado em %s" % [ap.get_animation_list()])
 		ap.stop()
 		return
+	ap.active = true
 	if not ap.animation_finished.is_connected(_on_preview_anim_done.bind(ap, idle)):
 		ap.animation_finished.connect(_on_preview_anim_done.bind(ap, idle))
 	ap.play(idle)
+	ap.seek(0.0, true)
 
 
 func _on_preview_anim_done(_n: StringName, ap: AnimationPlayer, idle: String) -> void:
