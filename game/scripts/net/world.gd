@@ -149,6 +149,8 @@ var _prompt_lbl: Label
 var _prompt_layer: CanvasLayer
 var _hover_key := NO_NODE
 var _hover_ok := false
+var _hover_pos := Vector3.ZERO
+var _auto: Dictionary = {}   # duplo clique: {kind, stop, id|key|pos|npc} — anda até o alvo e age
 var _hover_meshes: Array = []
 var _hover_mat: StandardMaterial3D
 var _hover_t := 0.0
@@ -1677,6 +1679,7 @@ func _update_hover(delta: float) -> void:
 	var best := NO_NODE
 	var best_t := INF
 	var best_ok := false
+	var best_pos := Vector3.ZERO
 	for n in _cl_sw.nodes_near(_local.pos, 30.0):
 		if WorldChanges.removed.has(n["key"]):
 			continue
@@ -1689,7 +1692,9 @@ func _update_hover(delta: float) -> void:
 		if t < best_t:
 			best_t = t
 			best = n["key"]
+			best_pos = n["pos"]
 			best_ok = float(n["dist"]) <= Const.GATHER_RANGE
+	_hover_pos = best_pos
 	_set_hover(best, best_ok)
 
 
@@ -2246,8 +2251,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		_admin_panel.toggle()
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and _rig != null:
+		var dbl: bool = event.double_click
+		if not dbl:
+			_auto = {}
 		var hit := _npc_under_mouse(event.position)
 		if hit != null:
+			if dbl and hit.global_position.distance_to(_local.pos) > NPC_RANGE:
+				_auto = {"kind": "npc", "npc": hit, "stop": NPC_RANGE - 0.6}
+				return
 			_npc_interact(hit)
 			return
 		var mv := _mob_under_mouse(event.position)
@@ -2256,16 +2267,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_atk_wanted = mv.mob_id
 			attack_mob.rpc_id(1, mv.mob_id)
 			_mark_targeted()
+			if dbl:
+				_auto = {"kind": "mob", "id": mv.mob_id, "stop": 2.0}
 			return
 		var bag := _bag_under_mouse(event.position)
 		if bag >= 0:
 			if _bag_pos[bag].distance_to(_local.pos) <= LootBags.RANGE:
 				loot_open.rpc_id(1)
+			elif dbl:
+				_auto = {"kind": "bag", "id": bag, "stop": LootBags.RANGE - 0.6}
 			else:
 				_hud.add_chat("Sistema", "Chegue mais perto da bolsa.")
 			return
 		if _hover_key != NO_NODE and _hover_ok:
 			gather_at.rpc_id(1, _hover_key)
+			return
+		if _hover_key != NO_NODE and dbl:
+			_auto = {"kind": "node", "key": _hover_key, "pos": _hover_pos, "stop": Const.GATHER_RANGE - 0.6}
 			return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_TAB and not _menu.visible:
 		_cycle_mob()
@@ -2401,12 +2419,59 @@ func _gather_input() -> Array:
 		logout_cancel.rpc_id(1)
 	var x := int(Input.is_physical_key_pressed(KEY_D)) - int(Input.is_physical_key_pressed(KEY_A))
 	var y := int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W))
+	if not _auto.is_empty():
+		if x != 0 or y != 0 or _dead or _menu.visible:
+			_auto = {}
+		else:
+			var dir = _auto_step()
+			if dir != null:
+				return [dir, 0.0, 0]
 	var flags := 0
 	if Input.is_physical_key_pressed(KEY_SHIFT):
 		flags |= 1
 	if Input.is_physical_key_pressed(KEY_SPACE):
 		flags |= 2
 	return [Vector2(x, y).limit_length(1.0), _rig.yaw, flags]
+
+
+# Duplo clique: devolve a direção (mundo, yaw 0 como o bot) até o alvo, ou null ao chegar/cancelar.
+func _auto_step():
+	var kind: String = _auto.kind
+	var target := Vector3.ZERO
+	match kind:
+		"mob":
+			var mv: MobView = _mob_views.get(int(_auto.id))
+			if mv == null or _atk_wanted != int(_auto.id):
+				_auto = {}
+				return null
+			target = mv.center()
+		"bag":
+			if not _bag_pos.has(_auto.id):
+				_auto = {}
+				return null
+			target = _bag_pos[_auto.id]
+		"npc":
+			if not is_instance_valid(_auto.npc):
+				_auto = {}
+				return null
+			target = (_auto.npc as Node3D).global_position
+		_:
+			target = _auto.pos
+	var to := target - _local.pos
+	to.y = 0.0
+	if to.length() <= float(_auto.stop):
+		match kind:
+			"node":
+				gather_at.rpc_id(1, _auto.key)
+				_auto = {}
+			"bag":
+				loot_open.rpc_id(1)
+				_auto = {}
+			"npc":
+				_npc_interact(_auto.npc)
+				_auto = {}
+		return Vector2.ZERO if kind == "mob" else null
+	return Vector2(to.x, to.z).normalized()
 
 
 # Há uma caixa de texto com foco (chat, painel ADM, busca): teclas não movem o personagem.
@@ -2516,8 +2581,25 @@ func _physics_process(_delta: float) -> void:
 		_client_tick()
 
 
+var _wl: Node
+
+
+# Ciclo dia/noite igual para todos: hora do jogo derivada do relógio real (UTC), não do início do cliente.
+func _sync_daylight() -> void:
+	if _wl == null or not is_instance_valid(_wl):
+		_wl = get_tree().root.find_child("WorldLighting", true, false)
+		if _wl == null:
+			return
+	var mins := float(_wl.get("day_length_minutes"))
+	if mins <= 0.0:
+		return
+	var h := 10.0 + Time.get_unix_time_from_system() / (mins * 60.0) * 24.0
+	_wl.set("time_of_day", fposmod(h, 24.0))
+
+
 func _process(delta: float) -> void:
 	if not is_server:
+		_sync_daylight()
 		_update_logout_label()
 		_update_hover(delta)
 		_update_prompt()

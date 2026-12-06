@@ -192,9 +192,11 @@ func _build_label(display_name: String) -> void:
 	_name_text = display_name
 	_label.text = display_name
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_label.pixel_size = 0.008
-	_label.font_size = 48
-	_label.outline_size = 12
+	_label.fixed_size = true
+	_label.pixel_size = 0.0022
+	_label.font_size = 40
+	_label.outline_size = 10
+	_label.no_depth_test = true
 	_label.position.y = 2.2
 	add_child(_label)
 

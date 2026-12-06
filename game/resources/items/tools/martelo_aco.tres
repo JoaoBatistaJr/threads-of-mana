@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://cd58vdyon6now"]
+[gd_resource type="Resource" script_class="ToolData" format=3]
 
-[ext_resource type="PackedScene" uid="uid://ddfxpbrnbuofy" path="res://assets/props/rpg_items/FBX/Hammer_Double.fbx" id="1_8haog"]
-[ext_resource type="Texture2D" uid="uid://gvflbm8pctmv" path="res://assets/props/rpg_items/Icons/Hammer_Double.png" id="2_qnpv0"]
-[ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="3_ifvj3"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Hammer_Double.fbx" id="1_8haog"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Hammer_Double.png" id="2_qnpv0"]
+[ext_resource type="Script" path="res://core/items/tool_data.gd" id="3_ifvj3"]
 
 [resource]
 script = ExtResource("3_ifvj3")
@@ -16,7 +16,11 @@ weapon_skill = "mace"
 base_damage = 18.7
 damage_type = "blunt"
 held_scene = ExtResource("1_8haog")
-held_scale = 0.395711418032019
+held_offset = Vector3(0.07999999, 0.08999999, 0.03)
+held_rotation_deg = Vector3(1.555599e-08, 4.268868e-06, -90)
+held_scale = 0.39571142
+sheath_offset = Vector3(0.03, -0.08999999, -0.21000002)
+sheath_rotation_deg = Vector3(-4.5305085, -2.1175065, 25.083765)
 id = "martelo_aco"
 name_key = "item_martelo_aco"
 category = "tools"

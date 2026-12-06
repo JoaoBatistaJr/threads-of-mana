@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://b6du34vrim27y"]
+[gd_resource type="Resource" script_class="ToolData" format=3]
 
-[ext_resource type="PackedScene" uid="uid://53vlegy7f3rm" path="res://assets/props/rpg_items/FBX/Dagger.fbx" id="1_jatxj"]
-[ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="1_s"]
-[ext_resource type="Texture2D" uid="uid://bjan4mf3a4til" path="res://assets/props/rpg_items/Icons/Dagger.png" id="2_pqip1"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Dagger.fbx" id="1_jatxj"]
+[ext_resource type="Script" path="res://core/items/tool_data.gd" id="1_s"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Dagger.png" id="2_pqip1"]
 
 [resource]
 script = ExtResource("1_s")
@@ -13,11 +13,11 @@ weapon_skill = "dagger"
 base_damage = 4.0
 damage_type = "pierce"
 held_scene = ExtResource("1_jatxj")
-held_offset = Vector3(-0.04, 0.08999999, 0.03)
-held_rotation_deg = Vector3(-1.41800665e-05, 84.999954, 90.00001)
-held_scale = 0.2879358541340583
-sheath_offset = Vector3(-0.15, -0.06999998, -0.109999985)
-sheath_rotation_deg = Vector3(-8.318348, -167.68497, 118.0646)
+held_offset = Vector3(0.04, 0.08999999, 0.03)
+held_rotation_deg = Vector3(-3.232797e-05, -150.00006, 90.00001)
+held_scale = 0.38793585
+sheath_offset = Vector3(-0.15, -0.22000001, -0.08999999)
+sheath_rotation_deg = Vector3(0.66965634, -5.661273, -115.066376)
 id = "adaga_pedra"
 name_key = "item_adaga_pedra"
 category = "tools"

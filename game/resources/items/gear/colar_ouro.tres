@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://bjjch5g7tpakv"]
+[gd_resource type="Resource" script_class="GearData" format=3]
 
-[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" uid="uid://dj68iofuxvyha" path="res://assets/props/rpg_items/Icons/Necklace3.png" id="2_i"]
-[ext_resource type="PackedScene" uid="uid://c7hn0l7vixl65" path="res://assets/props/rpg_items/FBX/Necklace3.fbx" id="3_us2xo"]
+[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Necklace3.png" id="2_i"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Necklace3.fbx" id="3_us2xo"]
 
 [resource]
 script = ExtResource("1_g")
@@ -15,9 +15,11 @@ stats = {
 }
 visual_scene = ExtResource("3_us2xo")
 visual_parts = PackedStringArray()
-hide_base_parts = null
+hide_base_parts = PackedStringArray()
 attach_bone = &"neck_01"
-attach_fit_size = 0.16
+attach_offset = Vector3(0.002066996, -0.110617876, 0.11671379)
+attach_rotation_deg = Vector3(8.663939, 1.1492163, 7.5159707)
+attach_scale = 0.19177094
 id = "colar_ouro"
 name_key = "item_colar_ouro"
 category = "gear"

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://ctn084mmqa6ap"]
+[gd_resource type="Resource" script_class="GearData" format=3]
 
-[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_g"]
-[ext_resource type="Texture2D" uid="uid://pqfgjfho2y2s" path="res://assets/props/rpg_items/Icons/Pouch.png" id="2_i"]
-[ext_resource type="PackedScene" uid="uid://ce372wkfxiypk" path="res://assets/props/rpg_items/FBX/Pouch.fbx" id="3_la5ap"]
+[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_g"]
+[ext_resource type="Texture2D" path="res://assets/props/rpg_items/Icons/Pouch.png" id="2_i"]
+[ext_resource type="PackedScene" path="res://assets/props/rpg_items/FBX/Pouch.fbx" id="3_la5ap"]
 
 [resource]
 script = ExtResource("1_g")
@@ -12,9 +12,11 @@ stats = {
 }
 visual_scene = ExtResource("3_la5ap")
 visual_parts = PackedStringArray()
-hide_base_parts = null
+hide_base_parts = PackedStringArray()
 attach_bone = &"pelvis"
-attach_fit_size = 0.15
+attach_offset = Vector3(0.21750069, -0.0025056005, 0.00340873)
+attach_rotation_deg = Vector3(2.0467684, 2.386491, 26.669895)
+attach_scale = 0.27387947
 id = "bolsa_pequena"
 name_key = "item_bolsa_pequena"
 category = "gear"
