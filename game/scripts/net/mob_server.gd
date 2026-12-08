@@ -102,6 +102,14 @@ func ref_of(peer: int) -> MobSim.PlayerRef:
 
 
 ## Chamado pelo mundo quando um mob morre (golpe final de um jogador).
+## Notifica mobs próximos do mesmo tipo de que um aliado morreu (gatilho ALLY_DIED).
+func notify_ally_died(mob: MobSim) -> void:
+	for ally in mobs.values():
+		if ally == mob or ally.is_dead or ally.data.id != mob.data.id:
+			continue
+		ally.runner.on_ally_died(mob)
+
+
 func kill(mob: MobSim) -> void:
 	_remove(mob, true)
 

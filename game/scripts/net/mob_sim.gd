@@ -66,6 +66,7 @@ var _attack_dmg := 0.0
 var fx := {}            # efeitos: kind -> {power, left}
 var fx_src := 0         # peer que aplicou o último efeito
 var fx_killer := -1     # peer que matou por sangramento (pendente)
+var runner: MobAbilityRunner
 
 
 func _init(p_server: MobServer, p_id: int, p_data: MobData, pos: Vector3) -> void:
@@ -88,6 +89,7 @@ func _init(p_server: MobServer, p_id: int, p_data: MobData, pos: Vector3) -> voi
 	_attack_dmg = GameRules.mob_attack_damage(data)
 	_perceive_t = randf() * PERCEIVE_INTERVAL
 	yaw = randf() * TAU
+	runner = MobAbilityRunner.new(self, server)
 
 
 # ---------------------------------------------------------------- Passo
@@ -114,6 +116,8 @@ func tick(delta: float) -> void:
 		_desired *= 1.0 - clampf(float(fx.slow.power), 0.0, 0.9)
 	if not stunned:
 		_tick_attack(delta)
+	runner.tick(delta, get_target())
+	runner.tick_buffs(delta)
 	_regen(delta)
 	_move(delta)
 
@@ -178,8 +182,11 @@ func set_state(new_state: int) -> void:
 	state_time = 0.0
 	if data.behavior != null:
 		data.behavior.on_enter(self, new_state)
-	if joined and not _pack_silent:
-		_call_pack()
+	if joined:
+		if runner != null:
+			runner.on_combat_start()
+		if not _pack_silent:
+			_call_pack()
 
 
 func _call_pack() -> void:
@@ -288,9 +295,13 @@ func take_damage(amount: float, damage_type: String = "", armor_pierce: float = 
 	hurt_time = 0.0
 	hp -= dmg
 	var res := {"damage": dmg}
+	if runner != null:
+		runner.on_hit_taken()
 	if hp <= 0.0:
 		hp = 0.0
 		is_dead = true
+		if runner != null:
+			server.notify_ally_died(self)
 		res["killed"] = true
 	return res
 
