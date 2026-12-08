@@ -24,14 +24,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _scaled_labels.is_empty():
 		return
-	var cam := get_viewport().get_camera_3d()
-	if cam == null:
-		return
-	var k: float = clampf(cam.global_position.distance_to(global_position) / LABEL_NEAR, 1.0, LABEL_MAX_SCALE)
+	# Nameplates em tamanho fixo (não variam com zoom/distância).
 	for entry in _scaled_labels:
 		var label: Label3D = entry[0]
-		label.scale = Vector3.ONE * k
-		label.position.y = HEIGHT + float(entry[1]) * k
+		label.scale = Vector3.ONE
+		label.position.y = HEIGHT + float(entry[1])
 
 
 func _build() -> void:
