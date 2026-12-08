@@ -26,6 +26,7 @@ class ServerPlayer extends RefCounted:
 	var stam_sent := ""
 	var token := ""          # prova de que o personagem é deste jogador
 	var drawn := false        # arma sacada (tecla X)
+	var guard := false        # segurando bloqueio (bit2 do input): reduz dano recebido
 	var gathering := false    # coleta ligada (tecla E); só continua se houver recurso ao alcance
 	var tool := HarvestInfo.Tool.HAND   # equipada automaticamente conforme o recurso
 	var gpos := Vector3.ZERO   # posição ao iniciar a coleta: andar cancela
@@ -497,7 +498,7 @@ func register(requested_name: String, protocol: int, token: String) -> void:
 	_push_status()
 
 
-# flags: bit0 = correr, bit1 = pular
+# flags: bit0 = correr, bit1 = pular, bit2 = segurar bloqueio
 @rpc("any_peer", "call_remote", "unreliable_ordered", Const.CH_INPUT)
 func submit_input(seq: int, dir: Vector2, cam_yaw: float, flags: int) -> void:
 	if not is_server:
@@ -507,6 +508,7 @@ func submit_input(seq: int, dir: Vector2, cam_yaw: float, flags: int) -> void:
 		return
 	p.last_seq = seq
 	p.queue.append([seq, dir.limit_length(1.0), cam_yaw, flags])
+	p.guard = (flags & 4) != 0
 	if p.queue.size() > Const.MAX_QUEUE:
 		p.queue = p.queue.slice(-Const.QUEUE_KEEP)
 
@@ -3597,6 +3599,9 @@ const XP_LEVEL_DIFF_STEP := 0.1
 const CRIT_XP_BONUS := 0.25
 const MISS_XP_MULT := 0.3
 const PLAYER_DEFENSE_SCALE := 20.0
+const BLOCK_REDUCTION := 0.5    # dano recebido ao segurar bloqueio (50%)
+const SURPRISE_BONUS := 1.25    # dano extra por surpresa (+25%)
+const SURPRISE_ANGLE := 135.0   # ângulo atrás do mob para contar como surpresa
 
 var _mobs: MobServer                  # servidor
 var _mob_seen: Dictionary = {}        # servidor: peer -> {mob_id: info_ver}
@@ -3915,6 +3920,21 @@ func _player_swing(id: int, p: ServerPlayer, mob: MobSim, tool: ToolData, st: Di
 		crit = (ab != null and ab.guaranteed_crit) or randf() < cc
 		if crit:
 			dmg *= tool.crit_mult()
+	# Surpresa: alvo sem aggro neste jogador, ou atacando por trás do mob.
+	var surprise := false
+	var tgt := mob.get_target()
+	if tgt == null or tgt.peer != id:
+		surprise = true
+	else:
+		var mob_dir := Vector2(-sin(mob.yaw), -cos(mob.yaw))
+		var to_player := Vector2(p.state.pos.x - mob.global_position.x, p.state.pos.z - mob.global_position.z)
+		if to_player.length() > 0.01:
+			to_player = to_player.normalized()
+			var ang := absf(mob_dir.angle_to(to_player))
+			if ang > deg_to_rad(SURPRISE_ANGLE):
+				surprise = true
+	if surprise:
+		dmg *= SURPRISE_BONUS
 	mob.on_attacked_by(_mobs.ref_of(id))
 	mark_combat(id)
 	var dealt := -1
@@ -4170,6 +4190,8 @@ func _on_mob_strike(peer: int, mob: MobSim, dmg: float) -> void:
 		_hp_push(peer, p, -1)
 		return
 	var out := ceilf(dmg * PLAYER_DEFENSE_SCALE / (PLAYER_DEFENSE_SCALE + maxf(float(st["defense"]), 0.0)))
+	if p.guard:
+		out *= (1.0 - BLOCK_REDUCTION)
 	p.hp -= out
 	if p.hp <= 0.0:
 		p.hp = 0.0
