@@ -26,7 +26,7 @@ static func is_weapon(item: ItemData) -> bool:
 
 
 static func can_equip(item: ItemData) -> bool:
-	return item is GearData or is_weapon(item)
+	return item is GearData or item is ToolData
 
 
 static func _torch(t: ToolData) -> bool:
@@ -46,6 +46,8 @@ static func error(item: ItemData, slot: String, main: ItemData) -> String:
 		if slot == OFF and main_two:
 			return "A arma principal ocupa as duas mãos"
 		return ""
+	if item is ToolData and not is_weapon(item):
+		return "" if slot == MAIN else "Ferramentas só na mão principal"
 	if is_weapon(item):
 		var t := item as ToolData
 		if slot == MAIN:
@@ -88,6 +90,8 @@ static func pick_slot(item: ItemData, worn: Dictionary) -> String:
 				if not worn.has(s):
 					return s
 		return first
+	if item is ToolData and not is_weapon(item):
+		return MAIN
 	if is_weapon(item):
 		if not worn.has(MAIN):
 			return MAIN

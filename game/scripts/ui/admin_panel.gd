@@ -23,6 +23,9 @@ var _tp_x := SpinBox.new()
 var _tp_z := SpinBox.new()
 var _say := LineEdit.new()
 var _timer := Timer.new()
+var _tip := PanelContainer.new()
+var _tip_info := ItemInfoBox.new()
+var _tip_idx := -1
 
 
 func _init() -> void:
@@ -33,6 +36,7 @@ func _init() -> void:
 	_build_items()
 	_build_players()
 	_build_tools()
+	_build_tip()
 	_timer.wait_time = 2.0
 	_timer.timeout.connect(func(): if visible and _tabs.current_tab == 1: action.emit("list", []))
 	add_child(_timer)
@@ -79,6 +83,8 @@ func _build_items() -> void:
 	_ad_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_ad_list.add_theme_font_size_override("font_size", 14)
 	_ad_list.item_activated.connect(func(_i: int): _ad_give())
+	_ad_list.gui_input.connect(_on_list_input)
+	_ad_list.mouse_exited.connect(_hide_tip)
 	v.add_child(_ad_list)
 	var r1 := HBoxContainer.new()
 	r1.add_theme_constant_override("separation", 8)
@@ -102,6 +108,45 @@ func _build_items() -> void:
 	b.custom_minimum_size.x = 140
 	r2.add_child(b)
 	v.add_child(r2)
+
+
+# Ficha do item ao passar o mouse na lista (mesmos atributos do inventário).
+func _build_tip() -> void:
+	_tip.top_level = true
+	_tip.visible = false
+	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip.z_index = 100
+	_tip.custom_minimum_size = Vector2(300, 0)
+	_tip.add_theme_stylebox_override("panel", UiTheme.inner_panel(10))
+	_tip.add_child(_tip_info)
+	add_child(_tip)
+	_tabs.tab_changed.connect(func(_t: int): _hide_tip())
+	visibility_changed.connect(func(): if not visible: _hide_tip())
+
+
+func _on_list_input(event: InputEvent) -> void:
+	if not event is InputEventMouseMotion:
+		return
+	var idx := _ad_list.get_item_at_position((event as InputEventMouseMotion).position, true)
+	if idx < 0 or idx >= _ad_ids.size():
+		_hide_tip()
+		return
+	if idx != _tip_idx:
+		_tip_idx = idx
+		_tip_info.show_item(ItemRegistry.get_item(str(_ad_ids[idx])))
+		_tip.size = Vector2(300, 0)
+	var vp := get_viewport_rect().size
+	var pos := get_global_mouse_position() + Vector2(18, 14)
+	var sz := _tip.get_combined_minimum_size()
+	pos.x = minf(pos.x, vp.x - sz.x - 8.0)
+	pos.y = minf(pos.y, vp.y - sz.y - 8.0)
+	_tip.position = pos
+	_tip.visible = true
+
+
+func _hide_tip() -> void:
+	_tip_idx = -1
+	_tip.visible = false
 
 
 func _build_players() -> void:
@@ -176,7 +221,11 @@ func set_players(rows: Array) -> void:
 	_pl_names.clear()
 	for r in rows:
 		var tag := "  [invisível]" if bool(r[5]) else ""
-		_pl_list.add_item("%s   vida %d   (%d, %d)%s" % [r[1], int(r[4]), int(r[2]), int(r[3]), tag])
+		var gm := "[GM] " if r.size() > 11 and bool(r[11]) else ""
+		var ping := "%d ms" % int(r[9]) if r.size() > 9 and int(r[9]) >= 0 else "-"
+		var top := "  ·  " + str(r[10]) if r.size() > 10 and str(r[10]) != "" else ""
+		_pl_list.add_item("%s%s   nv %d   vida %d   sessão %s (total %s)   ping %s%s   (%d, %d)%s" % [
+			gm, r[1], int(r[6]), int(r[4]), _hms(float(r[7])), _hms(float(r[8])), ping, top, int(r[2]), int(r[3]), tag])
 		_pl_names.append(str(r[1]))
 		if str(r[1]) == keep:
 			_pl_list.select(_pl_names.size() - 1)
@@ -186,6 +235,11 @@ func _player_action(op: String) -> void:
 	var sel := _pl_list.get_selected_items()
 	if not sel.is_empty():
 		action.emit(op, [_pl_names[sel[0]]])
+
+
+static func _hms(sec: float) -> String:
+	var t := int(sec)
+	return "%dh%02dm" % [t / 3600, (t % 3600) / 60] if t >= 3600 else "%dm%02ds" % [t / 60, t % 60]
 
 
 func _ad_fill() -> void:

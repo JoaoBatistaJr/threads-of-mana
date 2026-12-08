@@ -1,16 +1,15 @@
-[gd_resource type="Resource" script_class="ToolData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://pm86m236u3q0"]
 
-[ext_resource type="Script" path="res://core/items/tool_data.gd" id="1_s"]
+[ext_resource type="PackedScene" uid="uid://dyw2nr7e2opgv" path="res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_FishingPole.fbx" id="1_821r0"]
+[ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="1_s"]
 
 [resource]
 script = ExtResource("1_s")
+tier = 1
+held_scene = ExtResource("1_821r0")
+held_scale = 1.2075358518203134
 id = "vara_pesca"
 name_key = "item_vara_pesca"
 category = "tools"
 max_durability = 100.0
 value = 15
-tool_type = "other"
-tier = 1
-action_interval = 1.0
-base_damage = 1.0
-damage_type = "physical"

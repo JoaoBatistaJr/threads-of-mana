@@ -37,7 +37,13 @@ func equip_gear_from_inventory(inv_index: int, target_slot: String = "") -> bool
 	var slot_id := ""
 	if data is GearData:
 		slot_id = target_slot if target_slot != "" else _pick_slot((data as GearData).gear_slot)
-	elif data is ToolData and (data as ToolData).is_weapon():
+	elif data is ToolData and not (data as ToolData).is_weapon():
+		if target_slot != "" and target_slot != EquipRules.MAIN:
+			_notify("Ferramentas só na mão principal")
+			return false
+		request.emit("equip", [str(inventory.get_slot_entry(inv_index).get("uid", "")), EquipRules.MAIN])
+		return true
+	elif data is ToolData:
 		slot_id = target_slot if target_slot != "" else _pick_weapon_slot(data as ToolData)
 	else:
 		return false

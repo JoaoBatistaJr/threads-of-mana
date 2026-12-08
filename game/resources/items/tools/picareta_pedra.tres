@@ -1,17 +1,23 @@
-[gd_resource type="Resource" script_class="ToolData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://cs1tlronetgqv"]
 
-[ext_resource type="Script" path="res://core/items/tool_data.gd" id="1_s"]
+[ext_resource type="PackedScene" uid="uid://c2h7pujc4q3xk" path="res://assets/props/fantasy/glTF/Pickaxe_Bronze.gltf" id="1_n3kmo"]
+[ext_resource type="Script" uid="uid://jcku0sp1ni1x" path="res://core/items/tool_data.gd" id="1_s"]
 
 [resource]
 script = ExtResource("1_s")
+tool_type = "pickaxe"
+tier = 1
+related_skill = "mining"
+base_damage = 5.0
+damage_type = "blunt"
+held_scene = ExtResource("1_n3kmo")
+held_offset = Vector3(-0.03, 0.10199998, 0.13999999)
+held_rotation_deg = Vector3(-1.9636791e-05, 90.00003, 85.00005)
+held_scale = 0.7514895369743739
+sheath_offset = Vector3(0.021999998, 0.07000001, -0.21000002)
+sheath_rotation_deg = Vector3(5.089127, 1.7282383, 22.089455)
 id = "picareta_pedra"
 name_key = "item_picareta_pedra"
 category = "tools"
 max_durability = 60.0
 value = 12
-tool_type = "pickaxe"
-tier = 1
-action_interval = 1.0
-related_skill = "mining"
-base_damage = 5.0
-damage_type = "blunt"

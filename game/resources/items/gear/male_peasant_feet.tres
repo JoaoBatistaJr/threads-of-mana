@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="GearData" format=3]
+[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://4ejf2ffkvc5i"]
 
-[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_24h0n"]
+[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_24h0n"]
+[ext_resource type="PackedScene" uid="uid://exwy4pcj2rr3" path="res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf" id="2_24h0n"]
 
 [resource]
 script = ExtResource("1_24h0n")
 gear_slot = "feet"
 defense = 1.5
+visual_scene = ExtResource("2_24h0n")
 visual_parts = PackedStringArray("Male_Peasant_Feet")
 hide_base_parts = PackedStringArray()
 id = "male_peasant_feet"

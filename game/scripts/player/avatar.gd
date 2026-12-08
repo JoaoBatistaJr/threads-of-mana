@@ -185,6 +185,7 @@ func _bubble_tick() -> void:
 func set_display_name(n: String) -> void:
 	_name_text = n
 	_label.text = n
+	_label.modulate = Color(1.0, 0.82, 0.3) if n.begins_with("[GM]") else Color(0.95, 1.0, 0.9)
 
 
 func _build_label(display_name: String) -> void:
@@ -194,8 +195,9 @@ func _build_label(display_name: String) -> void:
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.fixed_size = true
 	_label.pixel_size = 0.0022
-	_label.font_size = 40
-	_label.outline_size = 10
+	_label.font_size = 44
+	_label.outline_size = 12
+	_label.modulate = Color(1.0, 0.82, 0.3) if display_name.begins_with("[GM]") else Color(0.95, 1.0, 0.9)
 	_label.no_depth_test = true
 	_label.position.y = 2.2
 	add_child(_label)
@@ -428,6 +430,13 @@ var _dead_hold := false
 
 func anim_player() -> AnimationPlayer:
 	return _anim
+
+
+# Clipe de Idle em uso (o preview do inventário toca só este).
+func idle_clip() -> String:
+	if _resolved.has("idle") and not _resolved["idle"].is_empty():
+		return str(_resolved["idle"].values()[0])
+	return ""
 
 
 # Golpe de combate (servidor mandou): combo por estilo de arma, velocidade ajustada ao intervalo.

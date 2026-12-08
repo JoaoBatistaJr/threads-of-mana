@@ -33,19 +33,19 @@ class_name AvatarGear
 @export var body_mesh_name: StringName = &""
 ## Trecho do nome da malha vestida → ossos do corpo escondidos. Ex.: "_legs" em Male_Peasant_Legs.
 @export var region_bones: Dictionary = {
-	"_body": ["spine_01", "spine_02", "spine_03", "clavicle_l", "clavicle_r"],
+	"_body": ["spine_01", "spine_02", "clavicle_l", "clavicle_r"],
 	"_arms": ["upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r"],
 	"_legs": ["pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r"],
 	"_feet": ["foot_l", "foot_r", "ball_l", "ball_r"],
 }
 ## Ossos que nunca somem: vértices com peso neles voltam a ficar visíveis (pescoço, cabeça, mãos).
-@export var protect_bones: PackedStringArray = PackedStringArray(["neck_01", "Head", "hand_l", "hand_r"])
+@export var protect_bones: PackedStringArray = PackedStringArray(["neck_01", "Head", "hand_l", "hand_r", "spine_03"])
 ## Quanto o peso nos ossos protegidos reduz a máscara (maior = protege mais perto do pescoço).
 @export_range(1.0, 20.0) var protect_strength: float = 3.0
 ## Peso somado nos ossos escondidos acima do qual o vértice some (0..1).
-@export_range(0.05, 1.0) var mask_threshold: float = 0.4
+@export_range(0.05, 1.0) var mask_threshold: float = 0.55
 ## Quanto (metros) o corpo encolhe para dentro nas regiões vestidas, antes de sumir.
-@export_range(0.0, 0.2) var mask_shrink: float = 0.05
+@export_range(0.0, 0.2) var mask_shrink: float = 0.08
 
 @export_group("Cabelo")
 ## Estilo de cabelo (modelo "Rigged to Head Bone" do pack). "none" = careca.
@@ -514,6 +514,8 @@ func _dress_parts(item: GearData, root: Node) -> Array[Node]:
 		var mi := node as MeshInstance3D
 		found.append(String(mi.name))
 		if not item.visual_parts.is_empty() and not _name_in(mi.name, item.visual_parts):
+			mi.material_override = null
+			mi.mesh = null
 			continue
 		mi.get_parent().remove_child(mi)
 		mi.owner = null
@@ -524,7 +526,7 @@ func _dress_parts(item: GearData, root: Node) -> Array[Node]:
 		nodes.append(mi)
 	if nodes.is_empty():
 		push_warning("AvatarGear: malhas disponíveis em '%s': %s" % [item.id, ", ".join(found)])
-	root.free()
+	root.queue_free()
 	return nodes
 
 
@@ -637,6 +639,8 @@ func _apply_body_mask() -> void:
 	var region := Color(0, 0, 0, 0)
 	var keys: Array = region_bones.keys()
 	for slot in _worn:
+		if not ["chest", "legs", "feet"].has(slot):
+			continue
 		for node in _worn[slot].nodes:
 			if not (node is MeshInstance3D):
 				continue

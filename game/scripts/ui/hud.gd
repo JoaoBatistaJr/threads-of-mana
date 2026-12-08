@@ -30,6 +30,11 @@ var _logs: Dictionary = {}
 var _tab_btns: Dictionary = {}
 var _channel := "Geral"
 var _fps := Label.new()
+var _ann := Label.new()     # anúncio do GM (topo, abaixo do FPS)
+var _ann_t := 0.0
+var _toast := Label.new()   # aviso curto (sistema), acima da hotbar
+var _toast_t := 0.0
+var _unread := false
 var _chat_box: Control
 var _chat_input: LineEdit
 var _chat_timer := 0.0
@@ -51,6 +56,29 @@ func _init() -> void:
 	_fps.add_theme_color_override("font_outline_color", Color.BLACK)
 	_fps.add_theme_constant_override("outline_size", 4)
 	add_child(_fps)
+	_ann.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_ann.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_ann.offset_top = 40
+	_ann.visible = false
+	_ann.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ann.add_theme_font_override("font", UiTheme.title_font())
+	_ann.add_theme_font_size_override("font_size", 26)
+	_ann.add_theme_color_override("font_color", UiTheme.GOLD)
+	_ann.add_theme_color_override("font_outline_color", Color.BLACK)
+	_ann.add_theme_constant_override("outline_size", 8)
+	_ann.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_ann)
+	_toast.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_toast.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_toast.offset_bottom = -120
+	_toast.visible = false
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast.add_theme_font_size_override("font_size", 16)
+	_toast.add_theme_color_override("font_outline_color", Color.BLACK)
+	_toast.add_theme_constant_override("outline_size", 6)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_toast)
 
 
 # ------------------------------- API -------------------------------
@@ -176,9 +204,31 @@ func add_chat(channel: String, text: String, popup := true) -> void:
 	if log_ == null:
 		return
 	log_.append_text(text + "\n")
-	if popup:   # popup=false: só registra no histórico, sem abrir o chat
+	if channel != "Geral":   # só a aba Geral notifica; as outras (Sistema etc.) ficam como registro
+		return
+	if popup:
 		_chat_box.visible = true
 		_chat_timer = CHAT_HIDE_AFTER
+	if _channel != "Geral" and not _unread:
+		_unread = true
+		_tab_btns["Geral"].text = "Geral •"
+
+
+## Anúncio do GM: faixa dourada no topo, logo abaixo do contador de FPS.
+func show_announcement(text: String) -> void:
+	_ann.text = text
+	_ann.visible = true
+	_ann.modulate.a = 1.0
+	_ann_t = 9.0
+
+
+## Aviso curto (respostas de comando, "chegue mais perto"...). Também fica na aba Sistema, sem notificar.
+func show_toast(text: String) -> void:
+	_toast.text = text
+	_toast.visible = true
+	_toast.modulate.a = 1.0
+	_toast_t = 3.5
+	add_chat("Sistema", text, false)
 
 
 func open_chat() -> void:
@@ -318,6 +368,16 @@ func _process(delta: float) -> void:
 		_chat_timer -= delta
 		if _chat_timer <= 0.0:
 			_chat_box.visible = false
+	if _ann_t > 0.0:
+		_ann_t -= delta
+		_ann.modulate.a = clampf(_ann_t, 0.0, 1.0)
+		if _ann_t <= 0.0:
+			_ann.visible = false
+	if _toast_t > 0.0:
+		_toast_t -= delta
+		_toast.modulate.a = clampf(_toast_t, 0.0, 1.0)
+		if _toast_t <= 0.0:
+			_toast.visible = false
 	_fps.visible = bool(Settings.get_value("show_fps"))
 	if _fps.visible:
 		_fps.text = "%d FPS" % Engine.get_frames_per_second()
@@ -394,7 +454,7 @@ func _build_chat() -> void:
 		_logs[ch] = rt
 
 	var input := LineEdit.new()
-	input.placeholder_text = "Enter para falar  ·  /ajuda para comandos"
+	input.placeholder_text = "Enter: falar perto · @nome privado · # global · /ajuda"
 	input.max_length = 200
 	input.mouse_filter = Control.MOUSE_FILTER_STOP
 	input.text_submitted.connect(_on_chat_submit)
@@ -405,6 +465,9 @@ func _build_chat() -> void:
 
 func _select_channel(ch: String) -> void:
 	_channel = ch
+	if ch == "Geral" and _unread:
+		_unread = false
+		_tab_btns["Geral"].text = "Geral"
 	for k in _logs:
 		_logs[k].visible = (k == ch)
 		_tab_btns[k].button_pressed = (k == ch)

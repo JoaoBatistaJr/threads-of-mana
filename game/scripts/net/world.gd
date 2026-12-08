@@ -11,6 +11,10 @@ class ServerPlayer extends RefCounted:
 	var ack := 0
 	var display_name := ""
 	var gm := false          # personagem GM: ADM permanente + título [GM]
+	var last_lv := -1        # último nível de personagem enviado (detecta level up)
+	var sk_lv := {}          # último nível de cada skill
+	var join_ms := 0         # entrada na sessão (tempo de jogo)
+	var play_base := 0.0     # segundos jogados nas sessões anteriores
 	var stam := StaminaState.new()
 	var invisible := false
 	var fx := {}             # efeitos ativos {id: {name,left,duration,debuff,glyph,desc,item}}
@@ -284,7 +288,7 @@ func _ready() -> void:
 	_prig.position = Vector3(0, -2000, 0)   # molde do preview: longe do mundo (senão vira um clone na fogueira)
 	_prig.inventory.request.connect(_on_inv_request)
 	_prig.equipment.request.connect(_on_inv_request)
-	_prig.equipment.notice.connect(func(t: String): _hud.add_chat("Sistema", t))
+	_prig.equipment.notice.connect(func(t: String): _hud.show_toast(t))
 	var hotbar_ui := NetHotbar.new()
 	layer.add_child(hotbar_ui)
 	hotbar_ui.setup(_prig.equipment)
@@ -447,6 +451,8 @@ func register(requested_name: String, protocol: int, token: String) -> void:
 	p.display_name = n
 	p.token = token
 	p.gm = bool(saved.get("gm", false))
+	p.join_ms = Time.get_ticks_msec()
+	p.play_base = float(saved.get("play", 0.0))
 	p.state.terrain = _terrain
 	p.state.pos = Vector3(randf_range(-5.0, 5.0), 0.0, randf_range(-5.0, 5.0))
 	p.state.pos.y = _terrain.height(p.state.pos.x, p.state.pos.z)   # cidade inicial (spawn em 0,0)
@@ -687,14 +693,38 @@ func _grant_xp(id: int, info: HarvestInfo) -> void:
 		grants[str(k)] = float(grants.get(str(k), 0.0)) + float(info.extra_xp[k])
 	for sk in grants:
 		var lv := pr.add_skill_xp(sk, float(grants[sk]))
-		feed_xp.rpc_id(id, sk, float(grants[sk]), pr.skill_level(sk), pr.skill_progress(sk))
+		_feed_xp(id, pr, sk, float(grants[sk]))
 		if lv > 0:
 			log_msg.rpc_id(id, "%s subiu para o nível %d!" % [PerkDb.skill_name(sk), lv])
 	_send_progress(id)
 
 
+# Envia o ganho de XP e, se a skill subiu, mostra o efeito também para quem está por perto.
+func _feed_xp(id: int, pr: PlayerProgress, skill: String, xp: float) -> void:
+	var p: ServerPlayer = _players[id]
+	var lv := pr.skill_level(skill)
+	if p.sk_lv.has(skill) and lv > int(p.sk_lv[skill]):
+		_fx_near(id, "skill_up")
+	p.sk_lv[skill] = lv
+	feed_xp.rpc_id(id, skill, xp, lv, pr.skill_progress(skill))
+
+
+func _fx_near(id: int, kind: String) -> void:
+	var here: Vector3 = _players[id].state.pos
+	for pid in _players:
+		if pid != id and _players[pid].state.pos.distance_to(here) <= FX_RANGE:
+			fx_event.rpc_id(pid, id, kind)
+
+
+const FX_RANGE := 80.0
+
+
 func _send_progress(id: int) -> void:
 	var pr: PlayerProgress = _players[id].progress_data
+	var sp: ServerPlayer = _players[id]
+	if sp.last_lv >= 0 and pr.level > sp.last_lv:
+		_fx_near(id, "level_up")
+	sp.last_lv = pr.level
 	_inv_items.set_capacity(_owner_of(id), int(StatCalc.compute(pr, true)["inventory_slots"]))
 	progress_sync.rpc_id(id, pr.to_dict())
 	_quest_push(id)
@@ -1129,8 +1159,46 @@ func chat_send(text: String) -> void:
 	if t.begins_with("/"):
 		_chat_command(id, t)
 		return
+	var head := t.left(1)
+	var rest := t.substr(1).strip_edges()
+	if head == "@":   # @Nome mensagem: privado
+		var parts := rest.split(" ", false, 1)
+		if parts.size() < 2:
+			sys_msg.rpc_id(id, "Uso: @NomeDoJogador mensagem")
+			return
+		_whisper(id, parts[0], parts[1].left(200))
+		return
+	if head == "#":   # # mensagem: global
+		if rest.is_empty():
+			return
+		for pid in _players:
+			chat_msg.rpc_id(pid, "[Global] " + _shown_name(id), rest, -1)
+		return
+	if head == "$":   # $ mensagem: anúncio global do GM
+		if not _is_admin(id):
+			sys_msg.rpc_id(id, "Comando restrito a GMs.")
+			return
+		if rest.is_empty():
+			return
+		for pid in _players:
+			announce.rpc_id(pid, rest)
+		return
+	var here: Vector3 = _players[id].state.pos
 	for pid in _players:
-		chat_msg.rpc_id(pid, _shown_name(id), t, id)
+		if pid == id or _players[pid].state.pos.distance_to(here) <= CHAT_RANGE:
+			chat_msg.rpc_id(pid, _shown_name(id), t, id)
+
+
+const CHAT_RANGE := 60.0
+
+
+func _whisper(id: int, name_part: String, msg: String) -> void:
+	var to := _find_player(name_part)
+	if to == -1:
+		sys_msg.rpc_id(id, "Jogador não encontrado: " + name_part)
+		return
+	chat_msg.rpc_id(to, "%s (sussurro)" % _shown_name(id), msg, -1)
+	chat_msg.rpc_id(id, "para %s (sussurro)" % _players[to].display_name, msg, -1)
 
 
 @rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
@@ -1290,10 +1358,9 @@ func _admin_command(id: int, cmd: String, args: Array) -> bool:
 		"anunciar", "say":
 			if args.is_empty():
 				return true
-			var text := "[ANÚNCIO] " + " ".join(args)
+			var text := " ".join(args).left(200)
 			for pid in _players:
-				sys_msg.rpc_id(pid, text)
-				notice.rpc_id(pid, text)
+				announce.rpc_id(pid, text)
 		_:
 			return false
 	return true
@@ -1770,10 +1837,10 @@ func logout_state(seconds: float) -> void:
 		return
 	if seconds > 0.0:
 		_logout_deadline = Time.get_ticks_msec() + int(seconds * 1000.0)
-		_hud.add_chat("Sistema", "Saindo em %d s... (mova-se para cancelar)" % int(ceilf(seconds)))
+		_hud.show_toast("Saindo em %d s... (mova-se para cancelar)" % int(ceilf(seconds)))
 	elif seconds < 0.0:
 		_logout_deadline = 0
-		_hud.add_chat("Sistema", "Saída cancelada.")
+		_hud.show_toast("Saída cancelada.")
 
 
 func _server_tick() -> void:
@@ -1902,7 +1969,17 @@ func _refresh_preview_model() -> void:
 		old.queue_free()
 	var holder := Node3D.new()
 	holder.name = "Model"
-	holder.add_child(av._body.duplicate())
+	var body_copy := av._body.duplicate() as Node3D
+	holder.add_child(body_copy)
+	var src := av.anim_player()
+	if src != null:   # animador próprio do preview: só Idle, independente do jogador
+		var ap := AnimationPlayer.new()
+		ap.name = "PreviewAnim"
+		holder.add_child(ap)
+		for lib_name in src.get_animation_library_list():
+			ap.add_animation_library(lib_name, src.get_animation_library(lib_name))
+		ap.root_node = ap.get_path_to(body_copy)
+		ap.set_meta("idle", av.idle_clip())
 	_prig.add_child(holder)
 	if _inv_tab != null:
 		_inv_tab._rebuild_preview.call_deferred()
@@ -2073,7 +2150,27 @@ func feed_xp(skill_id: String, xp: float, level: int, progress: float) -> void:
 func sys_msg(text: String) -> void:
 	if is_server or _hud == null:
 		return
-	_hud.add_chat("Sistema", text)
+	_hud.show_toast(text)
+
+
+# Anúncio do GM: banner no topo da tela (logo abaixo do FPS) e registro na aba Sistema.
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func announce(text: String) -> void:
+	if is_server or _hud == null:
+		return
+	_hud.show_announcement(text)
+	_hud.add_chat("Sistema", "[ANÚNCIO] " + text, false)
+
+
+# Efeito visual de outro jogador (subiu de nível / de skill) para quem está por perto.
+@rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
+func fx_event(peer_id: int, kind: String) -> void:
+	if is_server:
+		return
+	var vfx := get_node_or_null("/root/Vfx")
+	var av: Node3D = _avatars.get(peer_id)
+	if vfx != null and av != null:
+		vfx.call("attach", kind, av)
 
 
 @rpc("authority", "call_remote", "reliable", Const.CH_RELIABLE)
@@ -2083,7 +2180,7 @@ func notice(text: String) -> void:
 	_notice_text = text
 	_notice_until = Time.get_ticks_msec() + 3000
 	if _hud != null:
-		_hud.add_chat("Sistema", text)
+		_hud.show_toast(text)
 	_update_hud()
 
 
@@ -2277,7 +2374,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif dbl:
 				_auto = {"kind": "bag", "id": bag, "stop": LootBags.RANGE - 0.6}
 			else:
-				_hud.add_chat("Sistema", "Chegue mais perto da bolsa.")
+				_hud.show_toast("Chegue mais perto da bolsa.")
 			return
 		if _hover_key != NO_NODE and _hover_ok:
 			gather_at.rpc_id(1, _hover_key)
@@ -2886,7 +2983,7 @@ func _save_player(id: int) -> void:
 		d["q"] = float(e.get("quality", -1.0))
 		eq.append(d)
 	PlayerStore.save_data(p.display_name, {
-		"v": 1, "name": p.display_name, "token": p.token, "gm": p.gm, "saved_at": Time.get_unix_time_from_system(),
+		"v": 1, "name": p.display_name, "token": p.token, "gm": p.gm, "play": p.play_base + float(Time.get_ticks_msec() - p.join_ms) / 1000.0, "saved_at": Time.get_unix_time_from_system(),
 		"prog": p.progress_data.to_dict(), "items": items, "eq": eq, "bar": bar, "hb": hb,
 		"quests": _quests.get(id, {"active": {}, "done": {}, "tracked": []}),
 		"pos": [p.state.pos.x, p.state.pos.z],
@@ -3011,7 +3108,7 @@ func _npc_under_mouse(mouse: Vector2) -> Npc:
 
 func _npc_interact(npc: Npc) -> void:
 	if npc.global_position.distance_to(_local.pos) > NPC_RANGE + 1.0:
-		_hud.add_chat("Sistema", "Chegue mais perto de %s." % npc.data.person_name())
+		_hud.show_toast("Chegue mais perto de %s." % npc.data.person_name())
 		return
 	npc_open.rpc_id(1, npc.data.id)
 
@@ -3253,7 +3350,7 @@ func craft_hand(recipe_id: String, qty: int, station: String) -> void:
 		var grants := r.get_xp_grants()
 		for sk in grants:
 			var lv := pr.add_skill_xp(str(sk), float(grants[sk]))
-			feed_xp.rpc_id(id, str(sk), float(grants[sk]), pr.skill_level(str(sk)), pr.skill_progress(str(sk)))
+			_feed_xp(id, pr, str(sk), float(grants[sk]))
 			if lv > 0:
 				log_msg.rpc_id(id, "%s subiu para o nível %d!" % [PerkDb.skill_name(str(sk)), lv])
 		p.prog_dirty = true
@@ -3439,7 +3536,22 @@ func admin_do(op: String, args: Array) -> void:
 			var rows: Array = []
 			for pid in _players:
 				var o: ServerPlayer = _players[pid]
-				rows.append([pid, str(o.display_name), o.state.pos.x, o.state.pos.z, o.hp, o.invisible])
+				var sess := float(Time.get_ticks_msec() - o.join_ms) / 1000.0
+				var ping := -1
+				var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+				if enet != null:
+					var pp := enet.get_peer(pid)
+					if pp != null:
+						ping = int(pp.get_statistic(ENetPacketPeer.PEER_ROUND_TRIP_TIME))
+				var top := ""
+				var top_lv := 0
+				for sk in o.progress_data.skills:
+					var l: int = o.progress_data.skill_level(sk)
+					if l > top_lv:
+						top_lv = l
+						top = "%s %d" % [PerkDb.skill_name(sk), l]
+				rows.append([pid, str(o.display_name), o.state.pos.x, o.state.pos.z, o.hp, o.invisible,
+					o.progress_data.level, sess, o.play_base + sess, ping, top, o.gm])
 			admin_players.rpc_id(id, rows)
 
 
@@ -3996,7 +4108,7 @@ func _grant_ability_xp(id: int, p: ServerPlayer, tool: ToolData, mob: MobSim, hi
 	if not hit:
 		xp *= MISS_XP_MULT
 	var lv := pr.add_skill_xp(skill, xp)
-	feed_xp.rpc_id(id, skill, xp, pr.skill_level(skill), pr.skill_progress(skill))
+	_feed_xp(id, pr, skill, xp)
 	if lv > 0:
 		log_msg.rpc_id(id, "%s subiu para o nível %d!" % [PerkDb.skill_name(skill), lv])
 		_send_progress(id)
@@ -4016,7 +4128,7 @@ func _grant_combat_xp(id: int, p: ServerPlayer, tool: ToolData, mob: MobSim, hit
 	if not hit:
 		xp *= MISS_XP_MULT
 	var lv := pr.add_skill_xp(skill, xp)
-	feed_xp.rpc_id(id, skill, xp, pr.skill_level(skill), pr.skill_progress(skill))
+	_feed_xp(id, pr, skill, xp)
 	if lv > 0:
 		log_msg.rpc_id(id, "%s subiu para o nível %d!" % [PerkDb.skill_name(skill), lv])
 		_send_progress(id)

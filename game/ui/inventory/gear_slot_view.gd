@@ -193,7 +193,9 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 		return false
 	var dropped = data.get("item")
 	if dropped is ToolData:
-		return (dropped as ToolData).is_weapon() and (slot_name == EquipmentComponent.WEAPON_SLOT or slot_name == EquipmentComponent.OFF_SLOT)
+		if not (dropped as ToolData).is_weapon():
+			return slot_name == EquipmentComponent.WEAPON_SLOT
+		return slot_name == EquipmentComponent.WEAPON_SLOT or slot_name == EquipmentComponent.OFF_SLOT
 	return dropped is GearData and (dropped as GearData).gear_slot == EquipmentComponent.slot_type(slot_name)
 
 

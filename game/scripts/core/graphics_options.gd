@@ -138,6 +138,10 @@ static func apply(tree: SceneTree) -> void:
 		win.position = DisplayServer.screen_get_position(win.current_screen) + (screen - res) / 2
 	DisplayServer.window_set_vsync_mode([DisplayServer.VSYNC_DISABLED, DisplayServer.VSYNC_ENABLED, DisplayServer.VSYNC_ADAPTIVE][clampi(int(v.vsync), 0, 2)])
 	Engine.max_fps = int(FPS_CAPS[clampi(int(v.fps_cap), 0, FPS_CAPS.size() - 1)])
+	win.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	win.content_scale_size = Vector2i(1920, 1080)
+	win.min_size = Vector2i(960, 540)
 	win.content_scale_factor = float(v.ui_scale)
 	# ---- imagem
 	var scale := float(v.render_scale)

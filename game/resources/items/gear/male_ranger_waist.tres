@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="GearData" format=3]
+[gd_resource type="Resource" script_class="GearData" format=3 uid="uid://c172j27jrdvgd"]
 
-[ext_resource type="Script" path="res://core/items/gear_data.gd" id="1_wwbwv"]
+[ext_resource type="Script" uid="uid://5fuxd5bs24ur" path="res://core/items/gear_data.gd" id="1_wwbwv"]
+[ext_resource type="PackedScene" uid="uid://c3gi4wlqwh65x" path="res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf" id="2_wwbwv"]
 
 [resource]
 script = ExtResource("1_wwbwv")
 gear_slot = "waist"
 defense = 0.5
+visual_scene = ExtResource("2_wwbwv")
 visual_parts = PackedStringArray("Male_Ranger_Body_Belt_1", "Male_Ranger_Body_Belt_2")
 hide_base_parts = PackedStringArray()
 id = "male_ranger_waist"

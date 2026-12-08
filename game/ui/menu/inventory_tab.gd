@@ -418,9 +418,13 @@ func _freeze_player(ap: AnimationPlayer) -> void:
 		ap.set("driven", false)
 	ap.set_physics_process(false)
 	ap.set_process(true)
-	ap.process_callback = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
-	var idle := ""
+	ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+	var idle := String(ap.get_meta("idle", ""))
+	if idle != "" and not ap.has_animation(idle):
+		idle = ""
 	for clip in ap.get_animation_list():
+		if idle != "":
+			break
 		if clip == "Idle" or clip.ends_with("/Idle"):
 			idle = clip
 			break

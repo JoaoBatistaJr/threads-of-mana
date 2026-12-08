@@ -1,0 +1,898 @@
+# Relatório de visuais
+Itens: 189 · modelos: 612 · texturas/ícones: 370
+
+## Pastas de assets (arquivos de modelo / textura)
+- `res://assets/animations/human/ual1/Unreal-Godot` — 2 modelos, 0 texturas
+- `res://assets/animations/human/ual2/Female Mannequin/Unity` — 1 modelos, 0 texturas
+- `res://assets/animations/human/ual2/Female Mannequin/Unreal-Godot` — 1 modelos, 0 texturas
+- `res://assets/animations/human/ual2/Unreal-Godot` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/dwarf_basic/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/dwarf_basic/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/dwarf_melee/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/dwarf_melee/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_archer/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_archer/Models/Props` — 4 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_archer/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_basic/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_basic/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_crafting/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario` — 10 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools` — 10 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_crafting/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_melee/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons` — 6 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_melee/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_soldier/Models` — 3 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons` — 4 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_soldier/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models` — 4 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells` — 8 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Textures` — 0 modelos, 1 texturas
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Textures/Spells` — 0 modelos, 13 texturas
+- `res://assets/animations/kevin_iglesis/human_throwing/Models` — 2 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/Props` — 5 modelos, 0 texturas
+- `res://assets/animations/kevin_iglesis/human_throwing/Textures` — 0 modelos, 1 texturas
+- `res://assets/characters/Base Characters/Godot - UE` — 2 modelos, 14 texturas
+- `res://assets/characters/Base Characters/Unity` — 2 modelos, 0 texturas
+- `res://assets/characters/Base Characters/textures` — 0 modelos, 14 texturas
+- `res://assets/characters/Base Characters/textures/Normals Unity - Godot` — 0 modelos, 5 texturas
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)` — 8 modelos, 0 texturas
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)` — 8 modelos, 0 texturas
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)` — 8 modelos, 4 texturas
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)` — 8 modelos, 0 texturas
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)` — 8 modelos, 4 texturas
+- `res://assets/characters/Hairstyles/textures` — 0 modelos, 4 texturas
+- `res://assets/characters/Hairstyles/textures/Normals Unity - Godot` — 0 modelos, 2 texturas
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts` — 20 modelos, 0 texturas
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Outfits` — 4 modelos, 0 texturas
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts` — 20 modelos, 12 texturas
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits` — 4 modelos, 12 texturas
+- `res://assets/characters/outfits/Textures/Base` — 0 modelos, 6 texturas
+- `res://assets/characters/outfits/Textures/Peasant` — 0 modelos, 4 texturas
+- `res://assets/characters/outfits/Textures/Peasant/Normals-UnrealEngine` — 0 modelos, 1 texturas
+- `res://assets/characters/outfits/Textures/Ranger` — 0 modelos, 4 texturas
+- `res://assets/characters/outfits/Textures/Ranger/Base Chars` — 0 modelos, 6 texturas
+- `res://assets/characters/outfits/Textures/Ranger/Normals-UnrealEngine` — 0 modelos, 1 texturas
+- `res://assets/monsters/GLB (Godot-Unreal)` — 2 modelos, 8 texturas
+- `res://assets/monsters/Textures` — 0 modelos, 12 texturas
+- `res://assets/monsters/Textures/Unreal Normals` — 0 modelos, 2 texturas
+- `res://assets/nature/Textures` — 0 modelos, 20 texturas
+- `res://assets/nature/glTF` — 68 modelos, 20 texturas
+- `res://assets/props/fantasy/Textures` — 0 modelos, 13 texturas
+- `res://assets/props/fantasy/Textures/Normals-UnrealEngine` — 0 modelos, 4 texturas
+- `res://assets/props/fantasy/glTF` — 94 modelos, 13 texturas
+- `res://assets/props/medieval/Textures` — 0 modelos, 26 texturas
+- `res://assets/props/medieval/Textures/Normals Godot-Unity` — 0 modelos, 6 texturas
+- `res://assets/props/medieval/glTF` — 176 modelos, 22 texturas
+- `res://assets/props/rpg_items/FBX` — 106 modelos, 0 texturas
+- `res://assets/props/rpg_items/Icons` — 0 modelos, 107 texturas
+- `res://assets/ui` — 0 modelos, 2 texturas
+
+## Ferramentas/armas sem modelo na mão (held_scene)
+- `enxada_aco` (hoe) → nada encontrado em assets
+- `enxada_bronze` (hoe) → nada encontrado em assets
+- `enxada_ferro` (hoe) → nada encontrado em assets
+- `enxada_ouro` (hoe) → nada encontrado em assets
+- `enxada_pedra` (hoe) → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `enxada` (hoe) → nada encontrado em assets
+- `enxada_prata` (hoe) → nada encontrado em assets
+- `foice_aco` (sickle) → nada encontrado em assets
+- `foice_bronze` (sickle) → nada encontrado em assets
+- `foice_ferro` (sickle) → nada encontrado em assets
+- `foice_ouro` (sickle) → nada encontrado em assets
+- `foice_pedra` (sickle) → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `foice_prata` (sickle) → nada encontrado em assets
+- `lanca_madeira` (weapon) → nada encontrado em assets
+- `` (other) → (sem termo conhecido)
+- `pa_aco` (shovel) → nada encontrado em assets
+- `pa_bronze` (shovel) → nada encontrado em assets
+- `pa_ferro` (shovel) → nada encontrado em assets
+- `pa_ouro` (shovel) → nada encontrado em assets
+- `pa_pedra` (shovel) → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `pa` (shovel) → nada encontrado em assets
+- `pa_prata` (shovel) → nada encontrado em assets
+- `picareta_aco` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_bronze` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_ferro` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_ouro` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_pedra` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf
+- `picareta` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_prata` (pickaxe) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `pistola_basica` (weapon) → (sem termo conhecido)
+- `rifle_energia` (weapon) → (sem termo conhecido)
+- `serra_aco` (other) → nada encontrado em assets
+- `serra_ferro` (other) → nada encontrado em assets
+- `serra_ouro` (other) → nada encontrado em assets
+- `serra_prata` (other) → nada encontrado em assets
+- `foice` (sickle) → nada encontrado em assets
+- `vara_pesca` (other) → (sem termo conhecido)
+
+## Equipamentos sem visual no corpo (visual_scene)
+- `anel_bronze` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `anel_cobre` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `anel_cristal` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `anel_ferro` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `anel_ouro` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `anel_prata` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `anel_rubi` (ring) → animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx, props/rpg_items/FBX/Ring1.fbx, props/rpg_items/FBX/Ring2.fbx, props/rpg_items/FBX/Ring3.fbx, props/rpg_items/FBX/Ring4.fbx
+- `armadura_couro` (chest) → props/rpg_items/FBX/Armor_Black.fbx, props/rpg_items/FBX/Armor_Golden.fbx, props/rpg_items/FBX/Armor_Leather.fbx, props/rpg_items/FBX/Armor_Metal.fbx, props/rpg_items/FBX/Armor_Metal2.fbx
+- `luvas_couro` (hands) → props/rpg_items/FBX/Armor_Leather.fbx, props/rpg_items/FBX/Glove.fbx, props/rpg_items/Icons/Armor_Leather.png, props/rpg_items/Icons/Glove.png
+- `male_peasant_chest` (chest) → (sem termo conhecido)
+- `male_peasant_chest_bronze` (chest) → (sem termo conhecido)
+- `male_peasant_chest_ferro` (chest) → (sem termo conhecido)
+- `male_peasant_chest_ouro` (chest) → (sem termo conhecido)
+- `male_peasant_chest_prata` (chest) → (sem termo conhecido)
+- `male_peasant_feet` (feet) → (sem termo conhecido)
+- `male_peasant_feet_bronze` (feet) → (sem termo conhecido)
+- `male_peasant_feet_ferro` (feet) → (sem termo conhecido)
+- `male_peasant_feet_ouro` (feet) → (sem termo conhecido)
+- `male_peasant_feet_prata` (feet) → (sem termo conhecido)
+- `male_peasant_legs` (legs) → (sem termo conhecido)
+- `male_peasant_legs_bronze` (legs) → (sem termo conhecido)
+- `male_peasant_legs_ferro` (legs) → (sem termo conhecido)
+- `male_peasant_legs_ouro` (legs) → (sem termo conhecido)
+- `male_peasant_legs_prata` (legs) → (sem termo conhecido)
+- `male_ranger_bracelet` (hands) → (sem termo conhecido)
+- `male_ranger_chest` (chest) → (sem termo conhecido)
+- `male_ranger_chest_bronze` (chest) → (sem termo conhecido)
+- `male_ranger_chest_ferro` (chest) → (sem termo conhecido)
+- `male_ranger_chest_ouro` (chest) → (sem termo conhecido)
+- `male_ranger_chest_prata` (chest) → (sem termo conhecido)
+- `male_ranger_feet` (feet) → (sem termo conhecido)
+- `male_ranger_feet_bronze` (feet) → (sem termo conhecido)
+- `male_ranger_feet_ferro` (feet) → (sem termo conhecido)
+- `male_ranger_feet_ouro` (feet) → (sem termo conhecido)
+- `male_ranger_feet_prata` (feet) → (sem termo conhecido)
+- `male_ranger_head` (head) → (sem termo conhecido)
+- `male_ranger_head_bronze` (head) → (sem termo conhecido)
+- `male_ranger_head_ferro` (head) → (sem termo conhecido)
+- `male_ranger_head_ouro` (head) → (sem termo conhecido)
+- `male_ranger_head_prata` (head) → (sem termo conhecido)
+- `male_ranger_legs` (legs) → (sem termo conhecido)
+- `male_ranger_legs_bronze` (legs) → (sem termo conhecido)
+- `male_ranger_legs_ferro` (legs) → (sem termo conhecido)
+- `male_ranger_legs_ouro` (legs) → (sem termo conhecido)
+- `male_ranger_legs_prata` (legs) → (sem termo conhecido)
+- `male_ranger_waist` (waist) → (sem termo conhecido)
+- `male_ranger_waist_bronze` (waist) → (sem termo conhecido)
+- `male_ranger_waist_ferro` (waist) → (sem termo conhecido)
+- `male_ranger_waist_ouro` (waist) → (sem termo conhecido)
+- `male_ranger_waist_prata` (waist) → (sem termo conhecido)
+
+## Itens sem ícone
+- `bandagem` [consumables] → nada encontrado em assets
+- `fruta` [consumables] → props/fantasy/glTF/Barrel_Apples.gltf, props/fantasy/glTF/FarmCrate_Apple.gltf
+- `male_peasant_chest` [gear] → (sem termo conhecido)
+- `male_peasant_chest_bronze` [gear] → (sem termo conhecido)
+- `male_peasant_chest_ferro` [gear] → (sem termo conhecido)
+- `male_peasant_chest_ouro` [gear] → (sem termo conhecido)
+- `male_peasant_chest_prata` [gear] → (sem termo conhecido)
+- `male_peasant_feet` [gear] → (sem termo conhecido)
+- `male_peasant_feet_bronze` [gear] → (sem termo conhecido)
+- `male_peasant_feet_ferro` [gear] → (sem termo conhecido)
+- `male_peasant_feet_ouro` [gear] → (sem termo conhecido)
+- `male_peasant_feet_prata` [gear] → (sem termo conhecido)
+- `male_peasant_legs` [gear] → (sem termo conhecido)
+- `male_peasant_legs_bronze` [gear] → (sem termo conhecido)
+- `male_peasant_legs_ferro` [gear] → (sem termo conhecido)
+- `male_peasant_legs_ouro` [gear] → (sem termo conhecido)
+- `male_peasant_legs_prata` [gear] → (sem termo conhecido)
+- `male_ranger_bracelet` [gear] → (sem termo conhecido)
+- `male_ranger_chest` [gear] → (sem termo conhecido)
+- `male_ranger_chest_bronze` [gear] → (sem termo conhecido)
+- `male_ranger_chest_ferro` [gear] → (sem termo conhecido)
+- `male_ranger_chest_ouro` [gear] → (sem termo conhecido)
+- `male_ranger_chest_prata` [gear] → (sem termo conhecido)
+- `male_ranger_feet` [gear] → (sem termo conhecido)
+- `male_ranger_feet_bronze` [gear] → (sem termo conhecido)
+- `male_ranger_feet_ferro` [gear] → (sem termo conhecido)
+- `male_ranger_feet_ouro` [gear] → (sem termo conhecido)
+- `male_ranger_feet_prata` [gear] → (sem termo conhecido)
+- `male_ranger_head` [gear] → (sem termo conhecido)
+- `male_ranger_head_bronze` [gear] → (sem termo conhecido)
+- `male_ranger_head_ferro` [gear] → (sem termo conhecido)
+- `male_ranger_head_ouro` [gear] → (sem termo conhecido)
+- `male_ranger_head_prata` [gear] → (sem termo conhecido)
+- `male_ranger_legs` [gear] → (sem termo conhecido)
+- `male_ranger_legs_bronze` [gear] → (sem termo conhecido)
+- `male_ranger_legs_ferro` [gear] → (sem termo conhecido)
+- `male_ranger_legs_ouro` [gear] → (sem termo conhecido)
+- `male_ranger_legs_prata` [gear] → (sem termo conhecido)
+- `male_ranger_waist` [gear] → (sem termo conhecido)
+- `male_ranger_waist_bronze` [gear] → (sem termo conhecido)
+- `male_ranger_waist_ferro` [gear] → (sem termo conhecido)
+- `male_ranger_waist_ouro` [gear] → (sem termo conhecido)
+- `male_ranger_waist_prata` [gear] → (sem termo conhecido)
+- `arbusto` [materials] → (sem termo conhecido)
+- `areia` [materials] → nada encontrado em assets
+- `argila` [materials] → (sem termo conhecido)
+- `cabo` [materials] → (sem termo conhecido)
+- `carne_crua` [materials] → props/rpg_items/FBX/ChickenLeg.fbx, props/rpg_items/Icons/ChickenLeg.png
+- `carvao` [materials] → nada encontrado em assets
+- `circuito` [materials] → nada encontrado em assets
+- `cogumelo` [materials] → (sem termo conhecido)
+- `corda` [materials] → props/fantasy/glTF/Rope_1.gltf, props/fantasy/glTF/Rope_2.gltf, props/fantasy/glTF/Rope_3.gltf
+- `couro` [materials] → props/rpg_items/FBX/Armor_Leather.fbx, props/rpg_items/Icons/Armor_Leather.png
+- `erva` [materials] → nature/glTF/Plant_1.gltf, nature/glTF/Plant_1_Big.gltf, nature/glTF/Plant_7.gltf, nature/glTF/Plant_7_Big.gltf
+- `fibra` [materials] → nada encontrado em assets
+- `fibra` [materials] → nada encontrado em assets
+- `fruta` [materials] → props/fantasy/glTF/Barrel_Apples.gltf, props/fantasy/glTF/FarmCrate_Apple.gltf
+- `galho` [materials] → nada encontrado em assets
+- `grama` [materials] → (sem termo conhecido)
+- `graveto` [materials] → props/fantasy/glTF/CandleStick.gltf, props/fantasy/glTF/CandleStick_Stand.gltf, props/fantasy/glTF/CandleStick_Triple.gltf
+- `lamina_ferro` [materials] → (sem termo conhecido)
+- `lingote_aco` [materials] → props/rpg_items/FBX/Chest_Ingots.fbx, props/rpg_items/FBX/Gold_Ingots.fbx, props/rpg_items/Icons/Chest_Ingots.png, props/rpg_items/Icons/Gold_Ingots.png
+- `lingote_bronze` [materials] → props/rpg_items/FBX/Chest_Ingots.fbx, props/rpg_items/FBX/Gold_Ingots.fbx, props/rpg_items/Icons/Chest_Ingots.png, props/rpg_items/Icons/Gold_Ingots.png
+- `lingote_cobre` [materials] → props/rpg_items/FBX/Chest_Ingots.fbx, props/rpg_items/FBX/Gold_Ingots.fbx, props/rpg_items/Icons/Chest_Ingots.png, props/rpg_items/Icons/Gold_Ingots.png
+- `lingote_estanho` [materials] → props/rpg_items/FBX/Chest_Ingots.fbx, props/rpg_items/FBX/Gold_Ingots.fbx, props/rpg_items/Icons/Chest_Ingots.png, props/rpg_items/Icons/Gold_Ingots.png
+- `lingote_ferro` [materials] → props/rpg_items/FBX/Chest_Ingots.fbx, props/rpg_items/FBX/Gold_Ingots.fbx, props/rpg_items/Icons/Chest_Ingots.png, props/rpg_items/Icons/Gold_Ingots.png
+- `lingote_prata` [materials] → props/rpg_items/FBX/Chest_Ingots.fbx, props/rpg_items/FBX/Gold_Ingots.fbx, props/rpg_items/Icons/Chest_Ingots.png, props/rpg_items/Icons/Gold_Ingots.png
+- `muda` [materials] → (sem termo conhecido)
+- `muda` [materials] → (sem termo conhecido)
+- `pederneira` [materials] → (sem termo conhecido)
+- `pedra` [materials] → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `pele` [materials] → props/fantasy/Textures/Normals-UnrealEngine/T_Trim_Furniture_Normal.png, props/fantasy/Textures/T_Trim_Furniture_BaseColor.png, props/fantasy/Textures/T_Trim_Furniture_Normal.png, props/fantasy/Textures/T_Trim_Furniture_ORM.png, props/fantasy/glTF/T_Trim_Furniture_BaseColor.png
+- `pena` [materials] → nada encontrado em assets
+- `pepita_cobre` [materials] → nada encontrado em assets
+- `pepita` [materials] → nada encontrado em assets
+- `pepita_estanho` [materials] → nada encontrado em assets
+- `pepita_ferro` [materials] → nada encontrado em assets
+- `pepita_prata` [materials] → nada encontrado em assets
+- `placa_bronze` [materials] → (sem termo conhecido)
+- `placa_ferro` [materials] → (sem termo conhecido)
+- `placa_ouro` [materials] → (sem termo conhecido)
+- `placa_prata` [materials] → (sem termo conhecido)
+- `resina` [materials] → (sem termo conhecido)
+- `sementes` [materials] → nada encontrado em assets
+- `tabua` [materials] → nada encontrado em assets
+- `tecido` [materials] → props/fantasy/glTF/Banner_1_Cloth.gltf, props/fantasy/glTF/Banner_2_Cloth.gltf, props/fantasy/Textures/Normals-UnrealEngine/T_Trim_Cloth_Normal.png, props/fantasy/Textures/T_Trim_Cloth_BaseColor.png, props/fantasy/Textures/T_Trim_Cloth_Normal.png
+- `tronco` [materials] → props/fantasy/glTF/Anvil_Log.gltf, props/fantasy/glTF/Bucket_Wooden_1.gltf, props/fantasy/glTF/Chest_Wood.gltf, props/fantasy/glTF/Crate_Wooden.gltf, props/fantasy/glTF/Shield_Wooden.gltf
+- `enxada_aco` [tools] → nada encontrado em assets
+- `enxada_bronze` [tools] → nada encontrado em assets
+- `enxada_ferro` [tools] → nada encontrado em assets
+- `enxada_ouro` [tools] → nada encontrado em assets
+- `enxada_pedra` [tools] → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `enxada` [materials] → nada encontrado em assets
+- `enxada_prata` [tools] → nada encontrado em assets
+- `faca_pedra` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Knife.fbx, animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, animations/kevin_iglesis/human_throwing/Models/Props/Human_Knife.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf
+- `foice_aco` [tools] → nada encontrado em assets
+- `foice_bronze` [tools] → nada encontrado em assets
+- `foice_ferro` [tools] → nada encontrado em assets
+- `foice_ouro` [tools] → nada encontrado em assets
+- `foice_pedra` [tools] → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `foice_prata` [tools] → nada encontrado em assets
+- `lanca_madeira` [tools] → nada encontrado em assets
+- `machado` [materials] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Axe.fbx, animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, animations/kevin_iglesis/human_throwing/Models/Props/Human_ThrowingAxe.fbx, props/fantasy/glTF/Axe_Bronze.gltf, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `` [materials] → (sem termo conhecido)
+- `pa_aco` [tools] → nada encontrado em assets
+- `pa_bronze` [tools] → nada encontrado em assets
+- `pa_ferro` [tools] → nada encontrado em assets
+- `pa_ouro` [tools] → nada encontrado em assets
+- `pa_pedra` [tools] → animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf, nature/glTF/RockPath_Round_Thin.gltf
+- `pa` [materials] → nada encontrado em assets
+- `pa_prata` [tools] → nada encontrado em assets
+- `picareta_aco` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_bronze` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_ferro` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_ouro` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_pedra` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx, nature/glTF/RockPath_Round_Small_1.gltf, nature/glTF/RockPath_Round_Small_2.gltf, nature/glTF/RockPath_Round_Small_3.gltf
+- `picareta` [materials] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `picareta_prata` [tools] → animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx, props/fantasy/glTF/Pickaxe_Bronze.gltf
+- `pistola_basica` [tools] → (sem termo conhecido)
+- `rifle_energia` [tools] → (sem termo conhecido)
+- `serra_aco` [tools] → nada encontrado em assets
+- `serra_ferro` [tools] → nada encontrado em assets
+- `serra_ouro` [tools] → nada encontrado em assets
+- `serra_prata` [tools] → nada encontrado em assets
+- `foice` [materials] → nada encontrado em assets
+- `tocha` [tools] → (sem termo conhecido)
+- `vara_pesca` [tools] → (sem termo conhecido)
+
+## Modelos de assets que nenhum item usa
+- `res://assets/animations/human/ual1/Unreal-Godot/UAL1_Standard.glb`
+- `res://assets/animations/human/ual1/Unreal-Godot/UAL1_Standard_RM.glb`
+- `res://assets/animations/human/ual2/Female Mannequin/Unity/Mannequin_F.fbx`
+- `res://assets/animations/human/ual2/Female Mannequin/Unreal-Godot/Mannequin_F.glb`
+- `res://assets/animations/human/ual2/Unreal-Godot/UAL2_Standard.glb`
+- `res://assets/animations/human/ual2/Unreal-Godot/UAL2_Standard_RM.glb`
+- `res://assets/animations/kevin_iglesis/dwarf_basic/Models/DwarfF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/dwarf_basic/Models/DwarfM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/dwarf_melee/Models/DwarfF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/dwarf_melee/Models/DwarfM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_archer/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_archer/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_Arrow.fbx`
+- `res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_Bow.fbx`
+- `res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_BycocketHat.fbx`
+- `res://assets/animations/kevin_iglesis/human_archer/Models/Props/HumanArcher_Quiver.fbx`
+- `res://assets/animations/kevin_iglesis/human_basic/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_basic/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_AnimalSkin.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Anvil.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_BerryBushes.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_BuildingCamp.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_FallenTree.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Farm.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_GoldOre.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_ResourceCamp.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Table.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Scenario/Human_Tree.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Axe.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Basket.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Bucket.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_FishingPole.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Hammer.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Knife.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Pickaxe.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Plow.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_Sword.fbx`
+- `res://assets/animations/kevin_iglesis/human_crafting/Models/Tools/Human_WateringCan.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Dagger.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Greatsword.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Polearm.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Shield.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Sword.fbx`
+- `res://assets/animations/kevin_iglesis/human_melee/Models/Weapons/Human_Warhammer.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/Human_SoldierHelmet.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_AssaultRifle.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_Bazooka.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_Gun.fbx`
+- `res://assets/animations/kevin_iglesis/human_soldier/Models/Weapons/Human_Rifle.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Human_MageBook.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Human_MageHat.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Ice.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Lightning_Ground.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Lightning_Strike.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shield.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shockwave_Cone.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shockwave_Ground.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Shockwave_Sphere.fbx`
+- `res://assets/animations/kevin_iglesis/human_spellcasting/Models/Spells/Human_Spell_Spark.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/HumanF_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/HumanM_Model.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_Baseball.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_BigRock.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_Javelin.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_Knife.fbx`
+- `res://assets/animations/kevin_iglesis/human_throwing/Models/Props/Human_ThrowingAxe.fbx`
+- `res://assets/characters/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf`
+- `res://assets/characters/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf`
+- `res://assets/characters/Base Characters/Unity/Superhero_Female_FullBody.fbx`
+- `res://assets/characters/Base Characters/Unity/Superhero_Male_FullBody.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Eyebrows_Female.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Eyebrows_Regular.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Hair_Beard.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Hair_Buns.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Hair_Buzzed.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Hair_BuzzedFemale.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Hair_Long.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unity)/Hair_SimpleParted.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Eyebrows_Female.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Eyebrows_Regular.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Hair_Beard.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Hair_Buns.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Hair_Buzzed.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Hair_BuzzedFemale.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Hair_Long.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/FBX (Unreal Engine)/Hair_SimpleParted.fbx`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Eyebrows_Female.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Eyebrows_Regular.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Hair_Beard.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Hair_Buns.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Hair_Buzzed.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Hair_BuzzedFemale.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Hair_Long.gltf`
+- `res://assets/characters/Hairstyles/Origin at 0/glTF (Godot)/Hair_SimpleParted.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Eyebrows_Female.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Eyebrows_Regular.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Hair_Beard.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Hair_Buns.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Hair_Buzzed.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Hair_BuzzedFemale.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Hair_Long.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/FBX (Unity)/Hair_SimpleParted.fbx`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Female.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Regular.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Beard.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buns.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_BuzzedFemale.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.gltf`
+- `res://assets/characters/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.gltf`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Peasant_Arms.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Peasant_Body.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Peasant_Feet.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Peasant_Legs.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Ranger_Acc_Pauldrons.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Ranger_Arms.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Ranger_Body.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Ranger_Feet.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Ranger_Head_Hood.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Female_Ranger_Legs.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Peasant_Arms.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Peasant_Body.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Peasant_Feet.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Peasant_Legs.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Ranger_Acc_Pauldron.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Ranger_Arms.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Ranger_Body.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Ranger_Feet_Boots.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Ranger_Head_Hood.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Modular Parts/Male_Ranger_Legs.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Outfits/Female_Peasant.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Outfits/Female_Ranger.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Outfits/Male_Peasant.fbx`
+- `res://assets/characters/outfits/Exports/FBX (Unity)/Outfits/Male_Ranger.fbx`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Peasant_Arms.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Peasant_Body.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Peasant_Feet.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Peasant_Legs.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_Acc_Pauldrons.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_Arms.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_Body.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_Feet.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_Head_Hood.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Female_Ranger_Legs.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Arms.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Body.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Feet.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Legs.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Acc_Pauldron.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Arms.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Body.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Feet_Boots.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Head_Hood.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Legs.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Female_Peasant.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Female_Ranger.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Male_Peasant.gltf`
+- `res://assets/characters/outfits/Exports/glTF (Godot-Unreal)/Outfits/Male_Ranger.gltf`
+- `res://assets/monsters/GLB (Godot-Unreal)/Imp.glb`
+- `res://assets/monsters/GLB (Godot-Unreal)/Puglin.glb`
+- `res://assets/nature/glTF/Bush_Common.gltf`
+- `res://assets/nature/glTF/Bush_Common_Flowers.gltf`
+- `res://assets/nature/glTF/Clover_1.gltf`
+- `res://assets/nature/glTF/Clover_2.gltf`
+- `res://assets/nature/glTF/CommonTree_1.gltf`
+- `res://assets/nature/glTF/CommonTree_2.gltf`
+- `res://assets/nature/glTF/CommonTree_3.gltf`
+- `res://assets/nature/glTF/CommonTree_4.gltf`
+- `res://assets/nature/glTF/CommonTree_5.gltf`
+- `res://assets/nature/glTF/DeadTree_1.gltf`
+- `res://assets/nature/glTF/DeadTree_2.gltf`
+- `res://assets/nature/glTF/DeadTree_3.gltf`
+- `res://assets/nature/glTF/DeadTree_4.gltf`
+- `res://assets/nature/glTF/DeadTree_5.gltf`
+- `res://assets/nature/glTF/Fern_1.gltf`
+- `res://assets/nature/glTF/Flower_3_Group.gltf`
+- `res://assets/nature/glTF/Flower_3_Single.gltf`
+- `res://assets/nature/glTF/Flower_4_Group.gltf`
+- `res://assets/nature/glTF/Flower_4_Single.gltf`
+- `res://assets/nature/glTF/Grass_Common_Short.gltf`
+- `res://assets/nature/glTF/Grass_Common_Tall.gltf`
+- `res://assets/nature/glTF/Grass_Wispy_Short.gltf`
+- `res://assets/nature/glTF/Grass_Wispy_Tall.gltf`
+- `res://assets/nature/glTF/Mushroom_Common.gltf`
+- `res://assets/nature/glTF/Mushroom_Laetiporus.gltf`
+- `res://assets/nature/glTF/Pebble_Round_1.gltf`
+- `res://assets/nature/glTF/Pebble_Round_2.gltf`
+- `res://assets/nature/glTF/Pebble_Round_3.gltf`
+- `res://assets/nature/glTF/Pebble_Round_4.gltf`
+- `res://assets/nature/glTF/Pebble_Round_5.gltf`
+- `res://assets/nature/glTF/Pebble_Square_1.gltf`
+- `res://assets/nature/glTF/Pebble_Square_2.gltf`
+- `res://assets/nature/glTF/Pebble_Square_3.gltf`
+- `res://assets/nature/glTF/Pebble_Square_4.gltf`
+- `res://assets/nature/glTF/Pebble_Square_5.gltf`
+- `res://assets/nature/glTF/Pebble_Square_6.gltf`
+- `res://assets/nature/glTF/Petal_1.gltf`
+- `res://assets/nature/glTF/Petal_2.gltf`
+- `res://assets/nature/glTF/Petal_3.gltf`
+- `res://assets/nature/glTF/Petal_4.gltf`
+- `res://assets/nature/glTF/Petal_5.gltf`
+- `res://assets/nature/glTF/Pine_1.gltf`
+- `res://assets/nature/glTF/Pine_2.gltf`
+- `res://assets/nature/glTF/Pine_3.gltf`
+- `res://assets/nature/glTF/Pine_4.gltf`
+- `res://assets/nature/glTF/Pine_5.gltf`
+- `res://assets/nature/glTF/Plant_1.gltf`
+- `res://assets/nature/glTF/Plant_1_Big.gltf`
+- `res://assets/nature/glTF/Plant_7.gltf`
+- `res://assets/nature/glTF/Plant_7_Big.gltf`
+- `res://assets/nature/glTF/RockPath_Round_Small_1.gltf`
+- `res://assets/nature/glTF/RockPath_Round_Small_2.gltf`
+- `res://assets/nature/glTF/RockPath_Round_Small_3.gltf`
+- `res://assets/nature/glTF/RockPath_Round_Thin.gltf`
+- `res://assets/nature/glTF/RockPath_Round_Wide.gltf`
+- `res://assets/nature/glTF/RockPath_Square_Small_1.gltf`
+- `res://assets/nature/glTF/RockPath_Square_Small_2.gltf`
+- `res://assets/nature/glTF/RockPath_Square_Small_3.gltf`
+- `res://assets/nature/glTF/RockPath_Square_Thin.gltf`
+- `res://assets/nature/glTF/RockPath_Square_Wide.gltf`
+- `res://assets/nature/glTF/Rock_Medium_1.gltf`
+- `res://assets/nature/glTF/Rock_Medium_2.gltf`
+- `res://assets/nature/glTF/Rock_Medium_3.gltf`
+- `res://assets/nature/glTF/TwistedTree_1.gltf`
+- `res://assets/nature/glTF/TwistedTree_2.gltf`
+- `res://assets/nature/glTF/TwistedTree_3.gltf`
+- `res://assets/nature/glTF/TwistedTree_4.gltf`
+- `res://assets/nature/glTF/TwistedTree_5.gltf`
+- `res://assets/props/fantasy/glTF/Anvil.gltf`
+- `res://assets/props/fantasy/glTF/Anvil_Log.gltf`
+- `res://assets/props/fantasy/glTF/Axe_Bronze.gltf`
+- `res://assets/props/fantasy/glTF/Bag.gltf`
+- `res://assets/props/fantasy/glTF/Banner_1.gltf`
+- `res://assets/props/fantasy/glTF/Banner_1_Cloth.gltf`
+- `res://assets/props/fantasy/glTF/Banner_2.gltf`
+- `res://assets/props/fantasy/glTF/Banner_2_Cloth.gltf`
+- `res://assets/props/fantasy/glTF/Barrel.gltf`
+- `res://assets/props/fantasy/glTF/Barrel_Apples.gltf`
+- `res://assets/props/fantasy/glTF/Barrel_Holder.gltf`
+- `res://assets/props/fantasy/glTF/Bed_Twin1.gltf`
+- `res://assets/props/fantasy/glTF/Bed_Twin2.gltf`
+- `res://assets/props/fantasy/glTF/Bench.gltf`
+- `res://assets/props/fantasy/glTF/BookGroup_Medium_1.gltf`
+- `res://assets/props/fantasy/glTF/BookGroup_Medium_2.gltf`
+- `res://assets/props/fantasy/glTF/BookGroup_Medium_3.gltf`
+- `res://assets/props/fantasy/glTF/BookGroup_Small_1.gltf`
+- `res://assets/props/fantasy/glTF/BookGroup_Small_2.gltf`
+- `res://assets/props/fantasy/glTF/BookGroup_Small_3.gltf`
+- `res://assets/props/fantasy/glTF/BookStand.gltf`
+- `res://assets/props/fantasy/glTF/Book_5.gltf`
+- `res://assets/props/fantasy/glTF/Book_7.gltf`
+- `res://assets/props/fantasy/glTF/Book_Simplified_Single.gltf`
+- `res://assets/props/fantasy/glTF/Book_Stack_1.gltf`
+- `res://assets/props/fantasy/glTF/Book_Stack_2.gltf`
+- `res://assets/props/fantasy/glTF/Bookcase_2.gltf`
+- `res://assets/props/fantasy/glTF/Bottle_1.gltf`
+- `res://assets/props/fantasy/glTF/Bucket_Metal.gltf`
+- `res://assets/props/fantasy/glTF/Bucket_Wooden_1.gltf`
+- `res://assets/props/fantasy/glTF/Cabinet.gltf`
+- `res://assets/props/fantasy/glTF/Cage_Small.gltf`
+- `res://assets/props/fantasy/glTF/CandleStick.gltf`
+- `res://assets/props/fantasy/glTF/CandleStick_Stand.gltf`
+- `res://assets/props/fantasy/glTF/CandleStick_Triple.gltf`
+- `res://assets/props/fantasy/glTF/Candle_1.gltf`
+- `res://assets/props/fantasy/glTF/Candle_2.gltf`
+- `res://assets/props/fantasy/glTF/Carrot.gltf`
+- `res://assets/props/fantasy/glTF/Cauldron.gltf`
+- `res://assets/props/fantasy/glTF/Chain_Coil.gltf`
+- `res://assets/props/fantasy/glTF/Chair_1.gltf`
+- `res://assets/props/fantasy/glTF/Chalice.gltf`
+- `res://assets/props/fantasy/glTF/Chandelier.gltf`
+- `res://assets/props/fantasy/glTF/Chest_Wood.gltf`
+- `res://assets/props/fantasy/glTF/Coin.gltf`
+- `res://assets/props/fantasy/glTF/Coin_Pile.gltf`
+- `res://assets/props/fantasy/glTF/Coin_Pile_2.gltf`
+- `res://assets/props/fantasy/glTF/Crate_Metal.gltf`
+- `res://assets/props/fantasy/glTF/Crate_Wooden.gltf`
+- `res://assets/props/fantasy/glTF/Dummy.gltf`
+- `res://assets/props/fantasy/glTF/FarmCrate_Apple.gltf`
+- `res://assets/props/fantasy/glTF/FarmCrate_Carrot.gltf`
+- `res://assets/props/fantasy/glTF/FarmCrate_Empty.gltf`
+- `res://assets/props/fantasy/glTF/Key_Gold.gltf`
+- `res://assets/props/fantasy/glTF/Key_Metal.gltf`
+- `res://assets/props/fantasy/glTF/Lantern_Wall.gltf`
+- `res://assets/props/fantasy/glTF/Mug.gltf`
+- `res://assets/props/fantasy/glTF/Nightstand_Shelf.gltf`
+- `res://assets/props/fantasy/glTF/Peg_Rack.gltf`
+- `res://assets/props/fantasy/glTF/Pickaxe_Bronze.gltf`
+- `res://assets/props/fantasy/glTF/Pot_1.gltf`
+- `res://assets/props/fantasy/glTF/Pot_1_Lid.gltf`
+- `res://assets/props/fantasy/glTF/Potion_1.gltf`
+- `res://assets/props/fantasy/glTF/Potion_2.gltf`
+- `res://assets/props/fantasy/glTF/Potion_4.gltf`
+- `res://assets/props/fantasy/glTF/Pouch_Large.gltf`
+- `res://assets/props/fantasy/glTF/Rope_1.gltf`
+- `res://assets/props/fantasy/glTF/Rope_2.gltf`
+- `res://assets/props/fantasy/glTF/Rope_3.gltf`
+- `res://assets/props/fantasy/glTF/Scroll_1.gltf`
+- `res://assets/props/fantasy/glTF/Scroll_2.gltf`
+- `res://assets/props/fantasy/glTF/Shelf_Arch.gltf`
+- `res://assets/props/fantasy/glTF/Shelf_Simple.gltf`
+- `res://assets/props/fantasy/glTF/Shelf_Small_Bottles.gltf`
+- `res://assets/props/fantasy/glTF/Shield_Wooden.gltf`
+- `res://assets/props/fantasy/glTF/SmallBottle.gltf`
+- `res://assets/props/fantasy/glTF/SmallBottles_1.gltf`
+- `res://assets/props/fantasy/glTF/Stall_Cart_Empty.gltf`
+- `res://assets/props/fantasy/glTF/Stall_Empty.gltf`
+- `res://assets/props/fantasy/glTF/Stool.gltf`
+- `res://assets/props/fantasy/glTF/Sword_Bronze.gltf`
+- `res://assets/props/fantasy/glTF/Table_Fork.gltf`
+- `res://assets/props/fantasy/glTF/Table_Knife.gltf`
+- `res://assets/props/fantasy/glTF/Table_Large.gltf`
+- `res://assets/props/fantasy/glTF/Table_Plate.gltf`
+- `res://assets/props/fantasy/glTF/Table_Spoon.gltf`
+- `res://assets/props/fantasy/glTF/Torch_Metal.gltf`
+- `res://assets/props/fantasy/glTF/Vase_2.gltf`
+- `res://assets/props/fantasy/glTF/Vase_4.gltf`
+- `res://assets/props/fantasy/glTF/Vase_Rubble_Medium.gltf`
+- `res://assets/props/fantasy/glTF/WeaponStand.gltf`
+- `res://assets/props/fantasy/glTF/Whetstone.gltf`
+- `res://assets/props/fantasy/glTF/Workbench.gltf`
+- `res://assets/props/fantasy/glTF/Workbench_Drawers.gltf`
+- `res://assets/props/medieval/glTF/Balcony_Cross_Corner.gltf`
+- `res://assets/props/medieval/glTF/Balcony_Cross_Straight.gltf`
+- `res://assets/props/medieval/glTF/Balcony_Simple_Corner.gltf`
+- `res://assets/props/medieval/glTF/Balcony_Simple_Straight.gltf`
+- `res://assets/props/medieval/glTF/Corner_ExteriorWide_Brick.gltf`
+- `res://assets/props/medieval/glTF/Corner_ExteriorWide_Wood.gltf`
+- `res://assets/props/medieval/glTF/Corner_Exterior_Brick.gltf`
+- `res://assets/props/medieval/glTF/Corner_Exterior_TopDown.gltf`
+- `res://assets/props/medieval/glTF/Corner_Exterior_TopOnly.gltf`
+- `res://assets/props/medieval/glTF/Corner_Exterior_Wood.gltf`
+- `res://assets/props/medieval/glTF/Corner_Interior_Big.gltf`
+- `res://assets/props/medieval/glTF/Corner_Interior_Small.gltf`
+- `res://assets/props/medieval/glTF/DoorFrame_Flat_Brick.gltf`
+- `res://assets/props/medieval/glTF/DoorFrame_Flat_WoodDark.gltf`
+- `res://assets/props/medieval/glTF/DoorFrame_Round_Brick.gltf`
+- `res://assets/props/medieval/glTF/DoorFrame_Round_WoodDark.gltf`
+- `res://assets/props/medieval/glTF/Door_1_Flat.gltf`
+- `res://assets/props/medieval/glTF/Door_1_Round.gltf`
+- `res://assets/props/medieval/glTF/Door_2_Flat.gltf`
+- `res://assets/props/medieval/glTF/Door_2_Round.gltf`
+- `res://assets/props/medieval/glTF/Door_4_Flat.gltf`
+- `res://assets/props/medieval/glTF/Door_4_Round.gltf`
+- `res://assets/props/medieval/glTF/Door_8_Flat.gltf`
+- `res://assets/props/medieval/glTF/Door_8_Round.gltf`
+- `res://assets/props/medieval/glTF/Floor_Brick.gltf`
+- `res://assets/props/medieval/glTF/Floor_RedBrick.gltf`
+- `res://assets/props/medieval/glTF/Floor_UnevenBrick.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodDark.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodDark_Half1.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodDark_Half2.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodDark_Half3.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodDark_OverhangCorner.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodDark_OverhangCorner2.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodLight.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodLight_OverhangCorner.gltf`
+- `res://assets/props/medieval/glTF/Floor_WoodLight_OverhangCorner2.gltf`
+- `res://assets/props/medieval/glTF/HoleCover_90Angle.gltf`
+- `res://assets/props/medieval/glTF/HoleCover_90Half.gltf`
+- `res://assets/props/medieval/glTF/HoleCover_90Stairs.gltf`
+- `res://assets/props/medieval/glTF/HoleCover_Straight.gltf`
+- `res://assets/props/medieval/glTF/HoleCover_StraightHalf.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Plaster_Corner.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Plaster_Corner_Front.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Plaster_Long.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Plaster_Short.gltf`
+- `res://assets/props/medieval/glTF/Overhang_RoofIncline_Plaster.gltf`
+- `res://assets/props/medieval/glTF/Overhang_RoofIncline_UnevenBricks.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Roof_Plaster.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Roof_UnevenBricks.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_Plaster_Long_L.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_Plaster_Long_R.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_Plaster_Short_L.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_Plaster_Short_R.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_UnevenBrick_Long_L.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_UnevenBrick_Long_R.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_UnevenBrick_Short_L.gltf`
+- `res://assets/props/medieval/glTF/Overhang_Side_UnevenBrick_Short_R.gltf`
+- `res://assets/props/medieval/glTF/Overhang_UnevenBrick_Corner.gltf`
+- `res://assets/props/medieval/glTF/Overhang_UnevenBrick_Corner_Front.gltf`
+- `res://assets/props/medieval/glTF/Overhang_UnevenBrick_Long.gltf`
+- `res://assets/props/medieval/glTF/Overhang_UnevenBrick_Short.gltf`
+- `res://assets/props/medieval/glTF/Prop_Brick1.gltf`
+- `res://assets/props/medieval/glTF/Prop_Brick2.gltf`
+- `res://assets/props/medieval/glTF/Prop_Brick3.gltf`
+- `res://assets/props/medieval/glTF/Prop_Brick4.gltf`
+- `res://assets/props/medieval/glTF/Prop_Chimney.gltf`
+- `res://assets/props/medieval/glTF/Prop_Chimney2.gltf`
+- `res://assets/props/medieval/glTF/Prop_Crate.gltf`
+- `res://assets/props/medieval/glTF/Prop_ExteriorBorder_Corner.gltf`
+- `res://assets/props/medieval/glTF/Prop_ExteriorBorder_Straight1.gltf`
+- `res://assets/props/medieval/glTF/Prop_ExteriorBorder_Straight2.gltf`
+- `res://assets/props/medieval/glTF/Prop_MetalFence_Ornament.gltf`
+- `res://assets/props/medieval/glTF/Prop_MetalFence_Simple.gltf`
+- `res://assets/props/medieval/glTF/Prop_Support.gltf`
+- `res://assets/props/medieval/glTF/Prop_Vine1.gltf`
+- `res://assets/props/medieval/glTF/Prop_Vine2.gltf`
+- `res://assets/props/medieval/glTF/Prop_Vine4.gltf`
+- `res://assets/props/medieval/glTF/Prop_Vine5.gltf`
+- `res://assets/props/medieval/glTF/Prop_Vine6.gltf`
+- `res://assets/props/medieval/glTF/Prop_Vine9.gltf`
+- `res://assets/props/medieval/glTF/Prop_Wagon.gltf`
+- `res://assets/props/medieval/glTF/Prop_WoodenFence_Extension1.gltf`
+- `res://assets/props/medieval/glTF/Prop_WoodenFence_Extension2.gltf`
+- `res://assets/props/medieval/glTF/Prop_WoodenFence_Single.gltf`
+- `res://assets/props/medieval/glTF/Roof_2x4_RoundTile.gltf`
+- `res://assets/props/medieval/glTF/Roof_Dormer_RoundTile.gltf`
+- `res://assets/props/medieval/glTF/Roof_FrontSupports.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick2.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick4.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick4_Half_L.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick4_Half_R.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick6.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick6_Half_L.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick6_Half_R.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick8.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick8_Half_L.gltf`
+- `res://assets/props/medieval/glTF/Roof_Front_Brick8_Half_R.gltf`
+- `res://assets/props/medieval/glTF/Roof_Log.gltf`
+- `res://assets/props/medieval/glTF/Roof_Modular_RoundTiles.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTile_2x1.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTile_2x1_Long.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_4x4.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_4x6.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_4x8.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_6x10.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_6x12.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_6x14.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_6x4.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_6x6.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_6x8.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_8x10.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_8x12.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_8x14.gltf`
+- `res://assets/props/medieval/glTF/Roof_RoundTiles_8x8.gltf`
+- `res://assets/props/medieval/glTF/Roof_Support2.gltf`
+- `res://assets/props/medieval/glTF/Roof_Tower_RoundTiles.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1_Center.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1_Center_Mirror.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1_Corner.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1_L.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1_Middle.gltf`
+- `res://assets/props/medieval/glTF/Roof_Wooden_2x1_R.gltf`
+- `res://assets/props/medieval/glTF/Stair_Interior_Rails.gltf`
+- `res://assets/props/medieval/glTF/Stair_Interior_Simple.gltf`
+- `res://assets/props/medieval/glTF/Stair_Interior_Solid.gltf`
+- `res://assets/props/medieval/glTF/Stair_Interior_SolidExtended.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_NoFirstStep.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Platform.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Platform45.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Platform45Clean.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_PlatformU.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_SidePlatform.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Sides.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Sides45.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_SidesU.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_SingleSide.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_SingleSideThick.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Straight.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Straight_Center.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Straight_L.gltf`
+- `res://assets/props/medieval/glTF/Stairs_Exterior_Straight_R.gltf`
+- `res://assets/props/medieval/glTF/Wall_Arch.gltf`
+- `res://assets/props/medieval/glTF/Wall_BottomCover.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Door_Flat.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Door_Round.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Door_RoundInset.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Straight.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Straight_Base.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Straight_L.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Straight_R.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Window_Thin_Round.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Window_Wide_Flat.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Window_Wide_Flat2.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_Window_Wide_Round.gltf`
+- `res://assets/props/medieval/glTF/Wall_Plaster_WoodGrid.gltf`
+- `res://assets/props/medieval/glTF/Wall_UnevenBrick_Door_Flat.gltf`
+- `res://assets/props/medieval/glTF/Wall_UnevenBrick_Door_Round.gltf`
+- `res://assets/props/medieval/glTF/Wall_UnevenBrick_Straight.gltf`
+- `res://assets/props/medieval/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf`
+- `res://assets/props/medieval/glTF/Wall_UnevenBrick_Window_Wide_Flat.gltf`
+- `res://assets/props/medieval/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Thin_Flat_Closed.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Thin_Flat_Open.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Thin_Round_Closed.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Thin_Round_Open.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Wide_Flat_Closed.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Wide_Flat_Open.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Wide_Round_Closed.gltf`
+- `res://assets/props/medieval/glTF/WindowShutters_Wide_Round_Open.gltf`
+- `res://assets/props/medieval/glTF/Window_Roof_Thin.gltf`
+- `res://assets/props/medieval/glTF/Window_Roof_Wide.gltf`
+- `res://assets/props/medieval/glTF/Window_Thin_Flat1.gltf`
+- `res://assets/props/medieval/glTF/Window_Thin_Round1.gltf`
+- `res://assets/props/medieval/glTF/Window_Wide_Flat1.gltf`
+- `res://assets/props/medieval/glTF/Window_Wide_Round1.gltf`
+- `res://assets/props/rpg_items/FBX/Armor_Leather.fbx`
+- `res://assets/props/rpg_items/FBX/Arrow.fbx`
+- `res://assets/props/rpg_items/FBX/Arrow_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Axe_Double_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Axe_small_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Bone.fbx`
+- `res://assets/props/rpg_items/FBX/Book1_Closed.fbx`
+- `res://assets/props/rpg_items/FBX/Book1_Open.fbx`
+- `res://assets/props/rpg_items/FBX/Book2_Closed.fbx`
+- `res://assets/props/rpg_items/FBX/Book2_Open.fbx`
+- `res://assets/props/rpg_items/FBX/Book3_Closed.fbx`
+- `res://assets/props/rpg_items/FBX/Book3_Open.fbx`
+- `res://assets/props/rpg_items/FBX/Book4_Closed.fbx`
+- `res://assets/props/rpg_items/FBX/Book4_Open.fbx`
+- `res://assets/props/rpg_items/FBX/Bow_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Chalice.fbx`
+- `res://assets/props/rpg_items/FBX/Chest_Closed.fbx`
+- `res://assets/props/rpg_items/FBX/Chest_Ingots.fbx`
+- `res://assets/props/rpg_items/FBX/Chest_Open.fbx`
+- `res://assets/props/rpg_items/FBX/ChickenLeg.fbx`
+- `res://assets/props/rpg_items/FBX/Coin.fbx`
+- `res://assets/props/rpg_items/FBX/Coin_Skull.fbx`
+- `res://assets/props/rpg_items/FBX/Coin_Star.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal1.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal1_Damaged.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal2.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal2_Damaged.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal3.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal3_Damaged.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal4.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal5.fbx`
+- `res://assets/props/rpg_items/FBX/Crystal5_Damaged.fbx`
+- `res://assets/props/rpg_items/FBX/Dagger_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Dart.fbx`
+- `res://assets/props/rpg_items/FBX/Dart_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/FishBone.fbx`
+- `res://assets/props/rpg_items/FBX/Glove.fbx`
+- `res://assets/props/rpg_items/FBX/Gold_Ingots.fbx`
+- `res://assets/props/rpg_items/FBX/Hammer_Double_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Heart.fbx`
+- `res://assets/props/rpg_items/FBX/Heart_Broken.fbx`
+- `res://assets/props/rpg_items/FBX/Heart_Half.fbx`
+- `res://assets/props/rpg_items/FBX/Key1.fbx`
+- `res://assets/props/rpg_items/FBX/Key2.fbx`
+- `res://assets/props/rpg_items/FBX/Key3.fbx`
+- `res://assets/props/rpg_items/FBX/Key4.fbx`
+- `res://assets/props/rpg_items/FBX/Mineral.fbx`
+- `res://assets/props/rpg_items/FBX/Padlock.fbx`
+- `res://assets/props/rpg_items/FBX/Parchment.fbx`
+- `res://assets/props/rpg_items/FBX/Potion10_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion10_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion11_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion11_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion1_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion1_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion2_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion2_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion3_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion3_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion4_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion4_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion5_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion5_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion6_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion6_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion7_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion7_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion8_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion8_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Potion9_Empty.fbx`
+- `res://assets/props/rpg_items/FBX/Potion9_Filled.fbx`
+- `res://assets/props/rpg_items/FBX/Ring1.fbx`
+- `res://assets/props/rpg_items/FBX/Ring2.fbx`
+- `res://assets/props/rpg_items/FBX/Ring3.fbx`
+- `res://assets/props/rpg_items/FBX/Ring4.fbx`
+- `res://assets/props/rpg_items/FBX/Ring5.fbx`
+- `res://assets/props/rpg_items/FBX/Ring6.fbx`
+- `res://assets/props/rpg_items/FBX/Ring7.fbx`
+- `res://assets/props/rpg_items/FBX/Scroll.fbx`
+- `res://assets/props/rpg_items/FBX/Skull.fbx`
+- `res://assets/props/rpg_items/FBX/Skull2.fbx`
+- `res://assets/props/rpg_items/FBX/Snowflake1.fbx`
+- `res://assets/props/rpg_items/FBX/Snowflake2.fbx`
+- `res://assets/props/rpg_items/FBX/Snowflake3.fbx`
+- `res://assets/props/rpg_items/FBX/Star.fbx`
+- `res://assets/props/rpg_items/FBX/Sword_Golden.fbx`
+- `res://assets/props/rpg_items/FBX/Sword_big_Golden.fbx`
+
+## Vestes (outfits) ligadas a itens
+- `Armor_Metal.fbx`: armadura_bronze
+- `Armor_Golden.fbx`: armadura_dourada
+- `Armor_Metal2.fbx`: armadura_ferro
+- `Armor_Black.fbx`: armadura_negra
+- `Bag.fbx`: bolsa
+- `Pouch.fbx`: bolsa_pequena
+- `Necklace2.fbx`: colar_cobre
+- `Necklace1.fbx`: colar_osso
+- `Necklace3.fbx`: colar_ouro
+- `Crown.fbx`: coroa_bronze
+- `Crown2.fbx`: coroa_ouro
+- `Backpack.fbx`: mochila_pequena
