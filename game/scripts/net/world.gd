@@ -2429,6 +2429,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			loot_open.rpc_id(1)
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_V and not _menu.visible:
+		loot_open.rpc_id(1)
+		return
 
 
 func _update_hud() -> void:
@@ -2442,7 +2445,7 @@ func _update_hud() -> void:
 	var inv := _inventory_text()
 	if Time.get_ticks_msec() < _notice_until:
 		inv += "   [" + _notice_text + "]"
-	var tip := "   [F] abrir bolsa" if near_bag else ""
+	var tip := "   [F] abrir bolsa   [V] bolsa rápida" if near_bag else ""
 	_label.text = "Jogadores: %d | FPS: %d | Bioma: %s\nColeta: [E] perto do recurso ou clique nele%s\n%s\n[I] menu · [C] personagem · [K] habilidades · WASD mover · Shift correr · Espaço pular · clique = mouse, Esc = soltar" % [
 		_avatars.size(), Engine.get_frames_per_second(), biome, tip, inv]
 
