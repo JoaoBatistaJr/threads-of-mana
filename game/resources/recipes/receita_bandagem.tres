@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cmg4xvrrw2tnc"]
 
-[ext_resource type="Script" path="res://core/items/recipe_data.gd" id="1_r"]
+[ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="1_r"]
 [ext_resource type="Resource" path="res://resources/items/consumables/bandagem.tres" id="2_i"]
 
 [resource]
@@ -11,7 +11,7 @@ result_amount = 2
 required_item_ids = Array[String](["fibra", "erva"])
 required_item_amounts = Array[int]([3, 1])
 related_skill = "healing"
-required_level = 1
-xp_grants = {"healing": 10, "herbalism": 4}
-tier = 0
-station_type = "hand"
+xp_grants = {
+"healing": 10,
+"herbalism": 4
+}

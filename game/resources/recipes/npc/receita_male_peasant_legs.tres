@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://dccbv1pid1pth"]
 
-[ext_resource type="Resource" path="res://resources/items/gear/male_peasant_legs.tres" id="1_4ubjh"]
+[ext_resource type="Resource" uid="uid://duygt6jefs725" path="res://resources/items/gear/male_peasant_legs.tres" id="1_4ubjh"]
 [ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="2_2ge81"]
 
 [resource]

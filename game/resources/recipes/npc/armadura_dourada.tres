@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://bcmyqvv5fni8b"]
 
 [ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="1_r"]
-[ext_resource type="Resource" uid="uid://j42to0ehm2dq" path="res://resources/items/gear/armadura_dourada.tres" id="2_i"]
+[ext_resource type="Resource" path="res://resources/items/gear/armadura_dourada.tres" id="2_i"]
 
 [resource]
 script = ExtResource("1_r")

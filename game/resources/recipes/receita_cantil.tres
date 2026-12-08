@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cx2l1kwr43msu"]
 
-[ext_resource type="Script" path="res://core/items/recipe_data.gd" id="1_r"]
-[ext_resource type="Resource" path="res://resources/items/consumables/cantil.tres" id="2_i"]
+[ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="1_r"]
+[ext_resource type="Resource" uid="uid://cnq0laxvsrt5q" path="res://resources/items/consumables/cantil.tres" id="2_i"]
 
 [resource]
 script = ExtResource("1_r")
@@ -10,7 +10,4 @@ result_item = ExtResource("2_i")
 required_item_ids = Array[String](["pele", "corda"])
 required_item_amounts = Array[int]([2, 1])
 related_skill = "carpentry"
-required_level = 1
-xp_reward = 10.0
 tier = 1
-station_type = "hand"

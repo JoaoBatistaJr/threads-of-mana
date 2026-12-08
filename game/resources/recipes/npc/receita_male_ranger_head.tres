@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://cg82nnv4y6s2l"]
 
-[ext_resource type="Resource" path="res://resources/items/gear/male_ranger_head.tres" id="1_pdhqw"]
+[ext_resource type="Resource" uid="uid://bk5ibnoa7igcw" path="res://resources/items/gear/male_ranger_head.tres" id="1_pdhqw"]
 [ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="2_bf4bc"]
 
 [resource]

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://c0irk6waahvlv"]
 
-[ext_resource type="Resource" uid="uid://cd58vdyon6now" path="res://resources/items/tools/martelo_aco.tres" id="1_6kuu6"]
+[ext_resource type="Resource" path="res://resources/items/tools/martelo_aco.tres" id="1_6kuu6"]
 [ext_resource type="Script" uid="uid://c5ocll5bapg3b" path="res://core/items/recipe_data.gd" id="2_71mam"]
 
 [resource]
